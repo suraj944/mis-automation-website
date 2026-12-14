@@ -16,10 +16,10 @@
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:700;line-height:1.12;letter-spacing:-.02em;margin:0 0 .5em}
-h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px}
+h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:22px}
 p{margin:0 0 1em;max-width:66ch}
 a{color:var(--blue)}
-.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(32px,4vw,56px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .lead{font-size:18px;color:var(--mut)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;background:var(--blue);color:#fff;border:2px solid var(--blue)}
@@ -49,9 +49,9 @@ nav .btn{min-height:42px;padding:0 16px}
 </div></nav>
 
 <style>
-.hero{background:var(--deep);color:#fff;padding-block:clamp(40px,6vw,80px)}
+.hero{background:var(--deep);color:#fff;padding-block:clamp(32px,4.5vw,60px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(36px,5.2vw,58px);color:#fff}
+.hero h1{font-size:clamp(30px,4.2vw,46px);color:#fff}
 .hero .lead{color:#c9cdff}
 .hero .btn{background:#fff;color:var(--deep);border-color:#fff}
 .hero .btn.ghost{background:transparent;color:#fff;border-color:#8f97ff}
@@ -169,7 +169,7 @@ nav .btn{min-height:42px;padding:0 16px}
 
 <style>
 .live .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,4vw,56px);align-items:center}
-.term{background:#0b1040;color:#dfe2ff;border-radius:16px;padding:18px;font:14px/1.6 Inter,system-ui,sans-serif;box-shadow:0 24px 60px rgba(18,26,143,.3);min-height:330px;overflow:hidden}
+.term{background:#0b1040;color:#dfe2ff;border-radius:16px;padding:16px;font:14px/1.6 Inter,system-ui,sans-serif;box-shadow:0 24px 60px rgba(18,26,143,.3);min-height:260px;overflow:hidden}
 .term .bar{display:flex;gap:6px;align-items:center;margin-bottom:12px;color:#8f97ff;font-weight:600}
 .term .bar i{width:10px;height:10px;border-radius:50%;background:#ff6b5b}.term .bar i+i{background:#ffc53d}.term .bar i+i+i{background:#3ccf6e;margin-right:8px}
 .log{display:grid;gap:6px}
@@ -200,8 +200,8 @@ nav .btn{min-height:42px;padding:0 16px}
 </div></section>
 
 <style>
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:30px}
-.svc{border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:22px}
+.svc{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--card)}
 .svc .ic{width:44px;height:44px;border-radius:10px;background:var(--pale);display:grid;place-items:center;margin-bottom:14px}
 .svc .ic svg{width:24px;height:24px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .svc p{color:var(--mut);margin:0}
@@ -215,8 +215,8 @@ nav .btn{min-height:42px;padding:0 16px}
 <style>
 .reports{background:var(--pale)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);margin-top:28px}
-.rlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;align-content:start}
-.ritem{background:var(--card);border-radius:12px;padding:16px 18px;border:1px solid var(--line)}
+.rlist{display:flex;flex-wrap:wrap;gap:10px}
+.ritem{background:var(--card);border-radius:99px;padding:9px 16px;border:1px solid var(--line);font-weight:600}
 .ritem b{display:block;margin-bottom:2px}
 .ritem span{color:var(--mut);font-size:15px}
 .sizes{display:grid;gap:14px}
@@ -231,28 +231,13 @@ nav .btn{min-height:42px;padding:0 16px}
 <section class="band reports" id="reports"><div class="wrap">
   <h2>All types of reporting automation</h2>
   <p class="lead">Any report, for any department and any size of company. Whatever your data source and whatever format your management needs, we build the system once and it runs by itself.</p>
-  <div class="rlist" id="rlist" style="margin-top:28px"></div>
-  <div class="split">
-    <div>
-      <div class="sizes" id="sizes"></div>
-    </div>
-    <div>
-      <div class="fmt" style="margin-top:0">
-        <h3>Professional formatting, built in</h3>
-        <ul>
-          <li>Your logo, colours and fonts on every report</li>
-          <li>Clean tables with totals, subtotals, ₹, % and date formats</li>
-          <li>Highlights for missed targets, overdue items and top performers</li>
-          <li>Charts for trends, delivered as Excel, PDF, Google Sheets or email</li>
-        </ul>
-      </div>
-    </div>
-  </div>
+  <div class="rlist" id="rlist" style="margin-top:22px"></div>
+  <p style="margin-top:20px;color:var(--mut)">Every report comes professionally formatted with your branding, totals, highlights and charts, for small businesses and large companies alike, delivered as Excel, PDF, Google Sheets, email or WhatsApp.</p>
 </div></section>
 
 <style>
-.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:30px}
-.proj{border:1px solid var(--line);border-radius:14px;padding:26px;background:var(--card);display:flex;flex-direction:column}
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:22px}
+.proj{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--card);display:flex;flex-direction:column}
 .proj .who{font-size:14px;color:var(--blue);font-weight:600;margin-bottom:6px}
 .proj p{color:var(--mut)}
 .proj .imp{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-weight:500;color:var(--ink)}
@@ -264,17 +249,11 @@ nav .btn{min-height:42px;padding:0 16px}
   <div class="work" id="projs"></div>
 </div></section>
 
-<style>
-.stats{background:var(--deep);color:#fff}
-.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px}
-.stat b{display:block;font-weight:800;letter-spacing:-.03em;font-family:Inter,system-ui,sans-serif;font-size:clamp(40px,5vw,56px);line-height:1;color:#fff}
-.stat span{color:#c9cdff}
-</style>
-<section class="band stats"><div class="wrap" id="stats"></div></section>
+
 
 <style>
 .founder .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.av{width:clamp(120px,16vw,180px);aspect-ratio:1;border-radius:32px;box-shadow:0 0 0 10px var(--pale),0 18px 40px rgba(29,43,216,.25)}.av svg{width:100%;height:100%;display:block}
+.av{width:clamp(96px,11vw,128px);aspect-ratio:1;border-radius:32px;box-shadow:0 0 0 10px var(--pale),0 18px 40px rgba(29,43,216,.25)}.av svg{width:100%;height:100%;display:block}
 .founder .role{color:var(--blue);font-weight:600;margin-bottom:6px}
 .founder ul{margin:14px 0 0;padding-left:20px;color:var(--mut)}
 @media(max-width:640px){.founder .wrap{grid-template-columns:1fr}}
@@ -426,14 +405,8 @@ const rl=[
 ['Management MIS','Hourly, daily, weekly and monthly KPI packs for leadership']
 ];
 document.getElementById('track').innerHTML=[...rl,...rl].map(r=>`<span>${r[0]} reports</span>`).join('');
-document.getElementById('rlist').innerHTML=rl.map(r=>`<div class="ritem"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+document.getElementById('rlist').innerHTML=rl.map(r=>`<div class="ritem" title="${r[1]}">${r[0]}</div>`).join('');
 
-const sz=[
-['Small businesses & startups','Simple dashboards and daily sales, lead or attendance reports, emailed automatically.'],
-['Growing SMEs','Department-wise MIS, branch and staff performance, target tracking.'],
-['Mid-size & large companies','Multi-region consolidated MIS, leadership dashboards and high-volume automation.']
-];
-document.getElementById('sizes').innerHTML=sz.map(s=>`<div class="size"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 
 const pj=[
 ['Loan advisory firm, Thane','SN Financial Services','Website, EMI calculator, lead-capture forms, back-office staff CRM and a complete reporting system that runs with no human interaction.','Enquiries flow straight into the CRM and reports build themselves.','<a href="https://snfinancialservices.com/">snfinancialservices.com</a>'],
@@ -443,14 +416,6 @@ const pj=[
 ];
 document.getElementById('projs').innerHTML=pj.map(p=>`<div class="proj"><div class="who">${p[0]}</div><h3>${p[1]}</h3><p>${p[2]}</p>${p[4]?`<p>${p[4]}</p>`:''}<div class="imp">${p[3]}</div></div>`).join('');
 
-const st=[['~5 yrs','MIS and automation experience'],['80+','largest team managed'],['4','regions covered for TATA Capital'],['90%+','manual work cut by our tools']];
-document.getElementById('stats').innerHTML=st.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
-  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
-    const b=e.target,full=b.textContent,m=full.match(/\d+/);if(!m)return;const n=+m[0],t0=performance.now();
-    const tick=t=>{const k=Math.min(1,(t-t0)/1200);b.textContent=full.replace(m[0],Math.round(n*(1-(1-k)**3)));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})},{threshold:.6});
-  document.querySelectorAll('.stat b').forEach(b=>io.observe(b));
-}
 
 const sp=[['Understand','We study the reports you make today, your data sources and who needs what.'],['Design','We plan the formats, dashboards and schedule, and show you a sample report.'],['Build','We build the website, software or automation, with a working demo at each milestone.'],['Run & support','Reports start arriving on their own. We stay on for fixes and upgrades.']];
 document.getElementById('steps').innerHTML=sp.map(s=>`<div class="step"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
@@ -475,14 +440,14 @@ if(!RM){setInterval(()=>{wi=(wi+1)%words.length;const w=words[wi];let n=0;rot.te
 const jobs=[['Daily sales report','sent to 12 managers on WhatsApp'],['Team attendance summary','emailed to HR'],['Disbursement MIS','updated for 4 regions'],['Invoice data','entered into CRM (148 rows)'],['Inventory stock alert','sent to purchase team'],['Lead follow-up list','assigned to 8 callers'],['Monthly P&L pack','PDF sent to owner'],['Website enquiries','added to CRM'],['Payroll attendance','exported to Excel'],['Hourly KPI dashboard','refreshed']];
 const log=document.getElementById('log');let ji=0;
 const pad=x=>String(x).padStart(2,'0');
-const addJob=()=>{const d=new Date(),j=jobs[ji++%jobs.length];const r=document.createElement('div');const tm=document.createElement('time');tm.textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());const sp=document.createElement('span');sp.textContent=j[0]+' → '+j[1];const ok=document.createElement('b');ok.textContent='Done';r.append(tm,sp,ok);log.prepend(r);while(log.children.length>7)log.lastChild.remove()};
-for(let i=0;i<6;i++)addJob();
+const addJob=()=>{const d=new Date(),j=jobs[ji++%jobs.length];const r=document.createElement('div');const tm=document.createElement('time');tm.textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());const sp=document.createElement('span');sp.textContent=j[0]+' → '+j[1];const ok=document.createElement('b');ok.textContent='Done';r.append(tm,sp,ok);log.prepend(r);while(log.children.length>5)log.lastChild.remove()};
+for(let i=0;i<5;i++)addJob();
 const kp=[['k1',1248,1],['k2',36520,37],['k4',412,0]];
 const fmt=n=>n.toLocaleString('en-IN');
 if(!RM){setInterval(()=>{addJob();kp.forEach(k=>{k[1]+=k[2]||Math.random()<.3?1:0;document.getElementById(k[0]).textContent=fmt(k[1])})},2200)}
 document.querySelectorAll('.svc,.proj').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')}));
 if(!RM&&'IntersectionObserver' in window){
-  const els=[...document.querySelectorAll('.svc,.ritem,.size,.proj,.step,.kpi,.stat,.way,.founder .av,.term')];
+  const els=[...document.querySelectorAll('.svc,.ritem,.size,.proj,.step,.kpi,.way,.founder .av,.term')];
   const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');rio.unobserve(e.target)}}),{threshold:.15});
   els.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.top>innerHeight){el.classList.add('rv','pre');el.style.transitionDelay=(i%3)*90+'ms';rio.observe(el)}});
 }
