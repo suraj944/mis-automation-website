@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Suraj Singh MIS automation</title>
-<meta name="claude:search" content="A one-page business website for a freelance MIS and reporting automation service. Visitors read about automated reports, websites, desktop applications, custom CRM software and past projects, then contact the developer on WhatsApp, phone or email. Clean white and ultramarine design set in Inter with an illustrated hero showing data flowing into an automatic report. Also a services landing page or agency homepage.">
+<title>MIS automation</title>
+<meta name="claude:search" content="A one-page business website for an MIS and reporting automation business. Visitors read about automated reports, websites, desktop applications, custom CRM software and past projects, then contact the developer on WhatsApp, phone or email. Clean white and ultramarine design set in Inter with an illustrated hero showing data flowing into an automatic report. Also a services landing page or agency homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@ nav .btn{min-height:42px;padding:0 16px}
 @media(max-width:820px){.links{display:none}}
 </style>
 <nav><div class="wrap">
-  <a class="logo" href="#top">Suraj Singh <b>MIS Automation</b></a>
+  <a class="logo" href="#top"><b>MIS</b> Automation</a>
   <div class="links"><a href="#services">Services</a><a href="#reports">Reports</a><a href="#work">Our work</a><a href="#founder">Founder</a><a href="#process">How we work</a></div>
   <a class="btn" href="https://wa.me/917433866286">WhatsApp us</a>
 </div></nav>
@@ -64,7 +64,7 @@ nav .btn{min-height:42px;padding:0 16px}
     <h1>Your reports, built and sent without anyone touching them</h1>
     <p class="lead">Looking for automation, a website, report automation, software or a CRM? We're here, and we can build it all. We create websites, desktop applications and custom software with MIS reporting built in, so your numbers arrive on time, every time, with zero human interaction.</p>
     <div class="ctas">
-      <a class="btn" href="https://wa.me/917433866286?text=Hello%20Suraj%2C%20I%20want%20to%20automate%20my%20reports.">Talk on WhatsApp</a>
+      <a class="btn" href="https://wa.me/917433866286?text=Hello%2C%20I%20want%20to%20automate%20my%20reports.">Talk on WhatsApp</a>
       <a class="btn ghost" href="#services">See what we build</a>
     </div>
     <ul class="tags"><li>Automated MIS reports</li><li>Websites</li><li>Desktop applications</li><li>Custom CRM</li><li>Dashboards</li></ul>
@@ -319,7 +319,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 footer b{color:#fff}
 </style>
 <footer><div class="wrap">
-  <span><b>Suraj Singh MIS Automation</b> · Founder: Suraj Singh · Thane, Maharashtra, India</span>
+  <span><b>MIS Automation</b> · Founder: Suraj Singh · Thane, Maharashtra, India</span>
   <span>Reports, websites, desktop applications and custom software</span>
 </div></footer>
 
@@ -412,7 +412,7 @@ document.getElementById('tools').innerHTML=tl.map(t=>`<li>${t}</li>`).join('');
 document.getElementById('f').addEventListener('submit',e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();
-  const t=`Hello Suraj, I'm ${v('nm')}${v('co')?' from '+v('co'):''}. I need: ${v('nd')}. ${v('ms')}`;
+  const t=`Hello, I'm ${v('nm')}${v('co')?' from '+v('co'):''}. I need: ${v('nd')}. ${v('ms')}`;
   const a=document.createElement('a');a.href='https://wa.me/917433866286?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';
   document.body.appendChild(a);a.click();a.remove();
 });

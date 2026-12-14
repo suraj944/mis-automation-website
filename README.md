@@ -1,6 +1,6 @@
-# Suraj Singh MIS Automation
+# MIS Automation
 
-Website for **Suraj Singh MIS Automation**: automated MIS reporting, websites, desktop applications and custom software/CRM with reporting built in.
+Website for **MIS Automation**: automated MIS reporting, websites, desktop applications and custom software/CRM with reporting built in.
 
 - **Founder:** Suraj Singh, Thane, Maharashtra, India
 - **WhatsApp / Call:** +91 74338 66286
