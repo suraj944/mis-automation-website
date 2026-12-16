@@ -265,6 +265,16 @@ nav .btn{min-height:42px;padding:0 16px}
 .ptab td:last-child{font-weight:700;color:var(--blue);white-space:nowrap;text-align:right}
 .ptab th:last-child{text-align:right}
 .ptab tr:last-child td{border-bottom:0}
+.sub{background:var(--deep);color:#fff;border-radius:16px;padding:24px;margin-bottom:28px;position:relative;box-shadow:0 18px 44px rgba(18,26,143,.28)}
+.sub .tag{position:absolute;top:-12px;right:20px;background:#ff5a3c;color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px}
+.sub h3{color:#fff;margin-bottom:6px}
+.sub .amt{font-size:clamp(34px,4vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.sub .amt small{font-size:16px;font-weight:500;color:#c9cdff}
+.sub p{color:#dfe2ff;margin:10px 0 14px}
+.sub ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px}
+.sub li{padding-left:26px;position:relative;color:#fff}
+.sub li::before{content:"";position:absolute;left:2px;top:6px;width:13px;height:7px;border-left:3px solid #7dffb0;border-bottom:3px solid #7dffb0;transform:rotate(-45deg)}
+.sub .btn{background:#fff;color:var(--deep);border-color:#fff;width:100%}
 .terms{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .terms li{padding-left:28px;position:relative}
 .terms li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:9px;border-left:3px solid var(--blue);border-bottom:3px solid var(--blue);transform:rotate(-45deg)}
@@ -284,11 +294,25 @@ nav .btn{min-height:42px;padding:0 16px}
     </table></div>
   </div>
   <div>
+    <div class="sub">
+      <span class="tag">Most popular</span>
+      <h3>Monthly subscription</h3>
+      <div class="amt">₹15,000 <small>/ month</small></div>
+      <p>Complete care for your website, software and automations, so everything keeps running without you worrying about it.</p>
+      <ul>
+        <li>Website & software maintenance, updates and bug fixes</li>
+        <li>Your automated reports and dashboards monitored daily</li>
+        <li>Changes and new small features every month</li>
+        <li>Hosting, domain, SSL and backup management</li>
+        <li>Priority support on WhatsApp and call</li>
+      </ul>
+      <a class="btn" href="https://wa.me/917433866286?text=Hello%2C%20I%27m%20interested%20in%20the%20%E2%82%B915%2C000%20monthly%20subscription.">Start subscription</a>
+    </div>
     <h3>Clear terms</h3>
     <ul class="terms">
       <li><b>Free demo first.</b> You pay nothing before you see your demo working.</li>
       <li><b>Payment:</b> 50% when you approve the demo, 50% on final delivery.</li>
-      <li><b>Monthly support (optional):</b> updates, changes and monitoring, from ₹1,000 a month.</li>
+      <li><b>Monthly support (optional):</b> basic updates and monitoring from ₹1,000 a month, or full care with the ₹15,000 monthly subscription.</li>
       <li><b>Running costs</b> such as WhatsApp API, AI or hosting are billed at actual cost.</li>
       <li><b>Clear scope:</b> everything included is written down before we start. No hidden charges.</li>
     </ul>
@@ -349,7 +373,7 @@ textarea{min-height:100px;resize:vertical}
     <label for="co">Company<input id="co" autocomplete="organization"></label>
     <label for="nd">What do you need?
       <select id="nd">
-        <option>Report automation / MIS</option><option>Website with reports</option><option>Desktop application</option><option>Custom software / CRM</option><option>Outlook / email automation</option><option>AI WhatsApp bot</option><option>CRM & calling automation</option><option>Team attendance CRM</option><option>Dashboard</option><option>Data entry automation</option><option>Something else</option>
+        <option>Report automation / MIS</option><option>Website with reports</option><option>Desktop application</option><option>Custom software / CRM</option><option>Outlook / email automation</option><option>AI WhatsApp bot</option><option>CRM & calling automation</option><option>Team attendance CRM</option><option>Dashboard</option><option>Data entry automation</option><option>Monthly subscription (₹15,000)</option><option>Something else</option>
       </select></label>
     <label for="ms">Details<input id="ms" placeholder="Which reports do you make today?"></label>
     <button class="btn" type="submit">Book free demo on WhatsApp</button>
