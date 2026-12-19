@@ -25,6 +25,7 @@ a{color:var(--blue)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;background:var(--blue);color:#fff;border:2px solid var(--blue)}
 .btn.ghost{background:transparent;color:var(--blue)}
 .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.todo{background:#fff3b0;color:#5a4500;border-radius:4px;padding:0 4px;font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -143,7 +144,7 @@ nav .btn{min-height:42px;padding:0 16px}
 .trust a{color:var(--ink);font-weight:700;font-size:17px;text-decoration:none;letter-spacing:-.01em;transition:color .2s}
 .trust a:hover{color:var(--blue)}
 </style>
-<section class="trust"><div class="wrap"><span>Trusted by</span><a href="https://snfinancialservices.com/">SN Financial Services</a><a href="https://www.thetodaygroup.in/">Today Group</a><a href="https://www.steelcometal.com/">Steelco Metal &amp; Alloys</a><a href="#work">+ TATA Capital MIS experience</a></div></section>
+<section class="trust"><div class="wrap"><span>Trusted by</span><a href="https://snfinancialservices.com/">SN Financial Services</a><a href="https://www.thetodaygroup.in/">Today Group</a><a href="#work">+ TATA Capital MIS experience</a></div></section>
 
 <style>
 .ticker{background:var(--pale);overflow:hidden;border-block:1px solid var(--line);padding-block:14px}
@@ -231,9 +232,11 @@ nav .btn{min-height:42px;padding:0 16px}
 .svc p{color:var(--mut);margin:0}
 </style>
 <section class="band" id="services"><div class="wrap">
-  <h2>What we build</h2>
-  
+  <h2>What we do best</h2>
+  <p class="lead">Three things, done really well for calling and sales teams.</p>
   <div class="grid" id="svcs"></div>
+  <h3 style="margin-top:30px">We also build</h3>
+  <div class="rlist" id="also"></div>
   <h3 style="margin-top:30px" id="reports">All types of reporting automation</h3>
   <div class="rlist" id="rlist"></div>
 </div></section>
@@ -262,10 +265,11 @@ nav .btn{min-height:42px;padding:0 16px}
 .proj .who{font-size:14px;color:var(--blue);font-weight:600;margin-bottom:6px}
 .proj p{color:var(--mut)}
 .proj .imp{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-weight:500;color:var(--ink)}
-.big{font-family:Inter,system-ui,sans-serif;font-size:34px;color:var(--blue);line-height:1;margin-right:6px}
+.ba>span{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 9px;border-radius:99px;margin-bottom:6px}.b4{background:#ffe1da;color:#9b2a14}.af{background:#d9f7e5;color:#0f6b34}.ba p{margin:0 0 12px}.proj .lk{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);margin-bottom:0}
+.big{font-size:26px!important;font-family:Inter,system-ui,sans-serif;font-size:34px;color:var(--blue);line-height:1;margin-right:6px}
 </style>
 <section class="band" id="work"><div class="wrap">
-  <h2>Work we have delivered</h2>
+  <h2>Before and after: work for our clients</h2>
   
   <div class="work" id="projs"></div>
 </div></section>
@@ -451,15 +455,12 @@ wa:'<path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h.01M12 10h.01M15 10h
 bot:'<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>'
 };
 const svcs=[
-['rep','Google Sheets, Excel & report automation','Auto-updating reports, dashboards, data entry and calculations, created and sent automatically. No more copy-paste.'],
-['web','Websites with reports','Business websites, web apps and staff portals where every enquiry and sale flows straight into your reports.'],
-['desk','Custom software & desktop apps','Made-to-order tools for your exact process, with logins, reports and support. Billing, inventory, attendance and more.'],
-['crm','CRM & calling automation','Every lead in one place, with follow-up reminders, call logs and status tracking. Includes team attendance CRMs.'],
-['mail','Outlook & email automation','Scheduled reports, auto-replies, reminders and follow-up emails that send themselves.'],
-['dash','Dashboards','Power BI, Tableau and Excel dashboards that give owners and management a live view of every KPI.'],
-['kb','Data entry automation','No more typing data by hand. We capture data from forms, PDFs, emails, websites and Excel files and enter it into your sheets, CRM or software automatically, error-free.'],
-['wa','AI WhatsApp bot','Replies to customers 24/7, answers FAQs, collects lead details and saves them to your sheet or CRM.']
+['rep','MIS & EOD report automation','Your daily, weekly and monthly reports built from Excel, Google Sheets or your CRM and sent on WhatsApp or email at a fixed time. No more copy-paste every evening.'],
+['wa','WhatsApp lead follow-up','Every new lead gets a reply in seconds, 24/7. Details are saved to your sheet or CRM, and callers get reminders so no lead goes cold.'],
+['crm','CRM for calling teams','All leads in one place with call status, follow-up dates and caller attendance, plus automatic caller performance reports for managers.']
 ];
+const also=['Websites','Custom software & desktop apps','Outlook & email automation','Power BI & Excel dashboards','Data entry automation'];
+document.getElementById('also').innerHTML=also.map(a=>`<div class="ritem">${a}</div>`).join('');
 document.getElementById('svcs').innerHTML=svcs.map(s=>`<div class="svc"><div class="ic"><svg viewBox="0 0 24 24">${ic[s[0]]}</svg></div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
 
 const rl=[
@@ -481,13 +482,11 @@ document.getElementById('rlist').innerHTML=rl.map(r=>`<div class="ritem" title="
 
 
 const pj=[
-['Loan advisory firm, Thane','SN Financial Services','Website, staff CRM and fully automated reporting.','Enquiries flow straight into the CRM and reports build themselves.','<a href="https://snfinancialservices.com/">snfinancialservices.com</a>'],
-['Real estate developer, Navi Mumbai','Today Group','Team attendance CRM with automated daily, weekly and monthly reports.','<span class="big">80+</span> employees tracked without manual registers.','<a href="https://www.thetodaygroup.in/">thetodaygroup.in</a>'],
-['Stainless steel & alloys, Mumbai','Steelco Metal & Alloys','Reporting and automation for a stockist, importer and exporter of stainless steel and special alloys.','Accurate reports without manual work.','<a href="https://www.steelcometal.com/">steelcometal.com</a>'],
-['E-commerce data','Web scraping tools','Product and pricing data pulled from Amazon and other sites into Excel.','<span class="big">90%+</span> less manual data entry.',''],
-['Pan-India NBFC operations','TATA Capital MIS','Pan-India MIS with a 40-member team and hourly automated reports.','Leadership moved from end-of-day numbers to hourly visibility.','']
+['Loan advisory firm, Thane','SN Financial Services','','Website, staff CRM and fully automated reporting. Enquiries flow straight into the CRM and reports build themselves.','<a href="https://snfinancialservices.com/">snfinancialservices.com</a>'],
+['Real estate developer, Navi Mumbai','Today Group','Attendance for 80+ employees kept in manual registers.','Team attendance CRM with daily, weekly and monthly reports sent automatically.','<a href="https://www.thetodaygroup.in/">thetodaygroup.in</a>'],
+['E-commerce data','Web scraping tools','Product and pricing data copied by hand from Amazon and other sites.','Data pulled into Excel automatically: <span class="big">90%+</span> less manual data entry.','']
 ];
-document.getElementById('projs').innerHTML=pj.map(p=>`<div class="proj"><div class="who">${p[0]}</div><h3>${p[1]}</h3><p>${p[2]}</p>${p[4]?`<p>${p[4]}</p>`:''}<div class="imp">${p[3]}</div></div>`).join('');
+document.getElementById('projs').innerHTML=pj.map(p=>`<div class="proj"><div class="who">${p[0]}</div><h3>${p[1]}</h3><div class="ba">${p[2]?`<span class="b4">Before</span><p>${p[2]}</p>`:''}<span class="af">After</span><p>${p[3]}</p></div>${p[4]?`<p class="lk">${p[4]}</p>`:''}</div>`).join('');
 
 
 
