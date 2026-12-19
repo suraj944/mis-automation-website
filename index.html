@@ -137,6 +137,15 @@ nav .btn{min-height:42px;padding:0 16px}
 </div></header>
 
 <style>
+.trust{border-bottom:1px solid var(--line);padding:18px max(5vw,16px)}
+.trust .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;justify-content:center}
+.trust span{color:var(--mut);font-size:14px;font-weight:600}
+.trust a{color:var(--ink);font-weight:700;font-size:17px;text-decoration:none;letter-spacing:-.01em;transition:color .2s}
+.trust a:hover{color:var(--blue)}
+</style>
+<section class="trust"><div class="wrap"><span>Trusted by</span><a href="https://snfinancialservices.com/">SN Financial Services</a><a href="https://www.thetodaygroup.in/">Today Group</a><a href="https://www.steelcometal.com/">Steelco Metal &amp; Alloys</a><a href="#work">+ TATA Capital MIS experience</a></div></section>
+
+<style>
 .ticker{background:var(--pale);overflow:hidden;border-block:1px solid var(--line);padding-block:14px}
 .track{display:flex;gap:12px;width:max-content;animation:slide 40s linear infinite}
 .track span{flex:none;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-weight:500;font-size:15px}
@@ -248,7 +257,7 @@ nav .btn{min-height:42px;padding:0 16px}
 
 
 <style>
-.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:22px}
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:22px}
 .proj{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--card);display:flex;flex-direction:column}
 .proj .who{font-size:14px;color:var(--blue);font-weight:600;margin-bottom:6px}
 .proj p{color:var(--mut)}
@@ -473,7 +482,8 @@ document.getElementById('rlist').innerHTML=rl.map(r=>`<div class="ritem" title="
 
 const pj=[
 ['Loan advisory firm, Thane','SN Financial Services','Website, staff CRM and fully automated reporting.','Enquiries flow straight into the CRM and reports build themselves.','<a href="https://snfinancialservices.com/">snfinancialservices.com</a>'],
-['Client: Today Group','Team attendance CRM for Today Group','Team-wise attendance with automated daily, weekly and monthly reports.','<span class="big">80+</span> employees tracked without manual registers.',''],
+['Real estate developer, Navi Mumbai','Today Group','Team attendance CRM with automated daily, weekly and monthly reports.','<span class="big">80+</span> employees tracked without manual registers.','<a href="https://www.thetodaygroup.in/">thetodaygroup.in</a>'],
+['Stainless steel & alloys, Mumbai','Steelco Metal & Alloys','Reporting and automation for a stockist, importer and exporter of stainless steel and special alloys.','Accurate reports without manual work.','<a href="https://www.steelcometal.com/">steelcometal.com</a>'],
 ['E-commerce data','Web scraping tools','Product and pricing data pulled from Amazon and other sites into Excel.','<span class="big">90%+</span> less manual data entry.',''],
 ['Pan-India NBFC operations','TATA Capital MIS','Pan-India MIS with a 40-member team and hourly automated reports.','Leadership moved from end-of-day numbers to hourly visibility.','']
 ];
