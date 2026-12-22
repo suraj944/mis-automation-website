@@ -489,7 +489,7 @@ input,select,textarea{font:inherit;font-size:16px;padding:12px;border:1px solid 
 textarea{min-height:100px;resize:vertical}
 .note{font-size:14px;color:var(--mut);margin:0}
 .ck{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;color:var(--mut);margin:4px 0 0;cursor:pointer}.ck>span{flex:1}.ck input{width:20px;min-height:20px;height:20px;margin-top:2px;flex:none}
-.thanks{background:#e9f8ef;color:#145c34;border-radius:12px;padding:16px;display:grid;gap:8px}.thanks .btn{background:#1f9d55;border-color:#1f9d55}
+.thanks{background:#e9f8ef;color:#145c34;border-radius:12px;padding:18px;display:grid;gap:10px;text-align:center}.thanks b{font-size:17px}.thanks .lnk{justify-self:center;color:#145c34}.thanks .btn{background:#1f9d55;border-color:#1f9d55}
 @media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band contact" id="contact"><div class="wrap">
@@ -546,7 +546,7 @@ textarea{min-height:100px;resize:vertical}
     <button class="btn" type="submit" id="sb">Book my free demo</button>
     <ul class="trustl"><li>Free demo, no payment</li><li>Reply within 1 working day</li><li>No spam, ever</li></ul>
     <p class="note" id="fnote">Prefer WhatsApp? <a href="https://wa.me/917433866286">Message us directly</a>.</p>
-    <div class="thanks" id="thanks" hidden tabindex="-1"><b>Thank you! We've received your request.</b><span>We'll contact you within one working day. Want a faster reply?</span><a class="btn" id="wafast" href="https://wa.me/917433866286">Send it on WhatsApp too</a></div>
+    <div class="thanks" id="thanks" hidden tabindex="-1"><b id="tk-h">Thank you! We've received your request.</b><span id="tk-p">We'll contact you within one working day. Want a faster reply?</span><a class="btn" id="wafast" href="https://wa.me/917433866286" target="_blank" rel="noopener">Send it on WhatsApp too</a><button type="button" class="lnk" id="again">Send another request</button></div>
   </form>
 </div></section>
 
@@ -697,6 +697,16 @@ $('ms').addEventListener('input',e=>{const n=e.target.value.length,c=$('ms-c');c
 // Paste your Google Apps Script web app URL here to save every enquiry to your Google Sheet.
 const LEADS_URL='';
 let busy=false;
+function clearForm(){F.reset();fields.forEach(el=>{delete el.dataset.t;el.classList.remove('ok');el.setAttribute('aria-invalid','false');$(el.id+'-e').textContent=''});$('ms-c').textContent='0 / 500';$('ms-c').classList.remove('hi');if(intl)$('intl').click()}
+function done(wa,mode){
+  clearForm();busy=false;const sb=$('sb');sb.disabled=false;sb.textContent='Book my free demo';
+  $('wafast').href=wa;
+  if(mode==='wa'){$('tk-h').textContent='WhatsApp has opened with your message.';$('tk-p').textContent='Press Send in WhatsApp to complete your request. If WhatsApp did not open, use the button below.';$('wafast').textContent='Open WhatsApp again'}
+  else{$('tk-h').textContent="Thank you! We've received your request.";$('tk-p').textContent="We'll contact you within one working day. Want a faster reply?";$('wafast').textContent='Send it on WhatsApp too'}
+  F.querySelectorAll('.fgrid,.fld,.req-note,.trustl,#sb,#fnote').forEach(x=>x.hidden=true);
+  $('thanks').hidden=false;$('thanks').focus();
+}
+$('again').addEventListener('click',()=>{F.querySelectorAll('.fgrid,.fld,.req-note,.trustl,#sb,#fnote').forEach(x=>x.hidden=false);$('thanks').hidden=true;$('nm').focus()});
 F.addEventListener('submit',async e=>{
   e.preventDefault();if(busy)return;
   fields.forEach(el=>el.dataset.t='1');
@@ -707,12 +717,11 @@ F.addEventListener('submit',async e=>{
   const phone=intl?'+'+digits(v('ph')):'+91 '+digits(v('ph'));
   const t=`Hello, I'm ${v('nm')}${v('co')?' from '+v('co'):''}. Phone: ${phone}.${v('em')?' Email: '+v('em')+'.':''} I need: ${v('nd')}. ${v('ms')}`;
   const wa='https://wa.me/917433866286?text='+encodeURIComponent(t);
-  if(!LEADS_URL){const a=document.createElement('a');a.href=wa;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();return}
+  if(!LEADS_URL){const a=document.createElement('a');a.href=wa;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();done(wa,'wa');return}
   busy=true;const sb=$('sb');sb.disabled=true;sb.textContent='Sending…';
   try{
     await fetch(LEADS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:v('nm'),phone,email:v('em'),company:v('co'),need:v('nd'),details:v('ms'),page:location.pathname})});
-    $('wafast').href=wa;$('thanks').hidden=false;$('fnote').hidden=true;sb.hidden=true;
-    F.querySelectorAll('.fld,.req-note,.fgrid,.trustl').forEach(x=>x.hidden=true);$('thanks').focus();
+    done(wa,'sheet');
   }catch(err){busy=false;sb.disabled=false;sb.textContent='Book my free demo';location.href=wa}
 });
 
