@@ -71,7 +71,7 @@ nav .btn{min-height:42px;padding:0 16px}
     <h1>Your reports, built and sent without anyone touching them</h1>
     <p class="rot">We automate <b id="rot">MIS reports</b><i class="car"></i></p>
     <p class="lead">Looking for automation, a website, report automation, software or a CRM? We're here, and we can build it all. Reports, data entry and software that run with zero human interaction.</p>
-    <p class="promise"><b>Any automation, in your budget, your choice.</b> You pay ₹0 until you see it working. We build a free demo for your business first.</p>
+    <p class="promise"><b>Our promise:</b> you pay ₹0 until you see it working. We build a free demo for your business first.</p>
     <div class="ctas">
       <a class="btn" href="https://wa.me/917433866286?text=Hello%2C%20I%20want%20to%20automate%20my%20reports.">Book a free demo</a>
       <a class="btn ghost" href="#services">See what we build</a>
@@ -258,32 +258,6 @@ nav .btn{min-height:42px;padding:0 16px}
 @media(max-width:820px){.split{grid-template-columns:1fr}}
 </style>
 
-
-<style>
-.budget{background:var(--blue);color:#fff}
-.budget .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,48px);align-items:center}
-.budget h2{color:#fff;margin:0 0 8px}
-.budget p{color:#e3e6ff;margin:0}
-.bsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
-.bsteps div{background:rgba(255,255,255,.1);border-radius:12px;padding:16px;transition:transform .25s,background .25s}
-.bsteps div:hover{transform:translateY(-4px);background:rgba(255,255,255,.16)}
-.bsteps b{display:block;font-size:17px;margin-bottom:4px}
-.bsteps span{color:#dfe2ff;font-size:15px}
-.budget .btn{background:#fff;color:var(--deep);border-color:#fff;margin-top:18px}
-@media(max-width:820px){.budget .wrap{grid-template-columns:1fr}}
-</style>
-<section class="band budget" id="budget"><div class="wrap">
-  <div>
-    <h2>Any automation, in your budget</h2>
-    <p>Website, CRM, inventory management, reports or anything else your business needs. You choose the budget, and we build the best automation for it.</p>
-    <a class="btn" href="https://wa.me/917433866286?text=Hello%2C%20I%20want%20an%20automation%20in%20my%20budget.">Tell us your budget</a>
-  </div>
-  <div class="bsteps">
-    <div><b>You set the budget</b><span>Share what you need and how much you want to spend.</span></div>
-    <div><b>We build the best fit</b><span>The right automation for that budget, nothing you don't need.</span></div>
-    <div><b>Pay after it works</b><span>You pay nothing until you see it working.</span></div>
-  </div>
-</div></section>
 
 <style>
 .work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:22px}
@@ -485,7 +459,7 @@ const svcs=[
 ['wa','WhatsApp lead follow-up','Every new lead gets a reply in seconds, 24/7. Details are saved to your sheet or CRM, and callers get reminders so no lead goes cold.'],
 ['crm','CRM for calling teams','All leads in one place with call status, follow-up dates and caller attendance, plus automatic caller performance reports for managers.']
 ];
-const also=['Inventory management automation','Websites','Custom software & desktop apps','Outlook & email automation','Power BI & Excel dashboards','Data entry automation','Any custom automation you need'];
+const also=['Websites','Custom software & desktop apps','Outlook & email automation','Power BI & Excel dashboards','Data entry automation'];
 document.getElementById('also').innerHTML=also.map(a=>`<div class="ritem">${a}</div>`).join('');
 document.getElementById('svcs').innerHTML=svcs.map(s=>`<div class="svc"><div class="ic"><svg viewBox="0 0 24 24">${ic[s[0]]}</svg></div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
 
@@ -551,7 +525,7 @@ const fmt=n=>n.toLocaleString('en-IN');
 if(!RM){setInterval(addJob,2200)}
 document.querySelectorAll('.svc,.proj').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')}));
 if(!RM&&'IntersectionObserver' in window){
-  const els=[...document.querySelectorAll('.svc,.ritem,.proj,.bsteps div,.way,.founder .av,.term,.pains div,.flow div')];
+  const els=[...document.querySelectorAll('.svc,.ritem,.proj,.way,.founder .av,.term,.pains div,.flow div')];
   const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');rio.unobserve(e.target)}}),{threshold:.15});
   els.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.top>innerHeight){el.classList.add('rv','pre');el.style.transitionDelay=(i%3)*90+'ms';rio.observe(el)}});
 }
