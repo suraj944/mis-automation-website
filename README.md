@@ -1,21 +1,22 @@
-# MIS Automation
+# DataPilot
 
-Website for **MIS Automation**: automated MIS reporting, websites, desktop applications and custom software/CRM with reporting built in.
+Website for **DataPilot**: data and reporting automation, inventory automation, CRM for calling teams and WhatsApp lead follow-up.
 
-- **Founder:** Suraj Singh, Thane, Maharashtra, India
+- **Founder:** Suraj Singh, Senior Data Analyst, Thane, Maharashtra, India
 - **WhatsApp / Call:** +91 74338 66286
 - **Email:** surajsingh511921@gmail.com
 
-## About the site
+## Pages
+- `index.html`: home page (services, demo, work, pricing, FAQ, founder, contact form)
+- `report-automation.html`, `inventory-management-automation.html`, `crm-for-calling-teams.html`, `whatsapp-lead-follow-up.html`: service pages
+- `privacy-policy.html`, `sitemap.xml`
 
-A single, self-contained `index.html` page (HTML, CSS and JavaScript, no build step) with:
+## Save website leads to a Google Sheet
+1. Create a Google Sheet called "DataPilot Leads".
+2. Extensions → Apps Script. Paste the code from `apps-script/leads.gs`.
+3. Deploy → New deployment → Web app. Execute as **Me**, access **Anyone**. Copy the URL.
+4. In `index.html`, set `const LEADS_URL='YOUR_URL';`
+Until then, the form opens WhatsApp with the visitor's message.
 
-- Services: report automation & MIS, websites, desktop applications, custom software & CRM, dashboards, workflow automation
-- All types of reporting automation, for small to large companies
-- Featured work: SN Financial Services, team attendance CRM for Today Group, web scraping tools, TATA Capital MIS
-- Founder section, process steps and a contact form that opens WhatsApp
-
-## Run it
-
-Open `index.html` in any browser, or host it on GitHub Pages:
-Settings → Pages → Deploy from branch → `main` / root.
+## Add testimonials and screenshots
+In `index.html`, fill the `testimonials` and `screenshots` arrays. Each section stays hidden until it has at least one item.
