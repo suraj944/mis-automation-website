@@ -109,6 +109,11 @@ nav .btn{min-height:42px;padding:0 16px}
 .art{position:relative}
 .three{display:none;position:relative;width:100%;aspect-ratio:1.1;min-height:280px}
 .three canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.three{cursor:grab;touch-action:pan-y;outline:none;user-select:none;-webkit-user-select:none}.three.drag{cursor:grabbing}
+.three:focus-visible{outline:3px solid #8f97ff;outline-offset:6px;border-radius:16px}
+.hint3d{position:absolute;z-index:3;left:50%;bottom:2%;transform:translateX(-50%);background:rgba(11,16,64,.7);color:#fff;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:99px;white-space:nowrap;pointer-events:none;opacity:0;animation:bIn .6s 3s ease-out forwards,hintp 2.4s 3.6s ease-in-out infinite;transition:opacity .4s}
+.hint3d.gone{opacity:0!important;animation:none}
+@keyframes hintp{50%{transform:translateX(-50%) scale(1.05)}}
 .art.is3d .three{display:block}.art.is3d>svg{display:none}
 .badge{position:absolute;z-index:2;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.6);opacity:0;animation:bIn .6s ease-out forwards,float 4s ease-in-out infinite;color:#121a8f;font-weight:700;font-size:13px;padding:7px 12px;border-radius:99px;box-shadow:0 10px 24px rgba(0,0,0,.25);white-space:nowrap}
 .b1{top:8%;left:4%;animation-delay:1.6s,1.6s}.b2{top:48%;right:0;animation-delay:2s,.7s}.b3{bottom:10%;left:10%;animation-delay:2.4s,-.6s}
@@ -131,7 +136,7 @@ nav .btn{min-height:42px;padding:0 16px}
     <ul class="tags"><li>Automated MIS reports</li><li>Websites</li><li>Desktop applications</li><li>Custom CRM</li><li>Dashboards</li><li>Data entry automation</li></ul>
   </div>
   <div class="art" aria-label="Illustration: data from Excel, a website and a CRM flows into an automation engine that sends a formatted report to a phone and email">
-    <div class="three" id="three"><span class="badge b1">📈 Live report</span><span class="badge b2">✅ Target 104%</span><span class="badge b3">⚡ Auto-sent 9:00 AM</span></div>
+    <div class="three" id="three" tabindex="0" role="img" aria-label="3D live report chart. Tap or press Enter to spin it, drag to rotate."><span class="hint3d">👆 Tap or drag to rotate</span><span class="badge b1">📈 Live report</span><span class="badge b2">✅ Target 104%</span><span class="badge b3">⚡ Auto-sent 9:00 AM</span></div>
     <svg viewBox="0 0 560 440" role="img">
       <defs>
         <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b38e8"/><stop offset="1" stop-color="#1a249e"/></linearGradient>
@@ -859,6 +864,14 @@ if(!RM&&'IntersectionObserver' in window){
   function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.fov=w<480?40:34;C.updateProjectionMatrix()}
   const ro=new ResizeObserver(size);ro.observe(box);size();
   let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+  // touch / click to spin 360°, drag to rotate with inertia
+  let yaw=0,yawT=0,vel=0,down=false,px=0,moved=0,spinFrom=0,spinT=-1;
+  box.addEventListener('pointerdown',e=>{down=true;px=e.clientX;moved=0;vel=0;spinT=-1;box.setPointerCapture(e.pointerId);box.classList.add('drag')});
+  box.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-px;px=e.clientX;moved+=Math.abs(dx);const d=dx*.012;yawT+=d;vel=d/.016});
+  const end=e=>{if(!down)return;down=false;box.classList.remove('drag');if(moved<6){spinFrom=yawT;spinT=0;hint&&hint.classList.add('gone')}else{hint&&hint.classList.add('gone')}};
+  box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
+  box.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();spinFrom=yawT;spinT=0}});
+  const hint=box.querySelector('.hint3d');
   let vis=true,last=performance.now(),acc=0,age=0;
   const io=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;last=performance.now();loop()}vis=v},{threshold:0});io.observe(box);
   const ease=k=>1-Math.pow(1-Math.min(1,Math.max(0,k)),3);
@@ -883,7 +896,10 @@ if(!RM&&'IntersectionObserver' in window){
       c.position.copy(P0);c.rotation.x+=dt*2;c.rotation.y+=dt*1.5;c.material.opacity=Math.sin(k*Math.PI)*ease(age-1)}
     const intro=ease(age/1.8),tx=CAM.x*(1+.6*(1-intro))+mx*2.4,ty=CAM.y*(1+.5*(1-intro))-my*1.6,tz=CAM.z*(1+.6*(1-intro));
     C.position.x+=(tx-C.position.x)*.08;C.position.y+=(ty-C.position.y)*.08;C.position.z+=(tz-C.position.z)*.08;
-    G.rotation.y=Math.sin(t*.25)*.12;C.lookAt(look);R.render(S,C);
+    if(spinT>=0){spinT+=dt/1.4;const k=Math.min(1,spinT),e2=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;yawT=spinFrom+e2*Math.PI*2;if(k>=1){spinT=-1}}
+    else if(!down&&Math.abs(vel)>.001){yawT+=vel*dt;vel*=Math.pow(.04,dt)}
+    yaw+=(yawT-yaw)*Math.min(1,dt*10);
+    G.rotation.y=Math.sin(t*.25)*.12+yaw;C.lookAt(look);R.render(S,C);
   }
   function loop(){if(!vis)return;const n=performance.now(),dt=Math.min(.05,(n-last)/1000);last=n;frame(dt,n/1000);requestAnimationFrame(loop)}
   if(RM){age=10;for(let i=0;i<N;i++)cur[i]=tgt[i];C.position.set(CAM.x,CAM.y,CAM.z);frame(0,0);return}
@@ -976,10 +992,11 @@ if(!RM&&'IntersectionObserver' in window){
   gear.position.set(.85,-.75,.32);L.add(gear);
   function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
   new ResizeObserver(size).observe(host);size();
+  let spin=-1;host.addEventListener('click',()=>{spin=0});
   let tx=0,ty=0;host.addEventListener('pointermove',e=>{const b=host.getBoundingClientRect();tx=((e.clientY-b.top)/b.height-.5)*.8;ty=((e.clientX-b.left)/b.width-.5)*1.2});host.addEventListener('pointerleave',()=>{tx=0;ty=0});
   let vis=false,last=performance.now();
   new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;last=performance.now();loop()}vis=v}).observe(host);
-  function frame(t,dt){gear.rotation.z-=dt*1.2;L.rotation.y+=((ty+Math.sin(t*.6)*.35)-L.rotation.y)*.08;L.rotation.x+=((tx+Math.sin(t*.4)*.08)-L.rotation.x)*.08;L.position.y=Math.sin(t*1.2)*.08;R.render(S,C)}
+  function frame(t,dt){gear.rotation.z-=dt*(spin>=0?6:1.2);let extra=0;if(spin>=0){spin+=dt/1.2;const k=Math.min(1,spin);extra=(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2)*Math.PI*2;if(k>=1)spin=-1}L.rotation.y+=((ty+Math.sin(t*.6)*.35)-L.rotation.y)*.08;L.children.length;L.rotation.y=L.rotation.y%(Math.PI*2);if(extra)L.rotation.y=(ty+Math.sin(t*.6)*.35)+extra;L.rotation.x+=((tx+Math.sin(t*.4)*.08)-L.rotation.x)*.08;L.position.y=Math.sin(t*1.2)*.08;R.render(S,C)}
   function loop(){if(!vis)return;const n=performance.now(),dt=Math.min(.05,(n-last)/1000);last=n;frame(n/1000,dt);if(!RM)requestAnimationFrame(loop)}
   if(RM){frame(0,0)}
 })();
