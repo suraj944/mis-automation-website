@@ -7,6 +7,7 @@
 <meta name="description" content="DataPilot, Thane: report automation, inventory automation, CRM for calling teams and WhatsApp lead follow-up. Free demo first, pay only when it works.">
 <meta name="claude:search" content="A one-page business website for DataPilot, a data and reporting automation business. Visitors read about automated reports, data entry automation, email automation, AI WhatsApp bots, pricing, websites, desktop applications, custom CRM software and past projects, then contact the developer on WhatsApp, phone or email. Clean white and ultramarine design with a full-page 3D background of floating shapes, a 3D animated live chart, a WhatsApp report demo, FAQ and lead form, set in Inter, with rotating headline words, a live automation feed demo and scroll animations with an illustrated hero showing data flowing into an automatic report. Also a services landing page or agency homepage.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2064%2064%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233a48ff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23121a8f%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23lg%29%22/%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%2213%22%20y%3D%2234%22%20width%3D%227%22%20height%3D%2215%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2226%22%20width%3D%227%22%20height%3D%2223%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2235%22%20y%3D%2218%22%20width%3D%227%22%20height%3D%2231%22%20rx%3D%222%22%20opacity%3D%22.55%22/%3E%3C/g%3E%3Cpath%20d%3D%22M13%2022l11-6%209%205%2012-8%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cg%20transform%3D%22translate%2846%2044%29%22%3E%3Cpath%20d%3D%22M-2.5-11h5l1%203.4%203%201.3%203.2-1.7%203.5%203.5-1.7%203.2%201.3%203%203.4%201v5l-3.4%201-1.3%203%201.7%203.2-3.5%203.5-3.2-1.7-3%201.3-1%203.4h-5l-1-3.4-3-1.3-3.2%201.7-3.5-3.5%201.7-3.2-1.3-3-3.4-1v-5l3.4-1%201.3-3-1.7-3.2%203.5-3.5%203.2%201.7%203-1.3z%22%20fill%3D%22%23ff5a3c%22%20transform%3D%22scale%28.75%29%22/%3E%3Ccircle%20r%3D%223.4%22%20fill%3D%22%23121a8f%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" as="script" crossorigin="anonymous">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -110,6 +111,13 @@ nav .btn{min-height:42px;padding:0 16px}
 .three{display:none;position:relative;width:100%;aspect-ratio:1.1;min-height:280px}
 .three canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
 .art.is3d .three{display:block}.art.is3d>svg{display:none}
+.art.loading3d>svg{display:none}
+.art.loading3d .three{display:block}
+.art.loading3d .three::before{content:"";position:absolute;inset:12% 8%;border-radius:50%;background:radial-gradient(circle,rgba(143,151,255,.35),rgba(143,151,255,0) 65%);animation:pulse3d 1.6s ease-in-out infinite}
+.art.loading3d .badge{animation:none;opacity:0}
+@keyframes pulse3d{50%{transform:scale(.9);opacity:.5}}
+.art.is3d .three canvas{animation:fade3d .8s ease-out both}
+@keyframes fade3d{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 .badge{position:absolute;z-index:2;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.6);opacity:0;animation:bIn .6s ease-out forwards,float 4s ease-in-out infinite;color:#121a8f;font-weight:700;font-size:13px;padding:7px 12px;border-radius:99px;box-shadow:0 10px 24px rgba(0,0,0,.25);white-space:nowrap}
 .b1{top:8%;left:4%;animation-delay:1.6s,1.6s}.b2{top:48%;right:0;animation-delay:2s,.7s}.b3{bottom:10%;left:10%;animation-delay:2.4s,-.6s}
 @keyframes bIn{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1}}
@@ -130,7 +138,7 @@ nav .btn{min-height:42px;padding:0 16px}
     </div>
     <ul class="tags"><li>Automated MIS reports</li><li>Websites</li><li>Desktop applications</li><li>Custom CRM</li><li>Dashboards</li><li>Data entry automation</li></ul>
   </div>
-  <div class="art" aria-label="Illustration: data from Excel, a website and a CRM flows into an automation engine that sends a formatted report to a phone and email">
+  <div class="art loading3d" aria-label="Illustration: data from Excel, a website and a CRM flows into an automation engine that sends a formatted report to a phone and email">
     <div class="three" id="three"><span class="badge b1">📈 Live report</span><span class="badge b2">✅ Target 104%</span><span class="badge b3">⚡ Auto-sent 9:00 AM</span></div>
     <svg viewBox="0 0 560 440" role="img">
       <defs>
@@ -782,7 +790,8 @@ if(!RM&&'IntersectionObserver' in window){
 }
 }
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script>{const a=document.querySelector('.art.loading3d');if(a){let ok=false;try{const c=document.createElement('canvas');ok=!!(c.getContext('webgl')||c.getContext('experimental-webgl'))}catch(e){}if(!ok)a.classList.remove('loading3d');else setTimeout(()=>{if(!a.classList.contains('is3d'))a.classList.remove('loading3d')},6000)}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer crossorigin="anonymous"></script>
 <script defer>document.addEventListener("DOMContentLoaded",()=>{// 3D hero v2: entrance, gradient glass bars with edges, glow, particles, data network, live KPI card. Falls back to SVG if WebGL/three.js unavailable.
 (function(){
   const box=document.getElementById('three'),art=box&&box.closest('.art');
@@ -791,7 +800,7 @@ if(!RM&&'IntersectionObserver' in window){
   let R;try{R=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'})}catch(e){return}
   if(!R.getContext())return;
   R.setPixelRatio(Math.min(devicePixelRatio,1.6));R.outputEncoding=T.sRGBEncoding;
-  box.appendChild(R.domElement);art.classList.add('is3d');
+  box.appendChild(R.domElement);art.classList.add('is3d');art.classList.remove('loading3d');
   const S=new T.Scene(),C=new T.PerspectiveCamera(34,1,.1,100);
   const CAM={x:8.4,y:6.3,z:10.9};C.position.set(CAM.x*1.6,CAM.y*1.5,CAM.z*1.6);
   S.add(new T.HemisphereLight(0xb8beff,0x0b1040,.55));
