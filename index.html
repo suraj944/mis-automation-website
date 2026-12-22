@@ -107,11 +107,12 @@ nav .btn{min-height:42px;padding:0 16px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
 .tags li{border:1px solid #4c55c9;border-radius:99px;padding:5px 13px;font-size:14px;color:#dfe2ff}
 .art svg{width:100%;height:auto;display:block}
+.still3d{width:100%;height:auto;display:block;animation:fade3d .8s ease-out both}
 .art{position:relative}
 .three{display:none;position:relative;width:100%;aspect-ratio:1.1;min-height:280px}
 .three canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
-.art.is3d .three{display:block}.art.is3d>svg{display:none}
-.art.loading3d>svg{display:none}
+.art.is3d .three{display:block}.art.is3d>.still3d{display:none}
+.art.loading3d>.still3d{display:none}
 .art.loading3d .three{display:block}
 .art.loading3d .three::before{content:"";position:absolute;inset:12% 8%;border-radius:50%;background:radial-gradient(circle,rgba(143,151,255,.35),rgba(143,151,255,0) 65%);animation:pulse3d 1.6s ease-in-out infinite}
 .art.loading3d .badge{animation:none;opacity:0}
@@ -140,61 +141,7 @@ nav .btn{min-height:42px;padding:0 16px}
   </div>
   <div class="art loading3d" aria-label="Illustration: data from Excel, a website and a CRM flows into an automation engine that sends a formatted report to a phone and email">
     <div class="three" id="three"><span class="badge b1">📈 Live report</span><span class="badge b2">✅ Target 104%</span><span class="badge b3">⚡ Auto-sent 9:00 AM</span></div>
-    <svg viewBox="0 0 560 440" role="img">
-      <defs>
-        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b38e8"/><stop offset="1" stop-color="#1a249e"/></linearGradient>
-        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4e7ff"/></linearGradient>
-      </defs>
-      <circle cx="300" cy="215" r="190" fill="#1b2499"/>
-      <circle cx="300" cy="215" r="130" fill="#20299f"/>
-      <!-- sources -->
-      <g font-family="Inter,sans-serif" font-size="13" font-weight="600">
-        <g transform="translate(18,48)"><rect x="6" y="8" width="128" height="86" rx="10" fill="#0c124f" opacity=".5"/><rect width="128" height="86" rx="10" fill="url(#g2)"/><rect width="128" height="22" rx="10" fill="#1f8a4c"/><rect y="12" width="128" height="10" fill="#1f8a4c"/>
-          <g stroke="#c9cde6"><line x1="10" y1="38" x2="118" y2="38"/><line x1="10" y1="54" x2="118" y2="54"/><line x1="10" y1="70" x2="118" y2="70"/><line x1="48" y1="28" x2="48" y2="80"/><line x1="86" y1="28" x2="86" y2="80"/></g>
-          <text x="64" y="104" fill="#fff" text-anchor="middle">Excel / Sheets</text></g>
-        <g transform="translate(18,176)"><rect x="6" y="8" width="128" height="86" rx="10" fill="#0c124f" opacity=".5"/><rect width="128" height="86" rx="10" fill="url(#g2)"/><rect width="128" height="18" rx="10" fill="#d6daf5"/><circle cx="12" cy="9" r="3" fill="#ff6b5b"/><circle cx="22" cy="9" r="3" fill="#ffc53d"/><circle cx="32" cy="9" r="3" fill="#3ccf6e"/>
-          <rect x="12" y="28" width="60" height="9" rx="3" fill="#1d2bd8"/><rect x="12" y="44" width="104" height="6" rx="3" fill="#c9cde6"/><rect x="12" y="56" width="84" height="6" rx="3" fill="#c9cde6"/><rect x="12" y="68" width="40" height="10" rx="4" fill="#1d2bd8"/>
-          <text x="64" y="104" fill="#fff" text-anchor="middle">Website forms</text></g>
-        <g transform="translate(18,304)"><rect x="6" y="8" width="128" height="86" rx="10" fill="#0c124f" opacity=".5"/><rect width="128" height="86" rx="10" fill="url(#g2)"/>
-          <circle cx="26" cy="30" r="10" fill="#9aa2ff"/><rect x="44" y="24" width="68" height="6" rx="3" fill="#c9cde6"/><rect x="44" y="34" width="44" height="5" rx="2" fill="#dfe2f5"/>
-          <circle cx="26" cy="60" r="10" fill="#ffb4a8"/><rect x="44" y="54" width="68" height="6" rx="3" fill="#c9cde6"/><rect x="44" y="64" width="50" height="5" rx="2" fill="#dfe2f5"/>
-          <text x="64" y="104" fill="#fff" text-anchor="middle">CRM &amp; attendance</text></g>
-      </g>
-      <!-- flow lines -->
-      <g fill="none" stroke="#8f97ff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round">
-        <path class="flow" d="M150 92 C 210 92, 210 210, 252 214"/>
-        <path class="flow" d="M150 220 L 252 220"/>
-        <path class="flow" d="M150 348 C 210 348, 210 230, 252 226"/>
-        <path class="flow" d="M348 220 L 392 220"/>
-      </g>
-      <!-- engine -->
-      <g transform="translate(300,220)">
-        <circle r="52" fill="#0c124f" opacity=".45" transform="translate(6,8)"/>
-        <g class="gear">
-          <path d="M-8-50h16l3 12 10 4 11-6 11 11-6 11 4 10 12 3v16l-12 3-4 10 6 11-11 11-11-6-10 4-3 12h-16l-3-12-10-4-11 6-11-11 6-11-4-10-12-3v-16l12-3 4-10-6-11 11-11 11 6 10-4z" fill="#fff"/>
-          <circle r="22" fill="#1d2bd8"/>
-        </g>
-        <text y="80" fill="#fff" font-family="Inter,sans-serif" font-size="14" font-weight="600" text-anchor="middle">Automation engine</text>
-      </g>
-      <!-- report -->
-      <g transform="translate(398,92)">
-        <rect x="8" y="10" width="148" height="196" rx="12" fill="#0c124f" opacity=".5"/>
-        <rect width="148" height="196" rx="12" fill="#fff"/>
-        <rect x="14" y="14" width="76" height="10" rx="4" fill="#14110f"/>
-        <rect x="14" y="30" width="50" height="6" rx="3" fill="#b8bcd8"/>
-        <g fill="#1d2bd8"><rect x="18" y="104" width="16" height="30"/><rect x="42" y="84" width="16" height="50"/><rect x="66" y="94" width="16" height="40"/><rect x="90" y="66" width="16" height="68"/><rect x="114" y="54" width="16" height="80" fill="#ff5a3c"/></g>
-        <line x1="14" y1="134" x2="134" y2="134" stroke="#14110f" stroke-width="1.5"/>
-        <g fill="#e8eaf8"><rect x="14" y="146" width="120" height="10" rx="2"/><rect x="14" y="162" width="120" height="10" rx="2"/></g>
-        <rect x="14" y="178" width="120" height="10" rx="2" fill="#ffe1da"/>
-        <text x="74" y="226" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle">Formatted report</text>
-      </g>
-      <!-- delivery chips -->
-      <g font-family="Inter,sans-serif" font-size="12" font-weight="600">
-        <g transform="translate(392,340)"><rect width="76" height="30" rx="15" fill="#25d366"/><text x="38" y="20" fill="#06331a" text-anchor="middle">WhatsApp</text></g>
-        <g transform="translate(476,340)"><rect width="66" height="30" rx="15" fill="#fff"/><text x="33" y="20" fill="#1d2bd8" text-anchor="middle">Email</text></g>
-        <text x="467" y="396" fill="#c9cdff" text-anchor="middle">Sent at 9:00 AM daily</text>
-      </g>
-    </svg>
+    <img class="still3d" src="images/hero-3d.webp" width="900" height="818" alt="3D live report chart with bars, a trend line and an automation gear">
   </div>
 </div></header>
 
