@@ -29,6 +29,35 @@ a{color:var(--blue)}
 .todo{background:#fff3b0;color:#5a4500;border-radius:4px;padding:0 4px;font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style>
+@media(max-width:600px){
+ .band{padding-block:34px}
+ h2{font-size:26px}
+ .hero h1{font-size:31px}
+ .hero .lead{font-size:16px}
+ .rot{font-size:19px}
+ .tags{display:none}
+ .ctas .btn,.proof .btn,.budget .btn,.sub .btn{width:100%}
+ .ritem{font-size:14px;padding:7px 12px}
+ .rlist{gap:8px}
+ .svc{padding:18px}.svc h3{font-size:19px}
+ .proj{padding:18px}
+ .pains div{padding:14px 16px}
+ .hq{padding:18px 20px}.hq p{font-size:18px}
+ .q p{font-size:20px}
+ .trust .wrap{gap:6px 18px}.trust a{font-size:15px}
+ .ptab th,.ptab td{padding:10px 12px}
+ .sub{padding:20px}
+ .founder .wrap{justify-items:start}
+ .way{padding:14px 16px}.way b{font-size:16px;overflow-wrap:anywhere}
+ form#f{padding:18px!important}
+ .fhead h3{font-size:20px}
+ .faq summary{font-size:16px;padding:14px 16px}
+ footer .wrap{flex-direction:column}
+ .term{min-height:0}
+ .log div{grid-template-columns:auto minmax(0,1fr);}.log div b{grid-column:2}
+}
+</style>
 </head>
 <body>
 
@@ -450,11 +479,49 @@ nav .btn{min-height:42px;padding:0 16px}
 .way small{display:block;color:var(--mut);font-size:14px}
 .way b{font-size:18px}
 form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;display:grid;gap:14px}
-label{font-weight:600;font-size:15px;display:grid;gap:6px}
+label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+form{gap:6px!important}
+form#f{padding:clamp(22px,3vw,32px)!important;box-shadow:0 20px 50px rgba(18,26,143,.10);border-radius:18px!important}
+.fhead{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:10px}
+.fhead h3{font-size:22px;margin:0 0 4px}.fhead p{margin:0;color:var(--mut);font-size:15px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr}}
+#sb{width:100%;min-height:52px;font-size:17px;margin-top:6px}
+.trustl{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:13.5px;color:var(--mut)}
+.trustl li{position:relative;padding-left:20px}
+.trustl li::before{content:"";position:absolute;left:2px;top:5px;width:10px;height:6px;border-left:2px solid #1f9d55;border-bottom:2px solid #1f9d55;transform:rotate(-45deg)}
+#fnote{text-align:center}
+.req-note{margin:0 0 4px;font-size:13px;color:var(--mut)}.req-note span,.rq{color:#d4381c}
+.opt{font-weight:400;color:var(--mut);font-size:14px}
+[hidden]{display:none!important}
+.fld{display:grid;margin-bottom:6px;align-content:start;align-self:start}
+.fgrid{align-items:start}
+.phw:has(.ok){border-color:#1f9d55}
+.fld input,.fld select,.fld textarea{transition:border-color .2s,box-shadow .2s}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 22%,transparent)}
+.fld [aria-invalid=true]{border-color:#d4381c!important;box-shadow:0 0 0 3px rgba(212,56,28,.14)!important;background:light-dark(#fff8f6,#2a1512)}
+.fld .ok{border-color:#1f9d55}
+.err{color:#c4311a;font-size:13.5px;font-weight:500;margin:6px 0 0;min-height:0}
+.err:not(:empty)::before{content:"! ";display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#d4381c;color:#fff;font-size:11px;font-weight:800;margin-right:6px;vertical-align:1px;content:"!"}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+.lnk{background:none;border:0;padding:0;color:var(--blue);font:inherit;text-decoration:underline;cursor:pointer;min-height:24px}
+.phw{display:flex;border:1px solid var(--line);border-radius:9px;background:var(--bg);transition:border-color .2s,box-shadow .2s}
+.phw:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 22%,transparent)}
+.phw .cc{display:grid;place-items:center;padding:0 12px;border-right:1px solid var(--line);color:var(--mut);font-weight:600}
+.phw input{border:0!important;box-shadow:none!important;background:transparent!important;flex:1}
+.phw:has([aria-invalid=true]){border-color:#d4381c;box-shadow:0 0 0 3px rgba(212,56,28,.14)}
+.phw.intl .cc{display:none}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.cnt{font-size:12.5px;color:var(--mut);margin-top:6px;white-space:nowrap}.cnt.hi{color:#c4311a}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+button.btn{font:inherit;font-weight:700;cursor:pointer}
+button.btn:disabled{opacity:.7;cursor:wait}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 input,select,textarea{font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);min-height:48px;width:100%}
 textarea{min-height:100px;resize:vertical}
 .note{font-size:14px;color:var(--mut);margin:0}
-.ck{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;color:var(--mut)}.ck input{width:20px;min-height:20px;height:20px;margin-top:2px;flex:none}
+.ck{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;color:var(--mut);margin:4px 0 0;cursor:pointer}.ck>span{flex:1}.ck input{width:20px;min-height:20px;height:20px;margin-top:2px;flex:none}
 .thanks{background:#e9f8ef;color:#145c34;border-radius:12px;padding:16px;display:grid;gap:8px}.thanks .btn{background:#1f9d55;border-color:#1f9d55}
 @media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
 </style>
@@ -469,26 +536,62 @@ textarea{min-height:100px;resize:vertical}
       <a class="way" href="https://github.com/suraj944"><small>Software &amp; source code</small><b>github.com/suraj944</b></a>
     </div>
   </div>
-  <form id="f">
-    <label for="nm">Your name<input id="nm" autocomplete="name" required></label>
-    <label for="ph">Phone / WhatsApp<input id="ph" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+91 98765 43210"></label>
-    <label for="co">Company<input id="co" autocomplete="organization"></label>
-    <label for="nd">What do you need?
-      <select id="nd">
-        <option>Report automation / MIS</option><option>Website with reports</option><option>Desktop application</option><option>Custom software / CRM</option><option>Outlook / email automation</option><option>AI WhatsApp bot</option><option>CRM & calling automation</option><option>Team attendance CRM</option><option>Dashboard</option><option>Data entry automation</option><option>Monthly subscription (₹15,000)</option><option>Something else</option>
-      </select></label>
-    <label for="ms">Details<input id="ms" placeholder="Which reports do you make today?"></label>
-    <label class="ck" for="ok"><input id="ok" type="checkbox" required> I agree that DataPilot can contact me about my request, as described in the <a href="privacy-policy.html">privacy policy</a>.</label>
+  <form id="f" novalidate>
+    <div class="fhead"><h3>Book your free demo</h3><p>Fill in your details and we'll get back to you within one working day.</p></div>
+    <p class="req-note"><span aria-hidden="true">*</span> Required fields</p>
+    <div class="fgrid">
+    <div class="fld">
+      <label for="nm">Your name <span class="rq" aria-hidden="true">*</span></label>
+      <input id="nm" name="name" autocomplete="name" required minlength="2" maxlength="60" placeholder="e.g. Rahul Sharma" aria-describedby="nm-e">
+      <p class="err" id="nm-e" aria-live="polite"></p>
+    </div>
+    <div class="fld">
+      <label for="ph">Phone / WhatsApp <span class="rq" aria-hidden="true">*</span></label>
+      <div class="phw"><span class="cc">+91</span><input id="ph" name="phone" type="tel" autocomplete="tel-national" inputmode="numeric" required maxlength="20" placeholder="98765 43210" aria-describedby="ph-e ph-h"></div>
+      <p class="hint" id="ph-h">10-digit Indian mobile number. Outside India? <button type="button" class="lnk" id="intl">Use an international number</button></p>
+      <p class="err" id="ph-e" aria-live="polite"></p>
+    </div>
+    <div class="fld">
+      <label for="em">Email <span class="opt">(optional)</span></label>
+      <input id="em" name="email" type="email" autocomplete="email" maxlength="100" placeholder="name@company.com" aria-describedby="em-e">
+      <p class="err" id="em-e" aria-live="polite"></p>
+    </div>
+    <div class="fld">
+      <label for="co">Company <span class="opt">(optional)</span></label>
+      <input id="co" name="company" autocomplete="organization" maxlength="80" placeholder="e.g. Sharma Distributors" aria-describedby="co-e">
+      <p class="err" id="co-e" aria-live="polite"></p>
+    </div>
+    </div>
+    <div class="fld">
+      <label for="nd">What do you need? <span class="rq" aria-hidden="true">*</span></label>
+      <select id="nd" name="need" required aria-describedby="nd-e"><option value="" selected disabled>Select a service</option><option>Report automation / MIS</option><option>Website with reports</option><option>Desktop application</option><option>Custom software / CRM</option><option>Outlook / email automation</option><option>AI WhatsApp bot</option><option>CRM &amp; calling automation</option><option>Team attendance CRM</option><option>Dashboard</option><option>Data entry automation</option><option>Monthly subscription (₹15,000)</option><option>Something else</option></select>
+      <p class="err" id="nd-e" aria-live="polite"></p>
+    </div>
+    <div class="fld">
+      <label for="ms">Tell us a little more <span class="rq" aria-hidden="true">*</span></label>
+      <textarea id="ms" name="details" required minlength="10" maxlength="500" rows="3" placeholder="e.g. We make a daily sales report in Excel for 5 branches. It takes 2 hours every evening." aria-describedby="ms-e ms-c"></textarea>
+      <div class="row"><p class="err" id="ms-e" aria-live="polite"></p><span class="cnt" id="ms-c">0 / 500</span></div>
+    </div>
+    <input class="hp" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="fld">
+      <label class="ck" for="ok"><input id="ok" name="consent" type="checkbox" required aria-describedby="ok-e"><span>I agree that DataPilot can contact me about my request, as described in the <a href="privacy-policy.html">privacy policy</a>. <span class="rq" aria-hidden="true">*</span></span></label>
+      <p class="err" id="ok-e" aria-live="polite"></p>
+    </div>
     <button class="btn" type="submit" id="sb">Book my free demo</button>
-    <p class="note" id="fnote">We'll reply within one working day. Prefer WhatsApp? <a href="https://wa.me/917433866286">Message us directly</a>.</p>
-    <div class="thanks" id="thanks" hidden><b>Thank you! We've received your request.</b><span>We'll contact you within one working day. Want a faster reply?</span><a class="btn" id="wafast" href="https://wa.me/917433866286">Send it on WhatsApp too</a></div>
-
+    <ul class="trustl"><li>Free demo, no payment</li><li>Reply within 1 working day</li><li>No spam, ever</li></ul>
+    <p class="note" id="fnote">Prefer WhatsApp? <a href="https://wa.me/917433866286">Message us directly</a>.</p>
+    <div class="thanks" id="thanks" hidden tabindex="-1"><b>Thank you! We've received your request.</b><span>We'll contact you within one working day. Want a faster reply?</span><a class="btn" id="wafast" href="https://wa.me/917433866286">Send it on WhatsApp too</a></div>
   </form>
 </div></section>
 
 <style>
 footer{background:var(--deep);color:#c9cdff;padding:28px max(5vw,16px);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer{padding:36px max(5vw,16px) 90px!important}
+.fw{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.fw b{display:block;color:#fff;margin-bottom:8px}.fw a{display:block;margin:5px 0;color:#c9cdff;text-decoration:none}.fw a:hover{color:#fff;text-decoration:underline}.fw p{margin:0;max-width:40ch}
+.fb{font-size:20px}
+.copy{max-width:1240px;margin:24px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.15);font-size:13px}
+@media(max-width:760px){.fw{grid-template-columns:1fr}}
 footer b{color:#fff}
 </style>
 <style>
@@ -500,10 +603,11 @@ footer b{color:#fff}
 @media(max-width:600px){.fab span{display:none}.fab{padding:0;width:56px;justify-content:center}}
 </style>
 <a class="fab" href="https://wa.me/917433866286?text=Hello%2C%20I%20want%20to%20know%20more%20about%20DataPilot." aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg><span>Chat on WhatsApp</span></a>
-<footer><div class="wrap">
-  <span><b>DataPilot</b> · Founder: Suraj Singh · Thane, Maharashtra, India</span>
-  <span>Services: <a href="report-automation.html" style="color:#fff">Report automation</a> · <a href="inventory-management-automation.html" style="color:#fff">Inventory automation</a> · <a href="crm-for-calling-teams.html" style="color:#fff">CRM for calling teams</a> · <a href="whatsapp-lead-follow-up.html" style="color:#fff">WhatsApp follow-up</a> · <a href="privacy-policy.html" style="color:#fff">Privacy policy</a></span>
-</div></footer>
+<footer><div class="fw">
+  <div><b class="fb">DataPilot</b><p>Data and reporting automation for businesses of every size. Founder: Suraj Singh, Senior Data Analyst, Thane, Maharashtra.</p></div>
+  <div><b>Services</b><a href="report-automation.html">Report automation</a><a href="inventory-management-automation.html">Inventory automation</a><a href="crm-for-calling-teams.html">CRM for calling teams</a><a href="whatsapp-lead-follow-up.html">WhatsApp lead follow-up</a></div>
+  <div><b>Contact</b><a href="https://wa.me/917433866286">WhatsApp +91 74338 66286</a><a href="mailto:surajsingh511921@gmail.com">surajsingh511921@gmail.com</a><a href="privacy-policy.html">Privacy policy</a></div>
+</div><p class="copy">© 2026 DataPilot. All rights reserved.</p></footer>
 
 <style>
 #prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#ff5a3c,#8f97ff);z-index:9}
@@ -598,20 +702,52 @@ document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>
 const tl=['Advanced Excel','VBA & Macros','Power Query','Python (Pandas)','SQL','Power BI','Tableau','Google Sheets','Apps Script','JavaScript','Selenium','BeautifulSoup'];
 document.getElementById('tools').innerHTML=tl.map(t=>`<li>${t}</li>`).join('');
 
+const F=document.getElementById('f'),$=id=>document.getElementById(id);
+let intl=false;
+$('intl').addEventListener('click',()=>{intl=!intl;const ph=$('ph');ph.closest('.phw').classList.toggle('intl',intl);ph.maxLength=20;ph.placeholder=intl?'+44 7700 900123':'98765 43210';ph.inputMode=intl?'tel':'numeric';ph.autocomplete=intl?'tel':'tel-national';$('ph-h').firstChild.textContent=intl?'Include your country code. Indian number? ':'10-digit Indian mobile number. Outside India? ';$('intl').textContent=intl?'Use an Indian number':'Use an international number';ph.value='';setErr(ph,'');ph.focus()});
+const digits=x=>x.replace(/\D/g,'');
+const rules={
+  nm:v=>!v?'Please enter your name.':v.length<2?'Name must be at least 2 characters.':!/^[\p{L}][\p{L} .'-]*$/u.test(v)?'Name can only contain letters, spaces, dots, hyphens and apostrophes.':'',
+  ph:v=>{const d=digits(v);if(!d)return 'Please enter your phone number.';
+    if(intl){return !/^\+?[\d\s()-]+$/.test(v)?'Use only digits, spaces and an optional + sign.':(d.length<8||d.length>15)?'International numbers have 8 to 15 digits, including the country code.':''}
+    return d.length!==10?`Mobile number must be exactly 10 digits (you entered ${d.length}).`:!/^[6-9]/.test(d)?'Indian mobile numbers start with 6, 7, 8 or 9.':/^(\d)\1{9}$/.test(d)?'Please enter a real mobile number.':''},
+  em:v=>!v?'':!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)?'Please enter a valid email, like name@company.com.':'',
+  co:v=>v&&v.length<2?'Company name must be at least 2 characters.':'',
+  nd:v=>!v?'Please choose what you need.':'',
+  ms:v=>!v?'Please tell us a little about your requirement.':v.length<10?`Please add a bit more detail (at least 10 characters, you have ${v.length}).`:'',
+  ok:(v,el)=>!el.checked?'Please agree so we can contact you about your request.':''
+};
+function setErr(el,msg){const e=$(el.id+'-e');e.textContent=msg;el.setAttribute('aria-invalid',msg?'true':'false');el.classList.toggle('ok',!msg&&!!el.value&&el.type!=='checkbox')}
+function check(el){const v=el.type==='checkbox'?'':el.value.trim();const m=rules[el.id](v,el);setErr(el,m);return !m}
+const fields=Object.keys(rules).map($);
+fields.forEach(el=>{
+  const touched=()=>el.dataset.t='1';
+  el.addEventListener('blur',()=>{touched();check(el)});
+  el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox'?'change':'input',()=>{if(el.type==='checkbox'||el.tagName==='SELECT'){touched()}if(el.dataset.t)check(el)});
+});
+$('ph').addEventListener('input',e=>{if(intl)return;let d=digits(e.target.value);if(d.length>10&&d.startsWith('91'))d=d.slice(2);else if(d.length>10&&d.startsWith('0'))d=d.slice(1);d=d.slice(0,10);e.target.value=d.length>5?d.slice(0,5)+' '+d.slice(5):d});
+$('nm').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\s{2,}/g,' ')});
+$('ms').addEventListener('input',e=>{const n=e.target.value.length,c=$('ms-c');c.textContent=n+' / 500';c.classList.toggle('hi',n>450)});
 // Paste your Google Apps Script web app URL here to save every enquiry to your Google Sheet.
 const LEADS_URL='';
-document.getElementById('f').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const v=id=>document.getElementById(id).value.trim();
-  const t=`Hello, I'm ${v('nm')}${v('co')?' from '+v('co'):''}. Phone: ${v('ph')}. I need: ${v('nd')}. ${v('ms')}`;
+let busy=false;
+F.addEventListener('submit',async e=>{
+  e.preventDefault();if(busy)return;
+  fields.forEach(el=>el.dataset.t='1');
+  const bad=fields.filter(el=>!check(el));
+  if(bad.length){bad[0].focus();const sb=$('sb');sb.classList.remove('shake');void sb.offsetWidth;sb.classList.add('shake');return}
+  if($('hp').value)return; // bot
+  const v=id=>$(id).value.trim();
+  const phone=intl?'+'+digits(v('ph')):'+91 '+digits(v('ph'));
+  const t=`Hello, I'm ${v('nm')}${v('co')?' from '+v('co'):''}. Phone: ${phone}.${v('em')?' Email: '+v('em')+'.':''} I need: ${v('nd')}. ${v('ms')}`;
   const wa='https://wa.me/917433866286?text='+encodeURIComponent(t);
   if(!LEADS_URL){const a=document.createElement('a');a.href=wa;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();return}
-  const sb=document.getElementById('sb');sb.disabled=true;sb.textContent='Sending…';
+  busy=true;const sb=$('sb');sb.disabled=true;sb.textContent='Sending…';
   try{
-    await fetch(LEADS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:v('nm'),phone:v('ph'),company:v('co'),need:v('nd'),details:v('ms'),page:location.pathname})});
-    document.getElementById('wafast').href=wa;
-    document.getElementById('thanks').hidden=false;document.getElementById('fnote').hidden=true;sb.hidden=true;e.target.reset();
-  }catch(err){location.href=wa}
+    await fetch(LEADS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:v('nm'),phone,email:v('em'),company:v('co'),need:v('nd'),details:v('ms'),page:location.pathname})});
+    $('wafast').href=wa;$('thanks').hidden=false;$('fnote').hidden=true;sb.hidden=true;
+    F.querySelectorAll('.fld,.req-note,.fgrid,.trustl').forEach(x=>x.hidden=true);$('thanks').focus();
+  }catch(err){busy=false;sb.disabled=false;sb.textContent='Book my free demo';location.href=wa}
 });
 
 // Add real client quotes here, e.g. ['Quote text','Name','Role, Company']. The section stays hidden until you add one.

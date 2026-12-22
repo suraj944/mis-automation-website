@@ -57,18 +57,79 @@ details p{margin:0;padding:0 20px 18px;color:var(--mut)}
 .more a{color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:8px 14px;text-decoration:none;font-weight:600}
 footer{background:var(--deep);color:#c9cdff;padding:24px max(5vw,16px);font-size:14px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 footer a{color:#fff}
+
+nav .in{max-width:none}
+.links{display:flex;gap:22px;margin-left:auto}.links a{color:var(--ink);text-decoration:none;font-weight:500}.links a:hover{color:var(--blue)}
+.nbtn{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none}
+.mb{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);place-items:center;cursor:pointer}
+.mb svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media(max-width:900px){.mb{display:grid}.nbtn{display:none}.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 14px;box-shadow:0 12px 24px rgba(0,0,0,.08)}.links a{padding:12px 0;border-bottom:1px solid var(--line)}nav.open .links{display:flex}nav .in{position:relative}}
+.hg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,56px);align-items:center}
+@media(max-width:900px){.hg{grid-template-columns:1fr}}
+.vis{animation:up .9s .25s ease-out both}
+.hero .vn{color:#9aa1e6;font-size:12.5px;text-align:center;margin:10px 0 0}
+.card{background:#fff;color:#14110f;border-radius:16px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.28);font-size:14px}
+.card h4{margin:0 0 12px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.card h4 span{font-size:12px;font-weight:600;color:#1f9d55;background:#e2f6ea;border-radius:99px;padding:3px 9px}
+.card table{width:100%;border-collapse:collapse;font-size:13px}
+.card th{color:#6b6f80;font-weight:600;text-align:left;padding:6px 4px;border-bottom:1px solid #eceef5}
+.card td{padding:8px 4px;border-bottom:1px solid #f1f2f7}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 8px}
+.p1{background:#e2f6ea;color:#0f6b34}.p2{background:#fff1d6;color:#8a5a00}.p3{background:#ffe1da;color:#9b2a14}.p4{background:#e6e9ff;color:#1d2bd8}
+.sbar{height:8px;border-radius:99px;background:#eceef5;overflow:hidden}.sbar i{display:block;height:100%;border-radius:99px;background:#1d2bd8;animation:grow 1.2s .6s ease-out both;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.alert{margin-top:12px;background:#fff4f1;border:1px solid #ffd2c7;color:#9b2a14;border-radius:10px;padding:10px 12px;font-weight:600;font-size:13px}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.kp div{background:#f4f5fc;border-radius:10px;padding:10px}.kp b{display:block;font-size:18px;color:#1d2bd8}.kp small{color:#6b6f80;font-size:11.5px}
+.cbars{display:flex;align-items:flex-end;gap:6px;height:90px;margin-top:6px}.cbars i{flex:1;background:#1d2bd8;border-radius:4px 4px 0 0;animation:rise 1s ease-out both;transform-origin:bottom}.cbars i:last-child{background:#ff5a3c}
+@keyframes rise{from{transform:scaleY(0)}}
+.wa{background:#e9e3da;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.28);font-size:13.5px;color:#14110f}
+.wa .hd{background:#075e54;color:#fff;padding:12px 14px;font-weight:700}
+.wa .bd{padding:12px;display:grid;gap:8px}
+.wa .m{background:#fff;border-radius:4px 12px 12px 12px;padding:9px 11px;max-width:85%;animation:up .5s ease-out both}
+.wa .m.me{background:#d9fdd3;justify-self:end;border-radius:12px 4px 12px 12px}
+.wa .m:nth-child(2){animation-delay:.5s}.wa .m:nth-child(3){animation-delay:1s}.wa .m:nth-child(4){animation-delay:1.5s}.wa .m:nth-child(5){animation-delay:2s}
+@media(max-width:600px){
+ .hero h1{font-size:30px}.hero p{font-size:16px}
+ .hero .btn{width:100%}.hero .promise{display:block}
+ .card{padding:14px;font-size:13px}.card table{font-size:12px}.card td,.card th{padding:6px 3px}
+ .card th:nth-child(4),.card td:nth-child(4){display:none}
+ .kp b{font-size:15px}.kp small{font-size:10.5px}
+ .box{padding:18px}.box h2{font-size:22px}
+ .trust .wrap{justify-content:flex-start;gap:6px 16px}.trust a,.trust b{font-size:14px}
+ .cta .btn{width:100%}
+ summary{font-size:16px;padding:14px 16px}
+}
+.trust{border-bottom:1px solid var(--line);padding:16px max(5vw,16px)}
+.trust .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;justify-content:center}
+.trust span{color:var(--mut);font-size:14px;font-weight:600}.trust a,.trust b{color:var(--ink);font-weight:700;text-decoration:none;font-size:16px}
+footer{display:block!important;padding:36px max(5vw,16px) 20px!important}
+.fw{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.fw b{display:block;color:#fff;margin-bottom:8px}.fw a{display:block;margin:5px 0;text-decoration:none}.fw a:hover{text-decoration:underline}.fw p{margin:0;max-width:40ch}
+.fb{font-size:20px}
+.copy{max-width:1180px;margin:24px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.15);font-size:13px}
+@media(max-width:760px){.fw{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Report automation", "provider": {"@type": "LocalBusiness", "name": "DataPilot", "address": {"@type": "PostalAddress", "addressLocality": "Thane", "addressRegion": "Maharashtra", "addressCountry": "IN"}, "telephone": "+91-7433866286"}, "areaServed": ["Thane", "Mumbai", "Navi Mumbai", "Pune", "India"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which data sources can you use?", "acceptedAnswer": {"@type": "Answer", "text": "Excel files, Google Sheets, CRMs, databases, software exports such as Tally, and email attachments."}}, {"@type": "Question", "name": "Can reports go to WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Reports can be sent on WhatsApp, email, or both, to as many people as you need."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Simple report automations start from ₹3,000. You get a fixed quote after the free demo."}}]}]}</script>
 </head>
 <body>
-<nav><div class="in"><a class="logo" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a48ff"/><stop offset="1" stop-color="#121a8f"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><g fill="#fff"><rect x="13" y="34" width="7" height="15" rx="2"/><rect x="24" y="26" width="7" height="23" rx="2"/><rect x="35" y="18" width="7" height="31" rx="2" opacity=".55"/></g><path d="M13 22l11-6 9 5 12-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(46 44)"><path d="M-2.5-11h5l1 3.4 3 1.3 3.2-1.7 3.5 3.5-1.7 3.2 1.3 3 3.4 1v5l-3.4 1-1.3 3 1.7 3.2-3.5 3.5-3.2-1.7-3 1.3-1 3.4h-5l-1-3.4-3-1.3-3.2 1.7-3.5-3.5 1.7-3.2-1.3-3-3.4-1v-5l3.4-1 1.3-3-1.7-3.2 3.5-3.5 3.2 1.7 3-1.3z" fill="#ff5a3c" transform="scale(.75)"/><circle r="3.4" fill="#121a8f"/></g></svg><span><b>Data</b>Pilot</span></a><a class="back" href="./#services">← All services</a></div></nav>
-<header class="band hero"><div class="wrap">
+<nav><div class="in"><a class="logo" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a48ff"/><stop offset="1" stop-color="#121a8f"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><g fill="#fff"><rect x="13" y="34" width="7" height="15" rx="2"/><rect x="24" y="26" width="7" height="23" rx="2"/><rect x="35" y="18" width="7" height="31" rx="2" opacity=".55"/></g><path d="M13 22l11-6 9 5 12-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(46 44)"><path d="M-2.5-11h5l1 3.4 3 1.3 3.2-1.7 3.5 3.5-1.7 3.2 1.3 3 3.4 1v5l-3.4 1-1.3 3 1.7 3.2-3.5 3.5-3.2-1.7-3 1.3-1 3.4h-5l-1-3.4-3-1.3-3.2 1.7-3.5-3.5 1.7-3.2-1.3-3-3.4-1v-5l3.4-1 1.3-3-1.7-3.2 3.5-3.5 3.2 1.7 3-1.3z" fill="#ff5a3c" transform="scale(.75)"/><circle r="3.4" fill="#121a8f"/></g></svg><span><b>Data</b>Pilot</span></a>
+  <div class="links" id="links"><a href="./#services">Services</a><a href="./#demo">Live demo</a><a href="./#work">Our work</a><a href="./#pricing">Pricing</a><a href="./#faq">FAQ</a><a href="./#contact">Contact</a></div>
+  <a class="nbtn" href="https://wa.me/917433866286?text=Hello%2C%20I%27m%20interested%20in%20report%20automation.%20Can%20I%20see%20a%20free%20demo%3F">Free demo</a>
+  <button class="mb" id="mb" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></nav>
+<header class="band hero"><div class="wrap hg"><div>
   <div class="crumb"><a href="./">DataPilot</a> · Report automation</div>
   <h1>Daily reports that build and send themselves</h1>
   <p>Stop spending every evening in Excel. We automate your daily, weekly and monthly MIS, EOD and sales reports, so they are built from your data and sent on WhatsApp or email at a fixed time, every day.</p>
   <a class="btn" href="https://wa.me/917433866286?text=Hello%2C%20I%27m%20interested%20in%20report%20automation.%20Can%20I%20see%20a%20free%20demo%3F">Get a free demo on WhatsApp</a>
   <div class="promise"><b>You pay ₹0 until you see it working.</b> We build a free demo for your business first.</div>
+</div>
+<div class="vis" aria-hidden="true"><div class="card"><h4>📊 Daily MIS report · 9:00 AM <span>Sent automatically</span></h4>
+<div class="kp"><div><b>₹4.09L</b><small>Today's sales</small></div><div><b>104%</b><small>Target achieved</small></div><div><b>3</b><small>Overdue follow-ups</small></div></div>
+<table><tr><th>Branch</th><th>Sales</th><th>Target</th></tr><tr><td>Thane</td><td>₹1,84,500</td><td><span class="pill p1">112%</span></td></tr><tr><td>Navi Mumbai</td><td>₹1,26,200</td><td><span class="pill p1">101%</span></td></tr><tr><td>Pune</td><td>₹98,700</td><td><span class="pill p2">94%</span></td></tr></table>
+<div class="cbars"><i style="height:55%"></i><i style="height:42%;animation-delay:.1s"></i><i style="height:68%;animation-delay:.2s"></i><i style="height:60%;animation-delay:.3s"></i><i style="height:80%;animation-delay:.4s"></i><i style="height:72%;animation-delay:.5s"></i><i style="height:95%;animation-delay:.6s"></i></div></div><p class="vn">Illustration with sample data</p></div>
 </div></header>
+<section class="trust"><div class="wrap"><span>Trusted by</span><a href="https://snfinancialservices.com/">SN Financial Services</a><a href="https://www.thetodaygroup.in/">Today Group</a><b>+ Pan-India TATA Capital reporting experience</b></div></section>
 <section class="band"><div class="wrap two">
   <div class="box bad"><h2>Sound familiar?</h2><ul><li>Hours spent copy-pasting data into Excel every day</li><li>Reports arrive late, or with mistakes</li><li>Managers wait for numbers instead of acting on them</li><li>One person leaves, and nobody knows how the report works</li></ul></div>
   <div class="box good"><h2>What we build for you</h2><ul><li>Daily, weekly and monthly MIS and EOD reports</li><li>Sales, collection, disbursement and target vs achievement reports</li><li>Branch-wise, team-wise and person-wise summaries</li><li>Formatted Excel, PDF or Google Sheets, with your branding</li><li>Delivery on WhatsApp or email at a fixed time</li><li>Power BI or Excel dashboards for live numbers</li></ul></div>
@@ -102,6 +163,11 @@ footer a{color:#fff}
 </style>
 <a class="fab" href="https://wa.me/917433866286?text=Hello%2C%20I%20want%20to%20know%20more%20about%20DataPilot." aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg><span>Chat on WhatsApp</span></a>
 
-<footer><span><a href="./">DataPilot</a> · Founder: Suraj Singh, Senior Data Analyst · Thane, Maharashtra, India</span><span><a href="privacy-policy.html">Privacy policy</a></span></footer>
+<footer><div class="fw">
+  <div><b class="fb">DataPilot</b><p>Data and reporting automation for businesses of every size. Founder: Suraj Singh, Senior Data Analyst, Thane, Maharashtra.</p></div>
+  <div><b>Services</b><a href="report-automation.html">Report automation</a><a href="inventory-management-automation.html">Inventory automation</a><a href="crm-for-calling-teams.html">CRM for calling teams</a><a href="whatsapp-lead-follow-up.html">WhatsApp lead follow-up</a></div>
+  <div><b>Contact</b><a href="https://wa.me/917433866286">WhatsApp +91 74338 66286</a><a href="mailto:surajsingh511921@gmail.com">surajsingh511921@gmail.com</a><a href="privacy-policy.html">Privacy policy</a></div>
+</div><p class="copy">© 2026 DataPilot. All rights reserved.</p></footer>
+<script>{const n=document.querySelector('nav'),b=document.getElementById('mb');b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>n.classList.remove('open')))}</script>
 </body>
 </html>
