@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DataPilot automation</title>
 <meta name="description" content="DataPilot, Thane: report automation, inventory automation, CRM for calling teams and WhatsApp lead follow-up. Free demo first, pay only when it works.">
-<meta name="claude:search" content="A one-page business website for DataPilot, a data and reporting automation business. Visitors read about automated reports, data entry automation, email automation, AI WhatsApp bots, pricing, websites, desktop applications, custom CRM software and past projects, then contact the developer on WhatsApp, phone or email. Clean white and ultramarine design with a 3D animated live chart, a WhatsApp report demo, FAQ and lead form, set in Inter, with rotating headline words, a live automation feed demo and scroll animations with an illustrated hero showing data flowing into an automatic report. Also a services landing page or agency homepage.">
+<meta name="claude:search" content="A one-page business website for DataPilot, a data and reporting automation business. Visitors read about automated reports, data entry automation, email automation, AI WhatsApp bots, pricing, websites, desktop applications, custom CRM software and past projects, then contact the developer on WhatsApp, phone or email. Clean white and ultramarine design with a full-page 3D background of floating shapes, a 3D animated live chart, a WhatsApp report demo, FAQ and lead form, set in Inter, with rotating headline words, a live automation feed demo and scroll animations with an illustrated hero showing data flowing into an automatic report. Also a services landing page or agency homepage.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2064%2064%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233a48ff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23121a8f%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23lg%29%22/%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%2213%22%20y%3D%2234%22%20width%3D%227%22%20height%3D%2215%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2226%22%20width%3D%227%22%20height%3D%2223%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2235%22%20y%3D%2218%22%20width%3D%227%22%20height%3D%2231%22%20rx%3D%222%22%20opacity%3D%22.55%22/%3E%3C/g%3E%3Cpath%20d%3D%22M13%2022l11-6%209%205%2012-8%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cg%20transform%3D%22translate%2846%2044%29%22%3E%3Cpath%20d%3D%22M-2.5-11h5l1%203.4%203%201.3%203.2-1.7%203.5%203.5-1.7%203.2%201.3%203%203.4%201v5l-3.4%201-1.3%203%201.7%203.2-3.5%203.5-3.2-1.7-3%201.3-1%203.4h-5l-1-3.4-3-1.3-3.2%201.7-3.5-3.5%201.7-3.2-1.3-3-3.4-1v-5l3.4-1%201.3-3-1.7-3.2%203.5-3.5%203.2%201.7%203-1.3z%22%20fill%3D%22%23ff5a3c%22%20transform%3D%22scale%28.75%29%22/%3E%3Ccircle%20r%3D%223.4%22%20fill%3D%22%23121a8f%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,8 +58,19 @@ a{color:var(--blue)}
  .log div{grid-template-columns:auto minmax(0,1fr);}.log div b{grid-column:2}
 }
 </style>
+<style>
+#bg3d{position:fixed;inset:0;z-index:0;pointer-events:none}
+#bg3d canvas{width:100%!important;height:100%!important;display:block}
+body.has3d>*:not(#bg3d):not(script):not(style){position:relative;z-index:1}
+body.has3d nav{position:sticky;z-index:5}
+body.has3d .fab{position:fixed;z-index:8}
+body.has3d #prog{position:fixed;z-index:9}
+body.has3d .pain,body.has3d .proof,body.has3d .contact{background:color-mix(in srgb,var(--pale) 82%,transparent)}
+body.has3d .svc,body.has3d .proj,body.has3d .faq details,body.has3d form#f,body.has3d .ptab{backdrop-filter:blur(3px)}
+</style>
 </head>
 <body>
+<div id="bg3d" aria-hidden="true"></div>
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -98,8 +109,10 @@ nav .btn{min-height:42px;padding:0 16px}
 .three{display:none;position:relative;width:100%;aspect-ratio:1.1;min-height:280px}
 .three canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
 .art.is3d .three{display:block}.art.is3d>svg{display:none}
-.badge{position:absolute;z-index:2;background:rgba(255,255,255,.95);color:#121a8f;font-weight:700;font-size:13px;padding:7px 12px;border-radius:99px;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:float 4s ease-in-out infinite;white-space:nowrap}
-.b1{top:8%;left:4%}.b2{top:20%;right:2%;animation-delay:-1.3s}.b3{bottom:10%;left:10%;animation-delay:-2.6s}
+.badge{position:absolute;z-index:2;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.6);opacity:0;animation:bIn .6s ease-out forwards,float 4s ease-in-out infinite;color:#121a8f;font-weight:700;font-size:13px;padding:7px 12px;border-radius:99px;box-shadow:0 10px 24px rgba(0,0,0,.25);white-space:nowrap}
+.b1{top:8%;left:4%;animation-delay:1.6s,1.6s}.b2{top:48%;right:0;animation-delay:2s,.7s}.b3{bottom:10%;left:10%;animation-delay:2.4s,-.6s}
+@keyframes bIn{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.badge{opacity:1}}
 @keyframes float{50%{transform:translateY(-8px)}}
 @media(max-width:600px){.badge{font-size:11.5px;padding:5px 10px}.three{aspect-ratio:1.15}}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
@@ -767,7 +780,7 @@ if(!RM&&'IntersectionObserver' in window){
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-<script defer>document.addEventListener("DOMContentLoaded",()=>{// 3D hero: live bar chart, data cubes flowing in, automation ring. Falls back to the SVG if WebGL or three.js is unavailable.
+<script defer>document.addEventListener("DOMContentLoaded",()=>{// 3D hero v2: entrance, gradient glass bars with edges, glow, particles, data network, live KPI card. Falls back to SVG if WebGL/three.js unavailable.
 (function(){
   const box=document.getElementById('three'),art=box&&box.closest('.art');
   if(!box||!window.THREE)return;
@@ -776,71 +789,159 @@ if(!RM&&'IntersectionObserver' in window){
   if(!R.getContext())return;
   R.setPixelRatio(Math.min(devicePixelRatio,1.6));R.outputEncoding=T.sRGBEncoding;
   box.appendChild(R.domElement);art.classList.add('is3d');
-  const S=new T.Scene(),C=new T.PerspectiveCamera(36,1,.1,100);
-  C.position.set(8.4,6.3,10.9);
-  S.add(new T.HemisphereLight(0xb8beff,0x0b1040,.6));
-  const dl=new T.DirectionalLight(0xffffff,1.1);dl.position.set(5,9,6);S.add(dl);
-  const pl=new T.PointLight(0xff5a3c,1.2,14);pl.position.set(-3,3,2);S.add(pl);
+  const S=new T.Scene(),C=new T.PerspectiveCamera(34,1,.1,100);
+  const CAM={x:8.4,y:6.3,z:10.9};C.position.set(CAM.x*1.6,CAM.y*1.5,CAM.z*1.6);
+  S.add(new T.HemisphereLight(0xb8beff,0x0b1040,.55));
+  const dl=new T.DirectionalLight(0xffffff,1.15);dl.position.set(5,9,6);S.add(dl);
+  const rim=new T.DirectionalLight(0x8f97ff,.8);rim.position.set(-6,4,-6);S.add(rim);
+  const pl=new T.PointLight(0xff7a5c,1.4,12);pl.position.set(-3,3,1.5);S.add(pl);
   const G=new T.Group();S.add(G);
-  // platform
-  const plat=new T.Mesh(new T.BoxGeometry(8.2,.28,4.6),new T.MeshStandardMaterial({color:0x1b2499,roughness:.55,metalness:.25}));
-  plat.position.y=-.14;G.add(plat);
-  const top=new T.Mesh(new T.PlaneGeometry(8,4.4),new T.MeshBasicMaterial({color:0x2b38e8,transparent:true,opacity:.35}));
-  top.rotation.x=-Math.PI/2;top.position.y=.01;G.add(top);
-  const grid=new T.GridHelper(8,16,0x8f97ff,0x4c55c9);grid.scale.z=4.4/8;grid.position.y=.02;grid.material.transparent=true;grid.material.opacity=.35;G.add(grid);
-  // bars
-  const N=7,bars=[],cur=[],tgt=[];
-  const mBlue=new T.MeshStandardMaterial({color:0x3a48ff,roughness:.35,metalness:.2,emissive:0x101880,emissiveIntensity:.35});
-  const mHot=new T.MeshStandardMaterial({color:0xff5a3c,roughness:.35,metalness:.2,emissive:0x5a1608,emissiveIntensity:.4});
+  // canvas textures
+  const radial=(inner,outer)=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,inner);g.addColorStop(1,outer);x.fillStyle=g;x.fillRect(0,0,128,128);const t=new T.CanvasTexture(c);return t};
+  const glowTex=radial('rgba(143,151,255,1)','rgba(143,151,255,0)'),hotTex=radial('rgba(255,122,92,1)','rgba(255,122,92,0)'),shadowTex=radial('rgba(5,8,40,.7)','rgba(5,8,40,0)'),dotTex=radial('rgba(255,255,255,1)','rgba(255,255,255,0)');
+  // soft shadow + platform
+  const sh=new T.Mesh(new T.PlaneGeometry(13,8),new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=-.32;G.add(sh);
+  const plat=new T.Mesh(new T.BoxGeometry(8.2,.28,4.6),new T.MeshStandardMaterial({color:0x1b2499,roughness:.5,metalness:.3}));plat.position.y=-.14;G.add(plat);
+  const pe=new T.LineSegments(new T.EdgesGeometry(plat.geometry),new T.LineBasicMaterial({color:0x8f97ff,transparent:true,opacity:.6}));pe.position.copy(plat.position);G.add(pe);
+  const grid=new T.GridHelper(8,16,0x8f97ff,0x4c55c9);grid.scale.z=4.4/8;grid.position.y=.02;grid.material.transparent=true;grid.material.opacity=.3;G.add(grid);
+  // gradient bars
+  const N=7,bars=[],edges=[],halos=[],cur=[],tgt=[],grow=[];
+  function gradBox(c1,c2){const g=new T.BoxGeometry(.62,1,.62);g.translate(0,.5,0);const col=[],p=g.attributes.position,a=new T.Color(c1),b=new T.Color(c2);for(let i=0;i<p.count;i++){const k=p.getY(i);const c=a.clone().lerp(b,k);col.push(c.r,c.g,c.b)}g.setAttribute('color',new T.Float32BufferAttribute(col,3));return g}
   for(let i=0;i<N;i++){
-    const m=new T.Mesh(new T.BoxGeometry(.62,1,.62),i===N-1?mHot:mBlue);
+    const hot=i===N-1;
+    const m=new T.Mesh(gradBox(hot?0xd4381c:0x1d2bd8,hot?0xffb4a8:0x9aa4ff),new T.MeshStandardMaterial({vertexColors:true,roughness:.25,metalness:.15,transparent:true,opacity:.95,emissive:hot?0x3a0e05:0x0a1060,emissiveIntensity:.5}));
     m.position.set(-2.85+i*.95,0,.2);G.add(m);bars.push(m);
-    cur.push(.2);tgt.push(1+Math.random()*2.6);
+    const e=new T.LineSegments(new T.EdgesGeometry(m.geometry),new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.35}));e.position.copy(m.position);G.add(e);edges.push(e);
+    const h=new T.Sprite(new T.SpriteMaterial({map:hot?hotTex:glowTex,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:.55}));h.scale.set(1.5,1.5,1);G.add(h);halos.push(h);
+    cur.push(0);tgt.push(1.1+i*.33+Math.random()*.8);grow.push(0);
   }
-  const shuffle=()=>{for(let i=0;i<N;i++)tgt[i]=.9+Math.random()*2.4+(i/N)*1.1;};
-  // trend line + dots
-  const lineMat=new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.9});
+  const shuffle=()=>{for(let i=0;i<N;i++)tgt[i]=.9+Math.random()*1.9+(i/N)*1.4;tgt[N-1]=Math.max(...tgt)+.35;};
+  // trend line + glowing dots
   const lineGeo=new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(new Float32Array(N*3),3));
-  const line=new T.Line(lineGeo,lineMat);G.add(line);
-  const dots=[];const dGeo=new T.SphereGeometry(.09,16,12),dMat=new T.MeshBasicMaterial({color:0xffffff});
-  for(let i=0;i<N;i++){const d=new T.Mesh(dGeo,dMat);G.add(d);dots.push(d)}
-  // automation ring (gear-like)
-  const ring=new T.Group();ring.position.set(-3.6,2.6,-1.6);G.add(ring);
-  ring.add(new T.Mesh(new T.TorusGeometry(.62,.16,16,48),new T.MeshStandardMaterial({color:0xffffff,roughness:.3,metalness:.5})));
-  for(let k=0;k<8;k++){const t=new T.Mesh(new T.BoxGeometry(.22,.3,.28),new T.MeshStandardMaterial({color:0xffffff,roughness:.3,metalness:.5}));const a=k/8*Math.PI*2;t.position.set(Math.cos(a)*.8,Math.sin(a)*.8,0);t.rotation.z=a;ring.add(t)}
-  const hub=new T.Mesh(new T.CylinderGeometry(.32,.32,.3,24),mHot);hub.rotation.x=Math.PI/2;ring.add(hub);
-  // floating report panel
-  const panel=new T.Mesh(new T.BoxGeometry(1.9,1.25,.06),new T.MeshStandardMaterial({color:0xffffff,roughness:.4,transparent:true,opacity:.92}));
-  panel.position.set(3.3,3.1,-1.4);panel.rotation.y=-.35;G.add(panel);
-  for(let r=0;r<3;r++){const b=new T.Mesh(new T.BoxGeometry(1.4-r*.3,.1,.02),new T.MeshBasicMaterial({color:r?0xc9cdff:0x1d2bd8}));b.position.set(-.2+r*.15,.32-r*.25,.05);panel.add(b)}
-  // data cubes flowing from the ring into the bars
-  const cubes=[],cGeo=new T.BoxGeometry(.16,.16,.16);
-  for(let i=0;i<26;i++){const c=new T.Mesh(cGeo,new T.MeshBasicMaterial({color:i%5?0x8f97ff:0xffb4a8,transparent:true}));c.userData={t:Math.random(),b:i%N,s:.18+Math.random()*.18};G.add(c);cubes.push(c)}
-  const P0=new T.Vector3();
+  G.add(new T.Line(lineGeo,new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.95})));
+  const dots=[];for(let i=0;i<N;i++){const d=new T.Sprite(new T.SpriteMaterial({map:dotTex,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));d.scale.set(.42,.42,1);G.add(d);dots.push(d)}
+  // automation gear
+  const metal=new T.MeshStandardMaterial({color:0xffffff,roughness:.25,metalness:.6});
+  const ring=new T.Group();ring.position.set(-3.6,2.7,-1.6);G.add(ring);
+  ring.add(new T.Mesh(new T.TorusGeometry(.62,.16,16,48),metal));
+  for(let k=0;k<8;k++){const t=new T.Mesh(new T.BoxGeometry(.22,.3,.28),metal);const a=k/8*Math.PI*2;t.position.set(Math.cos(a)*.8,Math.sin(a)*.8,0);t.rotation.z=a;ring.add(t)}
+  const hub=new T.Mesh(new T.CylinderGeometry(.32,.32,.3,24),new T.MeshStandardMaterial({color:0xff5a3c,roughness:.3,emissive:0x5a1608,emissiveIntensity:.6}));hub.rotation.x=Math.PI/2;ring.add(hub);
+  const rg=new T.Sprite(new T.SpriteMaterial({map:hotTex,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:.5}));rg.scale.set(3,3,1);ring.add(rg);
+  // orbit ring around gear
+  const orb=new T.Mesh(new T.TorusGeometry(1.25,.015,8,80),new T.MeshBasicMaterial({color:0xffb4a8,transparent:true,opacity:.6}));orb.rotation.x=1.2;ring.add(orb);
+  // live KPI card (canvas texture)
+  const kc=document.createElement('canvas');kc.width=512;kc.height=320;const kx=kc.getContext('2d');const ktex=new T.CanvasTexture(kc);ktex.encoding=T.sRGBEncoding;
+  let sales=409400;
+  function drawCard(){const x=kx;x.clearRect(0,0,512,320);x.fillStyle='#ffffff';x.beginPath();x.roundRect?x.roundRect(0,0,512,320,36):x.rect(0,0,512,320);x.fill();
+    x.fillStyle='#6b6f80';x.font='600 30px Inter,Arial';x.fillText("Today's sales",36,64);
+    x.fillStyle='#121a8f';x.font='800 72px Inter,Arial';x.fillText('₹'+sales.toLocaleString('en-IN'),36,150);
+    const up=(2+Math.random()*12).toFixed(1);x.fillStyle='#e2f6ea';x.beginPath();x.roundRect?x.roundRect(36,182,180,48,24):x.rect(36,182,180,48);x.fill();x.fillStyle='#0f6b34';x.font='700 28px Inter,Arial';x.fillText('▲ '+up+'%',58,216);
+    x.fillStyle='#1d2bd8';for(let i=0;i<7;i++){const h=24+((i*37+sales)%60);x.fillRect(260+i*32,280-h,20,h)}x.fillStyle='#ff5a3c';x.fillRect(260+6*32,200,20,80);
+    ktex.needsUpdate=true}
+  drawCard();
+  const card=new T.Mesh(new T.PlaneGeometry(2.3,1.44),new T.MeshBasicMaterial({map:ktex,transparent:true}));card.position.set(1.1,4.55,-2.6);card.rotation.y=-.18;G.add(card);
+  const cg=new T.Sprite(new T.SpriteMaterial({map:glowTex,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:.35}));cg.scale.set(4,3,1);cg.position.set(1.1,4.55,-2.8);G.add(cg);
+  // data network nodes around the scene
+  const NN=14,nodes=[],nodeData=[];
+  for(let i=0;i<NN;i++){const s=new T.Sprite(new T.SpriteMaterial({map:dotTex,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:.9,color:i%4?0x9aa4ff:0xffb4a8}));s.scale.set(.22,.22,1);G.add(s);nodes.push(s);nodeData.push({r:4.6+Math.random()*1.6,a:i/NN*Math.PI*2,y:.6+Math.random()*3.4,s:.06+Math.random()*.06})}
+  const netGeo=new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(new Float32Array(NN*2*3),3));
+  const net=new T.LineSegments(netGeo,new T.LineBasicMaterial({color:0x8f97ff,transparent:true,opacity:.28}));G.add(net);
+  // background particles
+  const PN=260,pp=new Float32Array(PN*3);for(let i=0;i<PN;i++){pp[i*3]=(Math.random()-.5)*20;pp[i*3+1]=Math.random()*9-1;pp[i*3+2]=(Math.random()-.5)*14-2}
+  const pts=new T.Points(new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(pp,3)),new T.PointsMaterial({size:.07,map:dotTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,color:0xc9cdff,opacity:.7}));S.add(pts);
+  // data cubes flowing from gear into bars
+  const cubes=[],cGeo=new T.BoxGeometry(.15,.15,.15);
+  for(let i=0;i<24;i++){const c=new T.Mesh(cGeo,new T.MeshBasicMaterial({color:i%5?0xb8beff:0xffb4a8,transparent:true}));c.userData={t:Math.random(),b:i%N,s:.2+Math.random()*.2};G.add(c);cubes.push(c)}
+  const P0=new T.Vector3(),look=new T.Vector3(.1,1.7,-.4);
   function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.fov=w<480?40:34;C.updateProjectionMatrix()}
   const ro=new ResizeObserver(size);ro.observe(box);size();
   let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
-  let vis=true,last=performance.now(),acc=0;
-  const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)loop()},{threshold:0});io.observe(box);
-  const look=new T.Vector3(.1,1.35,-.2);
+  let vis=true,last=performance.now(),acc=0,age=0;
+  const io=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;last=performance.now();loop()}vis=v},{threshold:0});io.observe(box);
+  const ease=k=>1-Math.pow(1-Math.min(1,Math.max(0,k)),3);
   function frame(dt,t){
-    acc+=dt;if(acc>2.6){acc=0;shuffle()}
+    age+=dt;acc+=dt;if(acc>2.8&&age>3){acc=0;shuffle();sales+=Math.round((Math.random()*.06-.015)*sales);drawCard()}
     const pos=lineGeo.attributes.position.array;
-    for(let i=0;i<N;i++){cur[i]+=(tgt[i]-cur[i])*Math.min(1,dt*2.2);const h=cur[i];bars[i].scale.y=h;bars[i].position.y=h/2;
-      const x=bars[i].position.x,y=h+.55;pos[i*3]=x;pos[i*3+1]=y;pos[i*3+2]=.2;dots[i].position.set(x,y,.2)}
+    for(let i=0;i<N;i++){const g=ease((age-.2-i*.12)/1.1);cur[i]+=(tgt[i]-cur[i])*Math.min(1,dt*2.4);const h=Math.max(.001,cur[i]*g);
+      bars[i].scale.y=h;edges[i].scale.y=h;const x=bars[i].position.x,y=h+.5;halos[i].position.set(x,h+.05,.2);halos[i].material.opacity=.45*g;
+      pos[i*3]=x;pos[i*3+1]=y;pos[i*3+2]=.2;dots[i].position.set(x,y,.2);dots[i].scale.setScalar(.36+Math.sin(t*3+i)*.06)}
     lineGeo.attributes.position.needsUpdate=true;
-    ring.rotation.z-=dt*.9;ring.position.y=2.6+Math.sin(t*1.3)*.12;
-    panel.position.y=3.1+Math.sin(t*1.1+1)*.1;
+    ring.rotation.z-=dt*.9;orb.rotation.z+=dt*.6;ring.position.y=2.7+Math.sin(t*1.3)*.12;
+    card.position.y=4.55+Math.sin(t*1.1+1)*.12;cg.position.y=card.position.y;
+    const np=netGeo.attributes.position.array;
+    for(let i=0;i<NN;i++){const d=nodeData[i];d.a+=dt*d.s;const x=Math.cos(d.a)*d.r,z=Math.sin(d.a)*d.r*.55-.6,y=d.y+Math.sin(t+i)*.15;nodes[i].position.set(x,y,z);
+      const j=(i+1)%NN;np[i*6]=x;np[i*6+1]=y;np[i*6+2]=z}
+    for(let i=0;i<NN;i++){const j=(i+1)%NN;np[i*6+3]=np[j*6];np[i*6+4]=np[j*6+1];np[i*6+5]=np[j*6+2]}
+    netGeo.attributes.position.needsUpdate=true;
+    pts.rotation.y=t*.02;pts.material.opacity=.55+Math.sin(t*.8)*.15;
     for(const c of cubes){const u=c.userData;u.t+=dt*u.s;if(u.t>1){u.t=0;u.b=(u.b+3)%N}
       const b=bars[u.b].position,k=u.t;
       P0.set(ring.position.x+(b.x-ring.position.x)*k,ring.position.y+(cur[u.b]+.2-ring.position.y)*k+Math.sin(k*Math.PI)*1.1,ring.position.z+(b.z-ring.position.z)*k);
-      c.position.copy(P0);c.rotation.x+=dt*2;c.rotation.y+=dt*1.5;c.material.opacity=Math.sin(k*Math.PI)}
-    C.position.x+=((8.4+mx*2.4)-C.position.x)*.05;C.position.y+=((6.3-my*1.6)-C.position.y)*.05;
+      c.position.copy(P0);c.rotation.x+=dt*2;c.rotation.y+=dt*1.5;c.material.opacity=Math.sin(k*Math.PI)*ease(age-1)}
+    const intro=ease(age/1.8),tx=CAM.x*(1+.6*(1-intro))+mx*2.4,ty=CAM.y*(1+.5*(1-intro))-my*1.6,tz=CAM.z*(1+.6*(1-intro));
+    C.position.x+=(tx-C.position.x)*.08;C.position.y+=(ty-C.position.y)*.08;C.position.z+=(tz-C.position.z)*.08;
     G.rotation.y=Math.sin(t*.25)*.12;C.lookAt(look);R.render(S,C);
   }
-  function loop(){if(!vis)return;const n=performance.now(),dt=Math.min(.05,(n-last)/1000);last=n;frame(dt,n/1000);if(!RM)requestAnimationFrame(loop)}
-  for(let i=0;i<N;i++)cur[i]=tgt[i];
+  function loop(){if(!vis)return;const n=performance.now(),dt=Math.min(.05,(n-last)/1000);last=n;frame(dt,n/1000);requestAnimationFrame(loop)}
+  if(RM){age=10;for(let i=0;i<N;i++)cur[i]=tgt[i];C.position.set(CAM.x,CAM.y,CAM.z);frame(0,0);return}
   last=performance.now();loop();
+})();
+});</script>
+<script defer>document.addEventListener("DOMContentLoaded",()=>{// Full-page 3D background: floating glass shapes + particle network, scroll and mouse parallax. Subtle, paused when tab hidden.
+(function(){
+  if(!window.THREE)return;
+  const T=window.THREE,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const host=document.getElementById('bg3d');if(!host)return;
+  let R;try{R=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'})}catch(e){return}
+  if(!R.getContext())return;
+  const small=innerWidth<700;
+  R.setPixelRatio(Math.min(devicePixelRatio,small?1.2:1.5));R.outputEncoding=T.sRGBEncoding;host.appendChild(R.domElement);document.body.classList.add('has3d');
+  const S=new T.Scene(),C=new T.PerspectiveCamera(50,1,.1,100);C.position.set(0,0,16);
+  S.add(new T.HemisphereLight(0xffffff,0x8f97ff,.9));const d=new T.DirectionalLight(0xffffff,.8);d.position.set(4,6,8);S.add(d);
+  const W=new T.Group();S.add(W);
+  const geos=[new T.IcosahedronGeometry(1,0),new T.TorusGeometry(.9,.28,16,48),new T.BoxGeometry(1.3,1.3,1.3),new T.OctahedronGeometry(1,0),new T.TorusKnotGeometry(.7,.2,64,12),new T.SphereGeometry(.8,24,16)];
+  const cols=[0x1d2bd8,0x3a48ff,0x8f97ff,0xff5a3c,0x1d2bd8,0x6f7bff];
+  const shapes=[],count=small?9:16,depth=60;
+  for(let i=0;i<count;i++){
+    const g=geos[i%geos.length];
+    const m=new T.Mesh(g,new T.MeshStandardMaterial({color:cols[i%cols.length],roughness:.25,metalness:.2,transparent:true,opacity:.22}));
+    const e=new T.LineSegments(new T.EdgesGeometry(g),new T.LineBasicMaterial({color:cols[i%cols.length],transparent:true,opacity:.5}));m.add(e);
+    const side=i%2?1:-1;
+    m.position.set(side*(5+Math.random()*(small?2:6)),-(i/count)*depth+4,-2-Math.random()*6);
+    const sc=.9+Math.random()*1.3;m.scale.setScalar(sc);
+    m.userData={rx:(Math.random()-.5)*.4,ry:(Math.random()-.5)*.5,fy:Math.random()*6,y0:m.position.y};
+    W.add(m);shapes.push(m);
+  }
+  // particle network
+  const PN=small?70:140,pos=new Float32Array(PN*3),vel=[];
+  for(let i=0;i<PN;i++){pos[i*3]=(Math.random()-.5)*26;pos[i*3+1]=4-Math.random()*depth;pos[i*3+2]=-4-Math.random()*6;vel.push((Math.random()-.5)*.15,(Math.random()-.5)*.15)}
+  const pg=new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(pos,3));
+  const dc=document.createElement('canvas');dc.width=dc.height=64;const dx=dc.getContext('2d'),gr=dx.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(29,43,216,1)');gr.addColorStop(1,'rgba(29,43,216,0)');dx.fillStyle=gr;dx.fillRect(0,0,64,64);
+  const pts=new T.Points(pg,new T.PointsMaterial({size:.28,map:new T.CanvasTexture(dc),transparent:true,depthWrite:false,opacity:.55}));W.add(pts);
+  const MAXL=PN*3,lp=new Float32Array(MAXL*6),lg=new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(lp,3));
+  const lines=new T.LineSegments(lg,new T.LineBasicMaterial({color:0x1d2bd8,transparent:true,opacity:.16}));W.add(lines);
+  function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+  addEventListener('resize',size);size();
+  let mx=0,my=0,sy=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+  const maxScroll=()=>Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  let last=performance.now(),run=!document.hidden,frameN=0;
+  document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run){last=performance.now();loop()}});
+  function frame(dt,t){
+    sy+=((scrollY/maxScroll())-sy)*.08;
+    W.position.y=sy*(depth-8);
+    for(const m of shapes){const u=m.userData;m.rotation.x+=u.rx*dt;m.rotation.y+=u.ry*dt;m.position.y=u.y0+Math.sin(t*.5+u.fy)*.35}
+    for(let i=0;i<PN;i++){pos[i*3]+=vel[i*2]*dt;pos[i*3+1]+=vel[i*2+1]*dt;if(Math.abs(pos[i*3])>13)vel[i*2]*=-1}
+    pg.attributes.position.needsUpdate=true;
+    if(frameN++%3===0){let n=0;const vy=-W.position.y;
+      for(let i=0;i<PN&&n<MAXL;i++){const yi=pos[i*3+1];if(Math.abs(yi+vy)>14)continue;
+        for(let j=i+1;j<PN&&n<MAXL;j++){const ddx=pos[i*3]-pos[j*3],ddy=yi-pos[j*3+1];if(ddx*ddx+ddy*ddy<9){lp.set([pos[i*3],yi,pos[i*3+2],pos[j*3],pos[j*3+1],pos[j*3+2]],n*6);n++}}}
+      lg.setDrawRange(0,n*2);lg.attributes.position.needsUpdate=true}
+    C.position.x+=(mx*1.6-C.position.x)*.04;C.position.y+=(-my*1.2-C.position.y)*.04;C.lookAt(0,0,0);
+    R.render(S,C);
+  }
+  function loop(){if(!run)return;const n=performance.now(),dt=Math.min(.05,(n-last)/1000);last=n;frame(dt,n/1000);if(!RM)requestAnimationFrame(loop)}
+  if(RM){frame(0,0);addEventListener('scroll',()=>frame(0,0),{passive:true});return}
+  loop();
 })();
 });</script>
 </body>
