@@ -881,9 +881,9 @@ if(!RM&&'IntersectionObserver' in window){
       const b=bars[u.b].position,k=u.t;
       P0.set(ring.position.x+(b.x-ring.position.x)*k,ring.position.y+(cur[u.b]+.2-ring.position.y)*k+Math.sin(k*Math.PI)*1.1,ring.position.z+(b.z-ring.position.z)*k);
       c.position.copy(P0);c.rotation.x+=dt*2;c.rotation.y+=dt*1.5;c.material.opacity=Math.sin(k*Math.PI)*ease(age-1)}
-    const intro=ease(age/1.8),tx=CAM.x*(1+.6*(1-intro))+mx*2.4,ty=CAM.y*(1+.5*(1-intro))-my*1.6,tz=CAM.z*(1+.6*(1-intro));
+    const intro=ease(age/1.8),tx=CAM.x*(1+.6*(1-intro)),ty=CAM.y*(1+.5*(1-intro)),tz=CAM.z*(1+.6*(1-intro));
     C.position.x+=(tx-C.position.x)*.08;C.position.y+=(ty-C.position.y)*.08;C.position.z+=(tz-C.position.z)*.08;
-    G.rotation.y=Math.sin(t*.25)*.12;C.lookAt(look);R.render(S,C);
+    C.lookAt(look);R.render(S,C);
   }
   function loop(){if(!vis)return;const n=performance.now(),dt=Math.min(.05,(n-last)/1000);last=n;frame(dt,n/1000);requestAnimationFrame(loop)}
   if(RM){age=10;for(let i=0;i<N;i++)cur[i]=tgt[i];C.position.set(CAM.x,CAM.y,CAM.z);frame(0,0);return}
@@ -939,7 +939,7 @@ if(!RM&&'IntersectionObserver' in window){
       for(let i=0;i<PN&&n<MAXL;i++){const yi=pos[i*3+1];if(Math.abs(yi+vy)>14)continue;
         for(let j=i+1;j<PN&&n<MAXL;j++){const ddx=pos[i*3]-pos[j*3],ddy=yi-pos[j*3+1];if(ddx*ddx+ddy*ddy<9){lp.set([pos[i*3],yi,pos[i*3+2],pos[j*3],pos[j*3+1],pos[j*3+2]],n*6);n++}}}
       lg.setDrawRange(0,n*2);lg.attributes.position.needsUpdate=true}
-    C.position.x+=(mx*1.6-C.position.x)*.04;C.position.y+=(-my*1.2-C.position.y)*.04;C.lookAt(0,0,0);
+    C.lookAt(0,0,0);
     R.render(S,C);
   }
   function loop(){if(!run)return;const n=performance.now(),dt=Math.min(.05,(n-last)/1000);last=n;frame(dt,n/1000);if(!RM)requestAnimationFrame(loop)}
@@ -979,7 +979,7 @@ if(!RM&&'IntersectionObserver' in window){
   let tx=0,ty=0;host.addEventListener('pointermove',e=>{const b=host.getBoundingClientRect();tx=((e.clientY-b.top)/b.height-.5)*.8;ty=((e.clientX-b.left)/b.width-.5)*1.2});host.addEventListener('pointerleave',()=>{tx=0;ty=0});
   let vis=false,last=performance.now();
   new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;last=performance.now();loop()}vis=v}).observe(host);
-  function frame(t,dt){gear.rotation.z-=dt*1.2;L.rotation.y+=((ty+Math.sin(t*.6)*.35)-L.rotation.y)*.08;L.rotation.x+=((tx+Math.sin(t*.4)*.08)-L.rotation.x)*.08;L.position.y=Math.sin(t*1.2)*.08;R.render(S,C)}
+  function frame(t,dt){gear.rotation.z-=dt*1.2;L.rotation.y=-.25;L.rotation.x=.08;L.position.y=Math.sin(t*1.2)*.08;R.render(S,C)}
   function loop(){if(!vis)return;const n=performance.now(),dt=Math.min(.05,(n-last)/1000);last=n;frame(n/1000,dt);if(!RM)requestAnimationFrame(loop)}
   if(RM){frame(0,0)}
 })();
