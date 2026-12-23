@@ -326,30 +326,37 @@ nav .btn{min-height:42px;padding:0 16px}
 .was s{color:#fff;opacity:.75}
 .save{background:#1f9d55;color:#fff;border-radius:99px;padding:3px 10px;font-size:13px}
 .plans{grid-column:1/-1;margin-top:34px}
-.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 24px;margin-bottom:16px}
-.phead h3{font-size:clamp(22px,2.4vw,28px);margin:0}.phead p{margin:0;color:var(--mut);max-width:56ch}
-.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
-.plan{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px 20px;display:flex;flex-direction:column;gap:4px;transition:transform .25s,box-shadow .25s,border-color .25s}
-.plan:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(18,26,143,.12);border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
-.plan.pop{background:var(--deep);color:#fff;border-color:var(--deep);box-shadow:0 20px 44px rgba(18,26,143,.28)}
-.plan h4{font-size:18px;margin:0}.plan .pd{margin:0 0 10px;color:var(--mut);font-size:14px}.plan.pop .pd{color:#c9cdff}
-.pp{font-size:clamp(28px,2.6vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.pp small{font-size:14px;font-weight:500;color:var(--mut);margin-left:4px}.plan.pop .pp small{color:#c9cdff}
-.pb{margin:6px 0 0;font-size:13.5px;color:var(--mut)}.plan.pop .pb{color:#c9cdff}.pb s{margin-left:4px;opacity:.8}
-.sv{margin:6px 0 0;font-size:13.5px;font-weight:700;color:#1f9d55}.plan.pop .sv{color:#7dffb0}
-.vs{margin:10px 0 14px;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--mut)}.plan.pop .vs{border-color:rgba(255,255,255,.2);color:#c9cdff}
-.vsv{font-weight:700;color:var(--ink)}.plan.pop .vsv{color:#fff}
-.pbtn{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--blue);color:var(--blue);transition:background .2s,color .2s}
-.pbtn:hover{background:var(--blue);color:#fff}
-.plan.pop .pbtn{background:#fff;border-color:#fff;color:var(--deep)}
-.ribbon{position:absolute;top:-11px;left:20px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
-.ribbon.soft{background:#1f9d55}.ribbon.hot{background:#ff5a3c}.plan.pop .ribbon{background:#ff5a3c}
-.incl{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:var(--card);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
-.incl b{font-size:15px}.incl ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
-.incl li{position:relative;padding-left:22px;font-size:14px;color:var(--mut)}
-.incl li::before{content:"";position:absolute;left:2px;top:6px;width:11px;height:6px;border-left:2.5px solid #1f9d55;border-bottom:2.5px solid #1f9d55;transform:rotate(-45deg)}
-@media(max-width:1000px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
-@media(max-width:520px){.pgrid{grid-template-columns:1fr}}
+.phead{text-align:center;margin-bottom:8px}.phead h3{font-size:clamp(22px,2.4vw,28px);margin:0 0 6px}.phead p{margin:0 auto;color:var(--mut);max-width:60ch}
+.ptabs{display:flex;width:max-content;max-width:100%;margin:6px auto 18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.pt{appearance:none;border:0;border-left:1px solid var(--line);background:none;font:inherit;font-weight:600;font-size:15px;color:var(--ink);padding:10px 26px;min-height:52px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;transition:background .2s,color .2s}
+.pt:first-child{border-left:0}.pt small{font-size:11.5px;font-weight:500;color:#1f9d55;margin-top:2px}
+.pt:hover{background:color-mix(in srgb,var(--blue) 6%,transparent)}
+.pt.on{background:color-mix(in srgb,var(--blue) 14%,var(--card));color:var(--deep);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.pt:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+.pwrap{max-width:860px;margin:0 auto}
+.plan{position:relative;display:grid;grid-template-columns:1.05fr 1fr;background:var(--card);border:1.5px solid var(--blue);border-radius:18px;box-shadow:0 18px 40px rgba(18,26,143,.12);overflow:visible}
+.pl{padding:30px 28px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.pr{padding:30px 28px;border-left:1px solid var(--line);background:color-mix(in srgb,var(--blue) 4%,transparent);border-radius:0 18px 18px 0}
+.prec{margin:0;font-size:14px;font-weight:600;color:var(--blue)}
+.plan h4{margin:2px 0 10px;font-size:18px;font-weight:600}
+.pp{font-size:clamp(32px,3.6vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;justify-content:center}
+.pp s{font-size:.6em;font-weight:500;color:var(--mut)}.pp small{font-size:15px;font-weight:500;color:var(--mut);margin-left:-6px}
+.pfor{margin:8px 0 0;color:var(--mut);font-size:14.5px}
+.sv{margin:4px 0 0;font-size:14.5px;font-weight:600;color:#1f9d55}
+.pafter{margin:8px 0 16px;font-size:14px;color:var(--ink)}
+.pbtn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 30px;border-radius:99px;font-weight:700;text-decoration:none;background:var(--blue);color:#fff;transition:transform .2s,box-shadow .2s}
+.pbtn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(30,60,255,.3)}
+.vs{margin:16px 0 0;font-size:13.5px;color:var(--mut)}.vsv{font-weight:700;color:var(--ink)}
+.ribbon{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#ff5a3c;color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:99px;white-space:nowrap}
+.ribbon.soft{background:#1f9d55}
+.pr b{display:block;font-size:15px;margin-bottom:12px}.pr ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.pr li{position:relative;padding-left:26px;font-size:14.5px;color:var(--ink)}
+.pr li::before{content:"";position:absolute;left:3px;top:6px;width:11px;height:6px;border-left:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(-45deg)}
+.pl.swap>*{animation:pswap .35s ease}
+@keyframes pswap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pl.swap>*{animation:none}}
+@media(max-width:760px){.plan{grid-template-columns:1fr}.pr{border-left:0;border-top:1px solid var(--line);border-radius:0 0 18px 18px}}
+@media(max-width:560px){.ptabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}.pt{padding:8px 4px;font-size:13.5px}.pt small{font-size:10.5px}.pl,.pr{padding:26px 18px 20px}}
 .cout .bill{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:rgba(255,255,255,.1);border-radius:12px;padding:4px;margin:0;width:100%}
 .cout .bt{justify-content:center;min-height:40px;font-size:14px;border-radius:9px}
 .calc{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:26px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);box-shadow:0 18px 44px rgba(18,26,143,.08)}
@@ -424,54 +431,39 @@ nav .btn{min-height:42px;padding:0 16px}
   </div>
   <div class="plans" id="plans">
     <div class="phead">
-      <h3>Monthly care subscription</h3>
-      <p>One fixed fee for maintenance, monitoring, changes and support. Commit for longer and pay less every month.</p>
+      <h3>DataPilot Care subscription</h3>
+      <p>A fixed monthly fee covering maintenance, monitoring, enhancements and support. Choose a longer term to lower your monthly rate.</p>
     </div>
-    <div class="pgrid">
-      <article class="plan" data-p="m">
-        <h4>Monthly</h4><p class="pd">Flexible, cancel anytime</p>
-        <div class="pp">₹15,000<small>/month</small></div>
-        <p class="pb">Billed every month</p>
-        <p class="vs"><span class="vsv">Save 61%</span> vs hiring</p>
-        <a class="pbtn" href="https://wa.me/917433866286?text=Hello%2C%20I%27m%20interested%20in%20the%20monthly%20subscription%20(%E2%82%B915%2C000%2Fmonth).">Choose monthly</a>
-      </article>
-      <article class="plan" data-p="h">
-        <span class="ribbon soft">Save 7%</span>
-        <h4>6 months</h4><p class="pd">Pay less, stay flexible</p>
-        <div class="pp">₹14,000<small>/month</small></div>
-        <p class="pb">Billed ₹84,000 for 6 months <s>₹90,000</s></p>
-        <p class="sv">You save ₹6,000</p>
-        <p class="vs"><span class="vsv">Save 64%</span> vs hiring</p>
-        <a class="pbtn" href="https://wa.me/917433866286?text=Hello%2C%20I%27m%20interested%20in%20the%206-month%20subscription%20(%E2%82%B984%2C000).">Choose 6 months</a>
-      </article>
-      <article class="plan pop" data-p="y">
-        <span class="ribbon">Most popular</span>
-        <h4>1 year</h4><p class="pd">2 months free</p>
-        <div class="pp">₹12,500<small>/month</small></div>
-        <p class="pb">Billed ₹1,50,000 per year <s>₹1,80,000</s></p>
-        <p class="sv">You save ₹30,000</p>
-        <p class="vs"><span class="vsv">Save 68%</span> vs hiring</p>
-        <a class="pbtn" href="https://wa.me/917433866286?text=Hello%2C%20I%27m%20interested%20in%20the%201-year%20subscription%20(%E2%82%B91%2C50%2C000).">Choose 1 year</a>
-      </article>
-      <article class="plan" data-p="t">
-        <span class="ribbon hot">Best value</span>
-        <h4>2 years</h4><p class="pd">Lowest monthly price</p>
-        <div class="pp">₹11,000<small>/month</small></div>
-        <p class="pb">Billed ₹2,64,000 for 2 years <s>₹3,60,000</s></p>
-        <p class="sv">You save ₹96,000</p>
-        <p class="vs"><span class="vsv">Save 72%</span> vs hiring</p>
-        <a class="pbtn" href="https://wa.me/917433866286?text=Hello%2C%20I%27m%20interested%20in%20the%202-year%20subscription%20(%E2%82%B92%2C64%2C000).">Choose 2 years</a>
-      </article>
+    <div class="ptabs" role="tablist" aria-label="Billing period">
+      <button type="button" role="tab" class="pt on" data-p="m" aria-selected="true">Monthly</button>
+      <button type="button" role="tab" class="pt" data-p="h" aria-selected="false">6 months<small>Save 7%</small></button>
+      <button type="button" role="tab" class="pt" data-p="y" aria-selected="false">1 year<small>Save 17%</small></button>
+      <button type="button" role="tab" class="pt" data-p="t" aria-selected="false">2 years<small>Save 27%</small></button>
     </div>
-    <div class="incl">
-      <b>Every plan includes</b>
-      <ul>
-        <li>Website & software maintenance, updates and bug fixes</li>
-        <li>Automated reports and dashboards monitored daily</li>
-        <li>Changes and new small features every month</li>
-        <li>Hosting, domain, SSL and backup management</li>
-        <li>Priority support on WhatsApp and call</li>
-      </ul>
+    <div class="pwrap">
+      <article class="plan" id="pcard" data-p="m" role="tabpanel" aria-live="polite">
+        <div class="pl">
+          <span class="ribbon" id="pcRib" hidden></span>
+          <p class="prec" id="pcRec">Flexible</p>
+          <h4 id="pcTitle">DataPilot Care · Monthly</h4>
+          <div class="pp"><s id="pcOld" hidden></s><span id="pcPrice">₹15,000</span><small>/month</small></div>
+          <p class="pfor" id="pcFor">Billed every month · cancel anytime</p>
+          <p class="sv" id="pcSave" hidden></p>
+          <p class="pafter" id="pcAfter">No lock-in</p>
+          <a class="pbtn" id="pcBtn" href="#">Get started</a>
+          <p class="vs"><span class="vsv">Save 61%</span> compared with hiring a full-time employee</p>
+        </div>
+        <div class="pr">
+          <b>Every plan includes</b>
+          <ul>
+            <li>Website and software maintenance, updates and bug fixes</li>
+            <li>Daily monitoring of automated reports and dashboards</li>
+            <li>Monthly enhancements and minor feature requests</li>
+            <li>Hosting, domain, SSL certificate and backup management</li>
+            <li>Priority support via WhatsApp and phone</li>
+          </ul>
+        </div>
+      </article>
     </div>
   </div>
   <div class="calc" id="calc">
@@ -809,12 +801,30 @@ document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle'
     $('yr').innerHTML=save>0?`That's <b>${inr(save*12)}</b> saved every year, plus reports that never take leave.`:'About the same cost, without hiring, training or leave cover, and reports that never take leave.';
   }
   ['sal','c1','c2','c3'].forEach(id=>$(id).addEventListener('input',calc));
-  PLANS={m:{pm:15000,n:'monthly'},h:{pm:14000,n:'6-month'},y:{pm:12500,n:'1-year'},t:{pm:11000,n:'2-year'}};
-  document.querySelectorAll('.cout .bt').forEach(b=>b.addEventListener('click',()=>{
-    PLAN=b.dataset.p;SUB=PLANS[PLAN].pm;
-    document.querySelectorAll('.cout .bt').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});
-    $('pname').textContent=PLANS[PLAN].n;$('pcost').textContent=inr(SUB);calc();
-  }));
+  const PINFO={m:{t:'Monthly',rec:'Flexible billing',for:'Billed monthly · cancel anytime',after:'No long-term commitment',rib:''},
+    h:{t:'6 months',rec:'Half-yearly plan',for:'₹84,000 billed every 6 months',after:'Renews at ₹84,000 per half-year',rib:'Save 7%',soft:1},
+    y:{t:'1 year',rec:'Annual plan',for:'₹1,50,000 billed annually',after:'Includes 2 months free · renews at ₹1,50,000 per year',rib:'Most popular'},
+    t:{t:'2 years',rec:'Long-term plan',for:'₹2,64,000 billed every 2 years',after:'Lowest monthly rate, fixed for 24 months',rib:'Best value'}};
+  const WA='https://wa.me/917433866286?text=';
+  function setPlan(p,anim){
+    PLAN=p;SUB=PLANS[p].pm;const I=PINFO[p],mo={m:1,h:6,y:12,t:24}[p];
+    document.querySelectorAll('.pt').forEach(x=>{const on=x.dataset.p===p;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
+    document.querySelectorAll('.cout .bt').forEach(x=>{const on=x.dataset.p===p;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});
+    const c=$('pcard');c.dataset.p=p;
+    $('pcTitle').textContent='DataPilot Care · '+I.t;$('pcRec').textContent=I.rec;
+    $('pcPrice').textContent=inr(SUB);$('pcOld').textContent='₹15,000';$('pcOld').hidden=p==='m';
+    $('pcFor').textContent=I.for;$('pcAfter').textContent=I.after;
+    const save=(15000-SUB)*mo;$('pcSave').hidden=!save;$('pcSave').textContent='You save '+inr(save)+' over monthly billing';
+    $('pcRib').hidden=!I.rib;$('pcRib').textContent=I.rib;$('pcRib').classList.toggle('soft',!!I.soft);
+    $('pcBtn').textContent=p==='m'?'Get started':'Choose '+{h:'6-month',y:'1-year',t:'2-year'}[p]+' plan';
+    $('pcBtn').href=WA+encodeURIComponent("Hello, I'm interested in the DataPilot "+PLANS[p].n+' subscription ('+inr(SUB)+'/month'+(mo>1?', '+inr(SUB*mo)+' total':'')+').');
+    $('pname').textContent=PLANS[p].n;$('pcost').textContent=inr(SUB);
+    if(anim){const l=c.querySelector('.pl');l.classList.remove('swap');void l.offsetWidth;l.classList.add('swap')}
+    calc();
+  }
+  document.querySelectorAll('.pt,.cout .bt').forEach(b=>b.addEventListener('click',()=>setPlan(b.dataset.p,b.classList.contains('pt'))));
+  document.querySelector('.ptabs').addEventListener('keydown',e=>{const k=['m','h','y','t'],i=k.indexOf(PLAN);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=k[(i+(e.key==='ArrowRight'?1:3))%4];setPlan(n,1);document.querySelector('.pt[data-p="'+n+'"]').focus();e.preventDefault()}});
+  setPlan('m');
   document.querySelectorAll('.role').forEach(b=>b.addEventListener('click',()=>{
     document.querySelectorAll('.role').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});
     const r=b.dataset.r;$('rname').textContent=(/^[AEIOUM]/.test(r)?'an ':'a ')+r;$('rname2').textContent=r;
