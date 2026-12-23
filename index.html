@@ -314,6 +314,12 @@ nav .btn{min-height:42px;padding:0 16px}
 
 <style>
 .price .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+.bill{display:inline-flex;gap:4px;background:rgba(255,255,255,.1);border-radius:99px;padding:4px;margin:4px 0 12px}
+.bt{font:inherit;font-weight:700;font-size:14px;min-height:38px;padding:0 14px;border-radius:99px;border:0;background:transparent;color:#dfe2ff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .2s,color .2s}
+.bt span{font-size:11.5px;background:#1f9d55;color:#fff;border-radius:99px;padding:2px 8px}
+.bt.on{background:#fff;color:var(--deep)}
+.bt:focus-visible{outline:3px solid #8f97ff;outline-offset:2px}
+.yinfo{font-size:14px;color:#c9cdff;margin-top:4px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.yinfo b{color:#fff}.yinfo s{opacity:.75}
 .was{margin-top:6px;font-size:14.5px;color:#c9cdff;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .was s{color:#fff;opacity:.75}
 .save{background:#1f9d55;color:#fff;border-radius:99px;padding:3px 10px;font-size:13px}
@@ -380,8 +386,13 @@ nav .btn{min-height:42px;padding:0 16px}
   <div>
     <div class="sub">
       <span class="tag">Most popular</span>
-      <h3>Monthly subscription</h3>
-      <div class="amt">₹15,000 <small>/ month</small></div>
+      <h3 id="plt">Monthly subscription</h3>
+      <div class="bill" role="radiogroup" aria-label="Billing">
+        <button type="button" role="radio" aria-checked="true" class="bt on" data-p="m">Monthly</button>
+        <button type="button" role="radio" aria-checked="false" class="bt" data-p="y">Yearly <span>2 months free</span></button>
+      </div>
+      <div class="amt"><span id="pamt">₹15,000</span> <small>/ month</small></div>
+      <div class="yinfo" id="yinfo" hidden>Billed <b>₹1,50,000</b> yearly · <s>₹1,80,000</s> <b class="save">You save ₹30,000</b></div>
       <div class="was">Cost of hiring <s id="wasv">₹38,900</s> <b class="save" id="pct">Save 61%</b></div>
       <p>Complete care for your website, software and automations, so everything keeps running without you worrying about it.</p>
       <ul>
@@ -391,13 +402,13 @@ nav .btn{min-height:42px;padding:0 16px}
         <li>Hosting, domain, SSL and backup management</li>
         <li>Priority support on WhatsApp and call</li>
       </ul>
-      <a class="btn" href="https://wa.me/917433866286?text=Hello%2C%20I%27m%20interested%20in%20the%20%E2%82%B915%2C000%20monthly%20subscription.">Start subscription</a>
+      <a class="btn" id="subbtn" href="https://wa.me/917433866286?text=Hello%2C%20I%27m%20interested%20in%20the%20%E2%82%B915%2C000%20monthly%20subscription.">Start monthly subscription</a>
     </div>
     <h3>Clear terms</h3>
     <ul class="terms">
       <li><b>Free demo first.</b> You pay nothing before you see your demo working.</li>
       <li><b>Payment:</b> 50% when you approve the demo, 50% on final delivery.</li>
-      <li><b>Monthly support (optional):</b> basic updates and monitoring from ₹1,000 a month, or full care with the ₹15,000 monthly subscription.</li>
+      <li><b>Monthly support (optional):</b> basic updates and monitoring from ₹1,000 a month, or full care with the ₹15,000 monthly subscription (or ₹1,50,000 a year, 2 months free).</li>
       <li><b>Running costs</b> such as WhatsApp API, AI or hosting are billed at actual cost.</li>
       <li><b>Clear scope:</b> everything included is written down before we start. No hidden charges.</li>
     </ul>
@@ -424,7 +435,7 @@ nav .btn{min-height:42px;padding:0 16px}
       <div class="cmp">
         <div class="crow"><span>Full-time <span id="rname2">MIS Executive</span></span><b id="hire">₹38,900</b></div>
         <div class="cbar"><i id="hb" style="width:100%"></i></div>
-        <div class="crow"><span>DataPilot subscription</span><b>₹15,000</b></div>
+        <div class="crow"><span>DataPilot <span id="pname">monthly</span> plan</span><b id="pcost">₹15,000</b></div>
         <div class="cbar"><i id="db" class="dp" style="width:39%"></i></div>
       </div>
       <div class="big"><small>You save every month</small><b id="savm">₹23,900</b><span class="pill2" id="pct2">61% cheaper</span></div>
@@ -571,7 +582,7 @@ textarea{min-height:100px;resize:vertical}
     </div>
     <div class="fld">
       <label for="nd">What do you need? <span class="rq" aria-hidden="true">*</span></label>
-      <select id="nd" name="need" required aria-describedby="nd-e"><option value="" selected disabled>Select a service</option><option>Report automation / MIS</option><option>Website with reports</option><option>Desktop application</option><option>Custom software / CRM</option><option>Outlook / email automation</option><option>AI WhatsApp bot</option><option>CRM &amp; calling automation</option><option>Team attendance CRM</option><option>Dashboard</option><option>Data entry automation</option><option>Monthly subscription (₹15,000)</option><option>Something else</option></select>
+      <select id="nd" name="need" required aria-describedby="nd-e"><option value="" selected disabled>Select a service</option><option>Report automation / MIS</option><option>Website with reports</option><option>Desktop application</option><option>Custom software / CRM</option><option>Outlook / email automation</option><option>AI WhatsApp bot</option><option>CRM &amp; calling automation</option><option>Team attendance CRM</option><option>Dashboard</option><option>Data entry automation</option><option>Monthly subscription (₹15,000)</option><option>Yearly subscription (₹1,50,000)</option><option>Something else</option></select>
       <p class="err" id="nd-e" aria-live="polite"></p>
     </div>
     <div class="fld">
@@ -712,7 +723,7 @@ document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle'
 
 // Savings calculator
 {
-  const $=id=>document.getElementById(id),SUB=15000;
+  const $=id=>document.getElementById(id);let SUB=15000,PLAN='m';
   const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
   let shown=0,anim=0;
   function tween(to){cancelAnimationFrame(anim);const from=shown,t0=performance.now(),d=matchMedia('(prefers-reduced-motion: reduce)').matches?0:500;
@@ -724,12 +735,23 @@ document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle'
     $('hire').textContent=inr(hire);$('wasv').textContent=inr(hire);
     $('hb').style.width='100%';$('db').style.width=Math.min(100,SUB/hire*100)+'%';
     tween(save);
+    window.__plan&&window.__plan();
     if(save>0){$('pct').textContent='Save '+pct+'%';$('pct2').textContent=pct+'% cheaper';$('pct').hidden=$('pct2').hidden=false;$('cbtn').textContent='Start saving with DataPilot';
-      $('cbtn').href='https://wa.me/917433866286?text='+encodeURIComponent(`Hello, I saw I can save ${inr(save)} a month with the ₹15,000 subscription instead of hiring ${document.getElementById('rname').textContent}. I'd like to know more.`)}
+      $('cbtn').href='https://wa.me/917433866286?text='+encodeURIComponent(`Hello, I saw I can save ${inr(save)} a month with the ${PLAN==='y'?'yearly subscription (₹1,50,000/year)':'₹15,000 monthly subscription'} instead of hiring ${document.getElementById('rname').textContent}. I'd like to know more.`)}
     else{$('pct').hidden=$('pct2').hidden=true;$('cbtn').textContent='Talk to us about a plan';}
     $('yr').innerHTML=save>0?`That's <b>${inr(save*12)}</b> saved every year, plus reports that never take leave.`:'About the same cost, without hiring, training or leave cover, and reports that never take leave.';
   }
   ['sal','c1','c2','c3'].forEach(id=>$(id).addEventListener('input',calc));
+  document.querySelectorAll('.bt').forEach(b=>b.addEventListener('click',()=>{
+    PLAN=b.dataset.p;SUB=PLAN==='y'?12500:15000;
+    document.querySelectorAll('.bt').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});
+    $('pamt').textContent=inr(SUB);$('yinfo').hidden=PLAN!=='y';
+    $('plt').textContent=PLAN==='y'?'Yearly subscription':'Monthly subscription';
+    $('pname').textContent=PLAN==='y'?'yearly':'monthly';$('pcost').textContent=inr(SUB);
+    $('subbtn').textContent=PLAN==='y'?'Start yearly subscription':'Start monthly subscription';
+    $('subbtn').href='https://wa.me/917433866286?text='+encodeURIComponent(PLAN==='y'?"Hello, I'm interested in the yearly subscription (₹1,50,000 a year, 2 months free).":"Hello, I'm interested in the ₹15,000 monthly subscription.");
+    calc();
+  }));
   document.querySelectorAll('.role').forEach(b=>b.addEventListener('click',()=>{
     document.querySelectorAll('.role').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});
     const r=b.dataset.r;$('rname').textContent=(/^[AEIOUM]/.test(r)?'an ':'a ')+r;$('rname2').textContent=r;
