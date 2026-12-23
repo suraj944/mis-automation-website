@@ -324,6 +324,11 @@ nav .btn{min-height:42px;padding:0 16px}
 #sal{width:100%;accent-color:var(--blue);height:28px;min-height:0;padding:0;border:0;background:none;cursor:pointer}
 .rng{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-top:-2px}
 .cl{font-weight:600;margin:18px 0 8px}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.role{font:inherit;font-weight:600;font-size:14.5px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:all .2s}
+.role:hover{border-color:var(--blue)}
+.role.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(29,43,216,.25)}
+.role:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .cx{display:grid!important;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:0 0 8px!important;font-weight:500;cursor:pointer;transition:border-color .2s,background .2s}
 .cx:has(input:checked){border-color:color-mix(in srgb,var(--blue) 45%,var(--line));background:color-mix(in srgb,var(--blue) 5%,transparent)}
 .cx input{width:18px;height:18px;min-height:0;accent-color:var(--blue)}.cx em{font-style:normal;color:var(--mut);font-size:13.5px}
@@ -377,7 +382,7 @@ nav .btn{min-height:42px;padding:0 16px}
       <span class="tag">Most popular</span>
       <h3>Monthly subscription</h3>
       <div class="amt">₹15,000 <small>/ month</small></div>
-      <div class="was">In-house cost <s id="wasv">₹38,900</s> <b class="save" id="pct">Save 61%</b></div>
+      <div class="was">Cost of hiring <s id="wasv">₹38,900</s> <b class="save" id="pct">Save 61%</b></div>
       <p>Complete care for your website, software and automations, so everything keeps running without you worrying about it.</p>
       <ul>
         <li>Website & software maintenance, updates and bug fixes</li>
@@ -400,8 +405,14 @@ nav .btn{min-height:42px;padding:0 16px}
   <div class="calc" id="calc">
     <div class="cin">
       <h3>Savings calculator</h3>
-      <p class="csub">See what you save compared to hiring a full-time MIS executive.</p>
-      <label for="sal" class="sl">Monthly salary of an MIS executive <b id="salv">₹30,000</b></label>
+      <p class="csub">See what you save compared to hiring a full-time employee.</p>
+      <p class="cl" style="margin-top:0">Who would you hire?</p>
+      <div class="roles" role="radiogroup" aria-label="Role">
+        <button type="button" role="radio" aria-checked="true" class="role on" data-r="MIS Executive" data-s="30000">MIS Executive</button>
+        <button type="button" role="radio" aria-checked="false" class="role" data-r="Data Analyst" data-s="45000">Data Analyst</button>
+        <button type="button" role="radio" aria-checked="false" class="role" data-r="Data Entry Operator" data-s="18000">Data Entry Operator</button>
+      </div>
+      <label for="sal" class="sl"><span>Monthly salary of <span id="rname">an MIS Executive</span></span> <b id="salv">₹30,000</b></label>
       <input type="range" id="sal" min="15000" max="60000" step="1000" value="30000" aria-describedby="salv">
       <div class="rng"><span>₹15,000</span><span>₹60,000</span></div>
       <p class="cl">Other costs of hiring</p>
@@ -411,7 +422,7 @@ nav .btn{min-height:42px;padding:0 16px}
     </div>
     <div class="cout" aria-live="polite">
       <div class="cmp">
-        <div class="crow"><span>Full-time MIS executive</span><b id="hire">₹38,900</b></div>
+        <div class="crow"><span>Full-time <span id="rname2">MIS Executive</span></span><b id="hire">₹38,900</b></div>
         <div class="cbar"><i id="hb" style="width:100%"></i></div>
         <div class="crow"><span>DataPilot subscription</span><b>₹15,000</b></div>
         <div class="cbar"><i id="db" class="dp" style="width:39%"></i></div>
@@ -714,11 +725,16 @@ document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle'
     $('hb').style.width='100%';$('db').style.width=Math.min(100,SUB/hire*100)+'%';
     tween(save);
     if(save>0){$('pct').textContent='Save '+pct+'%';$('pct2').textContent=pct+'% cheaper';$('pct').hidden=$('pct2').hidden=false;$('cbtn').textContent='Start saving with DataPilot';
-      $('cbtn').href='https://wa.me/917433866286?text='+encodeURIComponent(`Hello, I saw I can save ${inr(save)} a month with the ₹15,000 subscription. I'd like to know more.`)}
+      $('cbtn').href='https://wa.me/917433866286?text='+encodeURIComponent(`Hello, I saw I can save ${inr(save)} a month with the ₹15,000 subscription instead of hiring ${document.getElementById('rname').textContent}. I'd like to know more.`)}
     else{$('pct').hidden=$('pct2').hidden=true;$('cbtn').textContent='Talk to us about a plan';}
     $('yr').innerHTML=save>0?`That's <b>${inr(save*12)}</b> saved every year, plus reports that never take leave.`:'About the same cost, without hiring, training or leave cover, and reports that never take leave.';
   }
   ['sal','c1','c2','c3'].forEach(id=>$(id).addEventListener('input',calc));
+  document.querySelectorAll('.role').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.role').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});
+    const r=b.dataset.r;$('rname').textContent=(/^[AEIOUM]/.test(r)?'an ':'a ')+r;$('rname2').textContent=r;
+    document.getElementById('sal').value=b.dataset.s;calc();
+  }));
   shown=0;calc();
 }
 const F=document.getElementById('f'),$=id=>document.getElementById(id);
