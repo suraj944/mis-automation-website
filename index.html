@@ -352,9 +352,10 @@ nav .btn{min-height:42px;padding:0 16px}
 .pr b{display:block;font-size:15px;margin-bottom:12px}.pr ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
 .pr li{position:relative;padding-left:26px;font-size:14.5px;color:var(--ink)}
 .pr li::before{content:"";position:absolute;left:3px;top:6px;width:11px;height:6px;border-left:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(-45deg)}
-.pl.swap>*{animation:pswap .35s ease}
+.pl{position:relative}.pl.swap>*:not(.ribbon){animation:pswap .35s ease}.pl.swap>.ribbon{animation:rfade .35s ease}
+@keyframes rfade{from{opacity:0}to{opacity:1}}
 @keyframes pswap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.pl.swap>*{animation:none}}
+@media(prefers-reduced-motion:reduce){.pl.swap>*{animation:none!important}}
 @media(max-width:760px){.plan{grid-template-columns:1fr}.pr{border-left:0;border-top:1px solid var(--line);border-radius:0 0 18px 18px}}
 @media(max-width:560px){.ptabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}.pt{padding:8px 4px;font-size:13.5px}.pt small{font-size:10.5px}.pl,.pr{padding:26px 18px 20px}}
 .cout .bill{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:rgba(255,255,255,.1);border-radius:12px;padding:4px;margin:0;width:100%}
