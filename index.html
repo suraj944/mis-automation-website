@@ -314,8 +314,10 @@ nav .btn{min-height:42px;padding:0 16px}
 
 <style>
 .price .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
-.bill{display:inline-flex;gap:4px;background:rgba(255,255,255,.1);border-radius:99px;padding:4px;margin:4px 0 12px}
-.bt{font:inherit;font-weight:700;font-size:14px;min-height:38px;padding:0 14px;border-radius:99px;border:0;background:transparent;color:#dfe2ff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .2s,color .2s}
+.bill{display:grid;grid-template-columns:repeat(4,auto);gap:4px;background:rgba(255,255,255,.1);border-radius:14px;padding:4px;margin:4px 0 12px;width:max-content;max-width:100%}
+.bt span.bv{background:#ff5a3c}
+@media(max-width:560px){.bill{grid-template-columns:1fr 1fr;width:100%}.bt{justify-content:center}}
+.bt{font:inherit;font-weight:700;font-size:14px;min-height:40px;padding:0 12px;border-radius:10px;flex-wrap:wrap;border:0;background:transparent;color:#dfe2ff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .2s,color .2s}
 .bt span{font-size:11.5px;background:#1f9d55;color:#fff;border-radius:99px;padding:2px 8px}
 .bt.on{background:#fff;color:var(--deep)}
 .bt:focus-visible{outline:3px solid #8f97ff;outline-offset:2px}
@@ -323,6 +325,33 @@ nav .btn{min-height:42px;padding:0 16px}
 .was{margin-top:6px;font-size:14.5px;color:#c9cdff;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .was s{color:#fff;opacity:.75}
 .save{background:#1f9d55;color:#fff;border-radius:99px;padding:3px 10px;font-size:13px}
+.plans{grid-column:1/-1;margin-top:34px}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 24px;margin-bottom:16px}
+.phead h3{font-size:clamp(22px,2.4vw,28px);margin:0}.phead p{margin:0;color:var(--mut);max-width:56ch}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+.plan{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px 20px;display:flex;flex-direction:column;gap:4px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.plan:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(18,26,143,.12);border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
+.plan.pop{background:var(--deep);color:#fff;border-color:var(--deep);box-shadow:0 20px 44px rgba(18,26,143,.28)}
+.plan h4{font-size:18px;margin:0}.plan .pd{margin:0 0 10px;color:var(--mut);font-size:14px}.plan.pop .pd{color:#c9cdff}
+.pp{font-size:clamp(28px,2.6vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.pp small{font-size:14px;font-weight:500;color:var(--mut);margin-left:4px}.plan.pop .pp small{color:#c9cdff}
+.pb{margin:6px 0 0;font-size:13.5px;color:var(--mut)}.plan.pop .pb{color:#c9cdff}.pb s{margin-left:4px;opacity:.8}
+.sv{margin:6px 0 0;font-size:13.5px;font-weight:700;color:#1f9d55}.plan.pop .sv{color:#7dffb0}
+.vs{margin:10px 0 14px;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--mut)}.plan.pop .vs{border-color:rgba(255,255,255,.2);color:#c9cdff}
+.vsv{font-weight:700;color:var(--ink)}.plan.pop .vsv{color:#fff}
+.pbtn{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--blue);color:var(--blue);transition:background .2s,color .2s}
+.pbtn:hover{background:var(--blue);color:#fff}
+.plan.pop .pbtn{background:#fff;border-color:#fff;color:var(--deep)}
+.ribbon{position:absolute;top:-11px;left:20px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
+.ribbon.soft{background:#1f9d55}.ribbon.hot{background:#ff5a3c}.plan.pop .ribbon{background:#ff5a3c}
+.incl{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:var(--card);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.incl b{font-size:15px}.incl ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.incl li{position:relative;padding-left:22px;font-size:14px;color:var(--mut)}
+.incl li::before{content:"";position:absolute;left:2px;top:6px;width:11px;height:6px;border-left:2.5px solid #1f9d55;border-bottom:2.5px solid #1f9d55;transform:rotate(-45deg)}
+@media(max-width:1000px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
+@media(max-width:520px){.pgrid{grid-template-columns:1fr}}
+.cout .bill{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:rgba(255,255,255,.1);border-radius:12px;padding:4px;margin:0;width:100%}
+.cout .bt{justify-content:center;min-height:40px;font-size:14px;border-radius:9px}
 .calc{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:26px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);box-shadow:0 18px 44px rgba(18,26,143,.08)}
 .cin{padding:clamp(20px,3vw,30px)}
 .cin h3{font-size:22px;margin:0 0 4px}.csub{color:var(--mut);margin:0 0 18px}
@@ -384,34 +413,66 @@ nav .btn{min-height:42px;padding:0 16px}
     </table></div>
   </div>
   <div>
-    <div class="sub">
-      <span class="tag">Most popular</span>
-      <h3 id="plt">Monthly subscription</h3>
-      <div class="bill" role="radiogroup" aria-label="Billing">
-        <button type="button" role="radio" aria-checked="true" class="bt on" data-p="m">Monthly</button>
-        <button type="button" role="radio" aria-checked="false" class="bt" data-p="y">Yearly <span>2 months free</span></button>
-      </div>
-      <div class="amt"><span id="pamt">₹15,000</span> <small>/ month</small></div>
-      <div class="yinfo" id="yinfo" hidden>Billed <b>₹1,50,000</b> yearly · <s>₹1,80,000</s> <b class="save">You save ₹30,000</b></div>
-      <div class="was">Cost of hiring <s id="wasv">₹38,900</s> <b class="save" id="pct">Save 61%</b></div>
-      <p>Complete care for your website, software and automations, so everything keeps running without you worrying about it.</p>
-      <ul>
-        <li>Website & software maintenance, updates and bug fixes</li>
-        <li>Your automated reports and dashboards monitored daily</li>
-        <li>Changes and new small features every month</li>
-        <li>Hosting, domain, SSL and backup management</li>
-        <li>Priority support on WhatsApp and call</li>
-      </ul>
-      <a class="btn" id="subbtn" href="https://wa.me/917433866286?text=Hello%2C%20I%27m%20interested%20in%20the%20%E2%82%B915%2C000%20monthly%20subscription.">Start monthly subscription</a>
-    </div>
     <h3>Clear terms</h3>
     <ul class="terms">
       <li><b>Free demo first.</b> You pay nothing before you see your demo working.</li>
       <li><b>Payment:</b> 50% when you approve the demo, 50% on final delivery.</li>
-      <li><b>Monthly support (optional):</b> basic updates and monitoring from ₹1,000 a month, or full care with the ₹15,000 monthly subscription (or ₹1,50,000 a year, 2 months free).</li>
+      <li><b>Monthly support (optional):</b> basic updates and monitoring from ₹1,000 a month, or full care with the subscription: ₹15,000 a month, or save with 6-month, 1-year and 2-year plans.</li>
       <li><b>Running costs</b> such as WhatsApp API, AI or hosting are billed at actual cost.</li>
       <li><b>Clear scope:</b> everything included is written down before we start. No hidden charges.</li>
     </ul>
+  </div>
+  <div class="plans" id="plans">
+    <div class="phead">
+      <h3>Monthly care subscription</h3>
+      <p>One fixed fee for maintenance, monitoring, changes and support. Commit for longer and pay less every month.</p>
+    </div>
+    <div class="pgrid">
+      <article class="plan" data-p="m">
+        <h4>Monthly</h4><p class="pd">Flexible, cancel anytime</p>
+        <div class="pp">₹15,000<small>/month</small></div>
+        <p class="pb">Billed every month</p>
+        <p class="vs"><span class="vsv">Save 61%</span> vs hiring</p>
+        <a class="pbtn" href="https://wa.me/917433866286?text=Hello%2C%20I%27m%20interested%20in%20the%20monthly%20subscription%20(%E2%82%B915%2C000%2Fmonth).">Choose monthly</a>
+      </article>
+      <article class="plan" data-p="h">
+        <span class="ribbon soft">Save 7%</span>
+        <h4>6 months</h4><p class="pd">Pay less, stay flexible</p>
+        <div class="pp">₹14,000<small>/month</small></div>
+        <p class="pb">Billed ₹84,000 for 6 months <s>₹90,000</s></p>
+        <p class="sv">You save ₹6,000</p>
+        <p class="vs"><span class="vsv">Save 64%</span> vs hiring</p>
+        <a class="pbtn" href="https://wa.me/917433866286?text=Hello%2C%20I%27m%20interested%20in%20the%206-month%20subscription%20(%E2%82%B984%2C000).">Choose 6 months</a>
+      </article>
+      <article class="plan pop" data-p="y">
+        <span class="ribbon">Most popular</span>
+        <h4>1 year</h4><p class="pd">2 months free</p>
+        <div class="pp">₹12,500<small>/month</small></div>
+        <p class="pb">Billed ₹1,50,000 per year <s>₹1,80,000</s></p>
+        <p class="sv">You save ₹30,000</p>
+        <p class="vs"><span class="vsv">Save 68%</span> vs hiring</p>
+        <a class="pbtn" href="https://wa.me/917433866286?text=Hello%2C%20I%27m%20interested%20in%20the%201-year%20subscription%20(%E2%82%B91%2C50%2C000).">Choose 1 year</a>
+      </article>
+      <article class="plan" data-p="t">
+        <span class="ribbon hot">Best value</span>
+        <h4>2 years</h4><p class="pd">Lowest monthly price</p>
+        <div class="pp">₹11,000<small>/month</small></div>
+        <p class="pb">Billed ₹2,64,000 for 2 years <s>₹3,60,000</s></p>
+        <p class="sv">You save ₹96,000</p>
+        <p class="vs"><span class="vsv">Save 72%</span> vs hiring</p>
+        <a class="pbtn" href="https://wa.me/917433866286?text=Hello%2C%20I%27m%20interested%20in%20the%202-year%20subscription%20(%E2%82%B92%2C64%2C000).">Choose 2 years</a>
+      </article>
+    </div>
+    <div class="incl">
+      <b>Every plan includes</b>
+      <ul>
+        <li>Website & software maintenance, updates and bug fixes</li>
+        <li>Automated reports and dashboards monitored daily</li>
+        <li>Changes and new small features every month</li>
+        <li>Hosting, domain, SSL and backup management</li>
+        <li>Priority support on WhatsApp and call</li>
+      </ul>
+    </div>
   </div>
   <div class="calc" id="calc">
     <div class="cin">
@@ -432,6 +493,12 @@ nav .btn{min-height:42px;padding:0 16px}
       <label class="cx" for="c3"><input type="checkbox" id="c3" checked><span>Training, leave and replacement cover</span><em>+₹2,000</em></label>
     </div>
     <div class="cout" aria-live="polite">
+      <div class="bill" role="radiogroup" aria-label="Compare with plan">
+        <button type="button" role="radio" aria-checked="true" class="bt on" data-p="m">Monthly</button>
+        <button type="button" role="radio" aria-checked="false" class="bt" data-p="h">6 months</button>
+        <button type="button" role="radio" aria-checked="false" class="bt" data-p="y">1 year</button>
+        <button type="button" role="radio" aria-checked="false" class="bt" data-p="t">2 years</button>
+      </div>
       <div class="cmp">
         <div class="crow"><span>Full-time <span id="rname2">MIS Executive</span></span><b id="hire">₹38,900</b></div>
         <div class="cbar"><i id="hb" style="width:100%"></i></div>
@@ -582,7 +649,7 @@ textarea{min-height:100px;resize:vertical}
     </div>
     <div class="fld">
       <label for="nd">What do you need? <span class="rq" aria-hidden="true">*</span></label>
-      <select id="nd" name="need" required aria-describedby="nd-e"><option value="" selected disabled>Select a service</option><option>Report automation / MIS</option><option>Website with reports</option><option>Desktop application</option><option>Custom software / CRM</option><option>Outlook / email automation</option><option>AI WhatsApp bot</option><option>CRM &amp; calling automation</option><option>Team attendance CRM</option><option>Dashboard</option><option>Data entry automation</option><option>Monthly subscription (₹15,000)</option><option>Yearly subscription (₹1,50,000)</option><option>Something else</option></select>
+      <select id="nd" name="need" required aria-describedby="nd-e"><option value="" selected disabled>Select a service</option><option>Report automation / MIS</option><option>Website with reports</option><option>Desktop application</option><option>Custom software / CRM</option><option>Outlook / email automation</option><option>AI WhatsApp bot</option><option>CRM &amp; calling automation</option><option>Team attendance CRM</option><option>Dashboard</option><option>Data entry automation</option><option>Monthly subscription (₹15,000)</option><option>6-month subscription (₹84,000)</option><option>1-year subscription (₹1,50,000)</option><option>2-year subscription (₹2,64,000)</option><option>Something else</option></select>
       <p class="err" id="nd-e" aria-live="polite"></p>
     </div>
     <div class="fld">
@@ -723,7 +790,7 @@ document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle'
 
 // Savings calculator
 {
-  const $=id=>document.getElementById(id);let SUB=15000,PLAN='m';
+  const $=id=>document.getElementById(id);let SUB=15000,PLAN='m';var PLANS={m:{pm:15000,n:'monthly'},h:{pm:14000,n:'6-month'},y:{pm:12500,n:'1-year'},t:{pm:11000,n:'2-year'}};
   const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
   let shown=0,anim=0;
   function tween(to){cancelAnimationFrame(anim);const from=shown,t0=performance.now(),d=matchMedia('(prefers-reduced-motion: reduce)').matches?0:500;
@@ -732,25 +799,21 @@ document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle'
     const sal=+$('sal').value;$('salv').textContent=inr(sal);
     const hire=sal+($('c1').checked?sal*.13:0)+($('c2').checked?3000:0)+($('c3').checked?2000:0);
     const save=hire-SUB,pct=Math.max(0,Math.round(save/hire*100));
-    $('hire').textContent=inr(hire);$('wasv').textContent=inr(hire);
+    $('hire').textContent=inr(hire);
+    document.querySelectorAll('.plan').forEach(c=>{const pm=PLANS?PLANS[c.dataset.p].pm:15000,sv=Math.round((hire-pm)/hire*100);c.querySelector('.vsv').textContent=sv>0?'Save '+sv+'%':'Same cost'});
     $('hb').style.width='100%';$('db').style.width=Math.min(100,SUB/hire*100)+'%';
     tween(save);
-    window.__plan&&window.__plan();
-    if(save>0){$('pct').textContent='Save '+pct+'%';$('pct2').textContent=pct+'% cheaper';$('pct').hidden=$('pct2').hidden=false;$('cbtn').textContent='Start saving with DataPilot';
-      $('cbtn').href='https://wa.me/917433866286?text='+encodeURIComponent(`Hello, I saw I can save ${inr(save)} a month with the ${PLAN==='y'?'yearly subscription (₹1,50,000/year)':'₹15,000 monthly subscription'} instead of hiring ${document.getElementById('rname').textContent}. I'd like to know more.`)}
-    else{$('pct').hidden=$('pct2').hidden=true;$('cbtn').textContent='Talk to us about a plan';}
+    if(save>0){$('pct2').textContent=pct+'% cheaper';$('pct2').hidden=false;$('cbtn').textContent='Start saving with DataPilot';
+      $('cbtn').href='https://wa.me/917433866286?text='+encodeURIComponent(`Hello, I saw I can save ${inr(save)} a month with the ${PLANS[PLAN].n} subscription (${inr(PLANS[PLAN].pm)}/month) instead of hiring ${document.getElementById('rname').textContent}. I'd like to know more.`)}
+    else{$('pct2').hidden=true;$('cbtn').textContent='Talk to us about a plan';}
     $('yr').innerHTML=save>0?`That's <b>${inr(save*12)}</b> saved every year, plus reports that never take leave.`:'About the same cost, without hiring, training or leave cover, and reports that never take leave.';
   }
   ['sal','c1','c2','c3'].forEach(id=>$(id).addEventListener('input',calc));
-  document.querySelectorAll('.bt').forEach(b=>b.addEventListener('click',()=>{
-    PLAN=b.dataset.p;SUB=PLAN==='y'?12500:15000;
-    document.querySelectorAll('.bt').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});
-    $('pamt').textContent=inr(SUB);$('yinfo').hidden=PLAN!=='y';
-    $('plt').textContent=PLAN==='y'?'Yearly subscription':'Monthly subscription';
-    $('pname').textContent=PLAN==='y'?'yearly':'monthly';$('pcost').textContent=inr(SUB);
-    $('subbtn').textContent=PLAN==='y'?'Start yearly subscription':'Start monthly subscription';
-    $('subbtn').href='https://wa.me/917433866286?text='+encodeURIComponent(PLAN==='y'?"Hello, I'm interested in the yearly subscription (₹1,50,000 a year, 2 months free).":"Hello, I'm interested in the ₹15,000 monthly subscription.");
-    calc();
+  PLANS={m:{pm:15000,n:'monthly'},h:{pm:14000,n:'6-month'},y:{pm:12500,n:'1-year'},t:{pm:11000,n:'2-year'}};
+  document.querySelectorAll('.cout .bt').forEach(b=>b.addEventListener('click',()=>{
+    PLAN=b.dataset.p;SUB=PLANS[PLAN].pm;
+    document.querySelectorAll('.cout .bt').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});
+    $('pname').textContent=PLANS[PLAN].n;$('pcost').textContent=inr(SUB);calc();
   }));
   document.querySelectorAll('.role').forEach(b=>b.addEventListener('click',()=>{
     document.querySelectorAll('.role').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});
@@ -842,7 +905,7 @@ if(!RM){setInterval(()=>{wi=(wi+1)%words.length;const w=words[wi];let n=0;rot.te
 
 document.querySelectorAll('.svc,.proj').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')}));
 if(!RM&&'IntersectionObserver' in window){
-  const els=[...document.querySelectorAll('.svc,.ritem,.proj,details,.way,.founder .av,.term,.pains div,.flow div')];
+  const els=[...document.querySelectorAll('.svc,.ritem,.proj,details,.plan,.way,.founder .av,.term,.pains div,.flow div')];
   const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');rio.unobserve(e.target)}}),{threshold:.15});
   els.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.top>innerHeight){el.classList.add('rv','pre');el.style.transitionDelay=(i%3)*90+'ms';rio.observe(el)}});
 }
