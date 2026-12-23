@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DataPilot automation</title>
 <meta name="description" content="DataPilot, Thane: report automation, inventory automation, CRM for calling teams and WhatsApp lead follow-up. Free demo first, pay only when it works.">
-<meta name="claude:search" content="A one-page business website for DataPilot, a data and reporting automation business. Visitors read about automated reports, data entry automation, email automation, AI WhatsApp bots, pricing with a savings calculator, websites, desktop applications, custom CRM software and past projects, then contact the developer on WhatsApp, phone or email. Clean white and ultramarine design with a full-page 3D background of floating shapes, a 3D animated live chart, a WhatsApp report demo, FAQ and lead form, set in Inter, with rotating headline words, a live automation feed demo and scroll animations with an illustrated hero showing data flowing into an automatic report. Also a services landing page or agency homepage.">
+<meta name="claude:search" content="A one-page business website for DataPilot, a data and reporting automation business. Visitors read about automated reports, data entry automation, email automation, AI WhatsApp bots, pricing with subscription plans, websites, desktop applications, custom CRM software and past projects, then contact the developer on WhatsApp, phone or email. Clean white and ultramarine design with a full-page 3D background of floating shapes, a 3D animated live chart, a WhatsApp report demo, FAQ and lead form, set in Inter, with rotating headline words, a live automation feed demo and scroll animations with an illustrated hero showing data flowing into an automatic report. Also a services landing page or agency homepage.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2064%2064%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233a48ff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23121a8f%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23lg%29%22/%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%2213%22%20y%3D%2234%22%20width%3D%227%22%20height%3D%2215%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2226%22%20width%3D%227%22%20height%3D%2223%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2235%22%20y%3D%2218%22%20width%3D%227%22%20height%3D%2231%22%20rx%3D%222%22%20opacity%3D%22.55%22/%3E%3C/g%3E%3Cpath%20d%3D%22M13%2022l11-6%209%205%2012-8%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cg%20transform%3D%22translate%2846%2044%29%22%3E%3Cpath%20d%3D%22M-2.5-11h5l1%203.4%203%201.3%203.2-1.7%203.5%203.5-1.7%203.2%201.3%203%203.4%201v5l-3.4%201-1.3%203%201.7%203.2-3.5%203.5-3.2-1.7-3%201.3-1%203.4h-5l-1-3.4-3-1.3-3.2%201.7-3.5-3.5%201.7-3.2-1.3-3-3.4-1v-5l3.4-1%201.3-3-1.7-3.2%203.5-3.5%203.2%201.7%203-1.3z%22%20fill%3D%22%23ff5a3c%22%20transform%3D%22scale%28.75%29%22/%3E%3Ccircle%20r%3D%223.4%22%20fill%3D%22%23121a8f%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" as="script" crossorigin="anonymous">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -502,43 +502,6 @@ nav .btn{min-height:42px;padding:0 16px}
       </article>
     </div>
   </div>
-  <div class="calc" id="calc">
-    <div class="cin">
-      <h3>Savings calculator</h3>
-      <p class="csub">See what you save compared to hiring a full-time employee.</p>
-      <p class="cl" style="margin-top:0">Who would you hire?</p>
-      <div class="roles" role="radiogroup" aria-label="Role">
-        <button type="button" role="radio" aria-checked="true" class="role on" data-r="MIS Executive" data-s="30000">MIS Executive</button>
-        <button type="button" role="radio" aria-checked="false" class="role" data-r="Data Analyst" data-s="45000">Data Analyst</button>
-        <button type="button" role="radio" aria-checked="false" class="role" data-r="Data Entry Operator" data-s="18000">Data Entry Operator</button>
-      </div>
-      <label for="sal" class="sl"><span>Monthly salary of <span id="rname">an MIS Executive</span></span> <b id="salv">₹30,000</b></label>
-      <input type="range" id="sal" min="15000" max="60000" step="1000" value="30000" aria-describedby="salv">
-      <div class="rng"><span>₹15,000</span><span>₹60,000</span></div>
-      <p class="cl">Other costs of hiring</p>
-      <label class="cx" for="c1"><input type="checkbox" id="c1" checked><span>PF, ESI and benefits</span><em>+13% of salary</em></label>
-      <label class="cx" for="c2"><input type="checkbox" id="c2" checked><span>Laptop, software and internet</span><em>+₹3,000</em></label>
-      <label class="cx" for="c3"><input type="checkbox" id="c3" checked><span>Training, leave and replacement cover</span><em>+₹2,000</em></label>
-    </div>
-    <div class="cout" aria-live="polite">
-      <div class="bill" role="radiogroup" aria-label="Compare with plan">
-        <button type="button" role="radio" aria-checked="true" class="bt on" data-p="m">Monthly</button>
-        <button type="button" role="radio" aria-checked="false" class="bt" data-p="h">6 months</button>
-        <button type="button" role="radio" aria-checked="false" class="bt" data-p="y">1 year</button>
-        <button type="button" role="radio" aria-checked="false" class="bt" data-p="t">2 years</button>
-      </div>
-      <div class="cmp">
-        <div class="crow"><span>Full-time <span id="rname2">MIS Executive</span></span><b id="hire">₹38,900</b></div>
-        <div class="cbar"><i id="hb" style="width:100%"></i></div>
-        <div class="crow"><span>DataPilot <span id="pname">monthly</span> plan</span><b id="pcost">₹15,000</b></div>
-        <div class="cbar"><i id="db" class="dp" style="width:39%"></i></div>
-      </div>
-      <div class="big"><small>You save every month</small><b id="savm">₹23,900</b><span class="pill2" id="pct2">61% cheaper</span></div>
-      <div class="yr" id="yr">That's <b id="savy">₹2,86,800</b> saved every year, plus reports that never take leave.</div>
-      <a class="btn" id="cbtn" href="https://wa.me/917433866286?text=Hello%2C%20I%20want%20the%20%E2%82%B915%2C000%20monthly%20subscription.">Start saving with DataPilot</a>
-      <p class="cnote">Estimate based on the values you choose. Your actual costs may differ.</p>
-    </div>
-  </div>
   <div class="flow" id="flow"></div>
 </div></section>
 
@@ -816,27 +779,15 @@ document.getElementById('tools').innerHTML=tl.map(t=>`<li>${t}</li>`).join('');
 
 document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.faq details').forEach(o=>{if(o!==d)o.open=false})}));
 
-// Savings calculator
+// Subscription plans
 {
   const $=id=>document.getElementById(id);let SUB=15000,PLAN='m';var PLANS={m:{pm:15000,n:'monthly'},h:{pm:14000,n:'6-month'},y:{pm:12500,n:'1-year'},t:{pm:11000,n:'2-year'}};
   const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
-  let shown=0,anim=0;
-  function tween(to){cancelAnimationFrame(anim);const from=shown,t0=performance.now(),d=matchMedia('(prefers-reduced-motion: reduce)').matches?0:500;
-    const st=t=>{const k=d?Math.min(1,(t-t0)/d):1,v=from+(to-from)*(1-Math.pow(1-k,3));shown=v;$('savm').textContent=inr(Math.max(0,v));if(k<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}
+  // Typical monthly cost of a full-time MIS Executive: ₹30,000 salary + 13% PF/benefits + ₹3,000 equipment + ₹2,000 training/cover
+  const HIRE=30000*1.13+3000+2000;
   function calc(){
-    const sal=+$('sal').value;$('salv').textContent=inr(sal);
-    const hire=sal+($('c1').checked?sal*.13:0)+($('c2').checked?3000:0)+($('c3').checked?2000:0);
-    const save=hire-SUB,pct=Math.max(0,Math.round(save/hire*100));
-    $('hire').textContent=inr(hire);
-    document.querySelectorAll('.plan').forEach(c=>{const pm=PLANS?PLANS[c.dataset.p].pm:15000,sv=Math.round((hire-pm)/hire*100);c.querySelector('.vsv').textContent=sv>0?'Save '+sv+'%':'Same cost'});
-    $('hb').style.width='100%';$('db').style.width=Math.min(100,SUB/hire*100)+'%';
-    tween(save);
-    if(save>0){$('pct2').textContent=pct+'% cheaper';$('pct2').hidden=false;$('cbtn').textContent='Start saving with DataPilot';
-      $('cbtn').href='https://wa.me/917433866286?text='+encodeURIComponent(`Hello, I saw I can save ${inr(save)} a month with the ${PLANS[PLAN].n} subscription (${inr(PLANS[PLAN].pm)}/month) instead of hiring ${document.getElementById('rname').textContent}. I'd like to know more.`)}
-    else{$('pct2').hidden=true;$('cbtn').textContent='Talk to us about a plan';}
-    $('yr').innerHTML=save>0?`That's <b>${inr(save*12)}</b> saved every year, plus reports that never take leave.`:'About the same cost, without hiring, training or leave cover, and reports that never take leave.';
+    document.querySelectorAll('.plan').forEach(c=>{const sv=Math.round((HIRE-PLANS[c.dataset.p].pm)/HIRE*100);c.querySelector('.vsv').textContent='Save '+sv+'%'});
   }
-  ['sal','c1','c2','c3'].forEach(id=>$(id).addEventListener('input',calc));
   const PINFO={m:{t:'Monthly',rec:'Flexible billing',for:'Billed monthly · cancel anytime',after:'No long-term commitment',rib:''},
     h:{t:'6 months',rec:'Half-yearly plan',for:'₹84,000 billed every 6 months',after:'Renews at ₹84,000 per half-year',rib:'Save 7%',soft:1},
     y:{t:'1 year',rec:'Annual plan',for:'₹1,50,000 billed annually',after:'Includes 2 months free · renews at ₹1,50,000 per year',rib:'Most popular'},
@@ -845,7 +796,6 @@ document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle'
   function setPlan(p,anim){
     PLAN=p;SUB=PLANS[p].pm;const I=PINFO[p],mo={m:1,h:6,y:12,t:24}[p];
     document.querySelectorAll('.pt').forEach(x=>{const on=x.dataset.p===p;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
-    document.querySelectorAll('.cout .bt').forEach(x=>{const on=x.dataset.p===p;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});
     const c=$('pcard');c.dataset.p=p;
     $('pcTitle').textContent='DataPilot Care · '+I.t;$('pcRec').textContent=I.rec;
     $('pcPrice').textContent=inr(SUB);$('pcOld').textContent='₹15,000';$('pcOld').hidden=p==='m';
@@ -854,19 +804,12 @@ document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle'
     $('pcRib').hidden=!I.rib;$('pcRib').textContent=I.rib;$('pcRib').classList.toggle('soft',!!I.soft);
     $('pcBtn').textContent=p==='m'?'Get started':'Choose '+{h:'6-month',y:'1-year',t:'2-year'}[p]+' plan';
     $('pcBtn').href=WA+encodeURIComponent("Hello, I'm interested in the DataPilot "+PLANS[p].n+' subscription ('+inr(SUB)+'/month'+(mo>1?', '+inr(SUB*mo)+' total':'')+').');
-    $('pname').textContent=PLANS[p].n;$('pcost').textContent=inr(SUB);
     if(anim){const l=c.querySelector('.pl');l.classList.remove('swap');void l.offsetWidth;l.classList.add('swap')}
     calc();
   }
-  document.querySelectorAll('.pt,.cout .bt').forEach(b=>b.addEventListener('click',()=>setPlan(b.dataset.p,b.classList.contains('pt'))));
+  document.querySelectorAll('.pt').forEach(b=>b.addEventListener('click',()=>setPlan(b.dataset.p,b.classList.contains('pt'))));
   document.querySelector('.ptabs').addEventListener('keydown',e=>{const k=['m','h','y','t'],i=k.indexOf(PLAN);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=k[(i+(e.key==='ArrowRight'?1:3))%4];setPlan(n,1);document.querySelector('.pt[data-p="'+n+'"]').focus();e.preventDefault()}});
   setPlan('m');
-  document.querySelectorAll('.role').forEach(b=>b.addEventListener('click',()=>{
-    document.querySelectorAll('.role').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});
-    const r=b.dataset.r;$('rname').textContent=(/^[AEIOUM]/.test(r)?'an ':'a ')+r;$('rname2').textContent=r;
-    document.getElementById('sal').value=b.dataset.s;calc();
-  }));
-  shown=0;calc();
 }
 const F=document.getElementById('f'),$=id=>document.getElementById(id);
 let intl=false;
