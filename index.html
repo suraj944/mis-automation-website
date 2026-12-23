@@ -239,12 +239,16 @@ nav .btn{min-height:42px;padding:0 16px}
 .proj .who{font-size:14px;color:var(--blue);font-weight:600;margin-bottom:6px}
 .proj p{color:var(--mut)}
 .proj .imp{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-weight:500;color:var(--ink)}
-.ba>span{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 9px;border-radius:99px;margin-bottom:6px}.b4{background:#ffe1da;color:#9b2a14}.af{background:#d9f7e5;color:#0f6b34}.ba p{margin:0 0 12px}.proj .lk{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);margin-bottom:0}
-.big{font-size:26px!important;font-family:Inter,system-ui,sans-serif;font-size:34px;color:var(--blue);line-height:1;margin-right:6px}
+.ba>span{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 9px;border-radius:99px;margin-bottom:6px}.b4{background:#ffe1da;color:#9b2a14}.af{background:#d9f7e5;color:#0f6b34}.ba p{margin:0 0 12px}.pnext{text-decoration:none;color:inherit;border-style:dashed;border-color:color-mix(in srgb,var(--blue) 45%,var(--line));background:color-mix(in srgb,var(--blue) 4%,var(--card));justify-content:center}.pnext p{margin:0 0 18px;line-height:1.55}.pgo{align-self:flex-start;background:var(--blue);color:#fff;font-weight:700;border-radius:99px;padding:11px 20px}
+.proj .lk{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);margin-bottom:0}
+.work{grid-template-columns:repeat(3,minmax(0,1fr))!important}@media(max-width:1000px){.work{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:640px){.work{grid-template-columns:1fr!important}}
+.proj h3{margin:0 0 12px}.proj .ba p{margin:0 0 12px;font-size:15px;line-height:1.55}
+.pst{list-style:none;margin:auto 0 0;padding:12px 0 0;display:flex;flex-wrap:wrap;gap:6px}.pst li{font-size:12.5px;font-weight:600;color:var(--deep);background:var(--pale);border-radius:99px;padding:4px 10px}
+.proj .lk{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
 </style>
 <section class="band" id="work"><div class="wrap">
   <h2>Before and after: work for our clients</h2>
-  
+  <p class="lead">Real projects from our client work and enterprise experience, from small businesses to Pan-India operations.</p>
   <div class="work" id="projs"></div>
 </div></section>
 
@@ -374,7 +378,6 @@ nav .btn{min-height:42px;padding:0 16px}
 .crow{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:#c9cdff}.crow b{color:#fff}
 .cbar{height:12px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:6px 0 12px}
 .cbar i{display:block;height:100%;border-radius:99px;background:#ff7a5c;transition:width .6s cubic-bezier(.2,.8,.2,1)}.cbar i.dp{background:#7dffb0}
-.big{background:rgba(255,255,255,.08);border-radius:14px;padding:16px 18px;display:grid;gap:2px}
 .big small{color:#c9cdff;font-size:14px}.big b{font-size:clamp(34px,4vw,46px);letter-spacing:-.02em;line-height:1.1;color:#7dffb0}
 .pill2{justify-self:start;background:#1f9d55;color:#fff;font-weight:700;font-size:13px;border-radius:99px;padding:4px 12px;margin-top:6px}
 .yr{color:#dfe2ff}.yr b{color:#fff}
@@ -750,10 +753,13 @@ const rl=[
 
 
 const pj=[
-['Loan advisory firm, Thane','SN Financial Services','','Website, staff CRM and fully automated reporting. Enquiries flow straight into the CRM and reports build themselves.','<a href="https://snfinancialservices.com/">snfinancialservices.com</a>'],
-['E-commerce data','Web scraping tools','Product and pricing data copied by hand from Amazon and other sites.','Data pulled into Excel automatically: <span class="big">90%+</span> less manual data entry.','']
+['Loan advisory firm, Thane','SN Financial Services','Enquiries, client files and follow-ups were tracked manually, and reports were compiled by hand.','Business website, EMI calculator, staff CRM and a fully automated reporting system. Enquiries flow straight into the CRM and reports are generated without manual work.',['Website + CRM','Zero-touch reporting'],'<a href="https://snfinancialservices.com/">snfinancialservices.com</a>'],
+['Leading NBFC, Pan-India','TATA Capital MIS operations','Leadership relied on end-of-day disbursement numbers compiled across regions.','Automated hourly disbursement reports across all four regions, alongside STP, EOD, screening and BOT reporting, managed with a 40-member MIS team.',['4 regions','Hourly reporting','40-member team'],''],
+['Retail brand, Mumbai','Elite Brand Hub','Inventory, attendance, daily financial and appointment reports were prepared manually every day.','Report automation using VBA, Python and Advanced Excel, with management dashboards and end-to-end reporting delivered by a 20-member MIS team.',['5 report types automated','Live dashboards'],''],
+['Multi-department business','Chauhan Enterprise','Repetitive daily, weekly and monthly MIS reports consumed significant manual effort.','Automated MIS reporting with Advanced Excel, VBA, SQL and Python, plus KPI dashboards for senior management covering attendance, productivity, inventory and finance.',['80+ employees','Daily to monthly MIS'],''],
+['E-commerce data','Web scraping tools','Product and pricing data was copied by hand from Amazon and other platforms.','Custom Python tools (BeautifulSoup, Selenium) extract the data directly into client-ready Excel and CSV formats.',['90%+ less manual entry','Amazon & more'],'<a href="https://github.com/suraj944">github.com/suraj944</a>']
 ];
-document.getElementById('projs').innerHTML=pj.map(p=>`<div class="proj"><div class="who">${p[0]}</div><h3>${p[1]}</h3><div class="ba">${p[2]?`<span class="b4">Before</span><p>${p[2]}</p>`:''}<span class="af">After</span><p>${p[3]}</p></div>${p[4]?`<p class="lk">${p[4]}</p>`:''}</div>`).join('');
+document.getElementById('projs').innerHTML=pj.map(p=>`<div class="proj"><div class="who">${p[0]}</div><h3>${p[1]}</h3><div class="ba"><span class="b4">Before</span><p>${p[2]}</p><span class="af">After</span><p>${p[3]}</p></div><ul class="pst">${p[4].map(t=>`<li>${t}</li>`).join('')}</ul>${p[5]?`<p class="lk">${p[5]}</p>`:''}</div>`).join('')+`<a class="proj pnext" href="#contact"><div class="who">Your business</div><h3>Could be our next success story</h3><p>Tell us which reports or tasks take your team the most time. We will build a working demo for your business, free of charge, usually within 2–3 days.</p><span class="pgo">Request a free demo →</span></a>`;
 
 
 
