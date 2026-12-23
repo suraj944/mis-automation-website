@@ -367,11 +367,6 @@ nav .btn{min-height:42px;padding:0 16px}
 #sal{width:100%;accent-color:var(--blue);height:28px;min-height:0;padding:0;border:0;background:none;cursor:pointer}
 .rng{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-top:-2px}
 .cl{font-weight:600;margin:18px 0 8px}
-.roles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.role{font:inherit;font-weight:600;font-size:14.5px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:all .2s}
-.role:hover{border-color:var(--blue)}
-.role.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(29,43,216,.25)}
-.role:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .cx{display:grid!important;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:0 0 8px!important;font-weight:500;cursor:pointer;transition:border-color .2s,background .2s}
 .cx:has(input:checked){border-color:color-mix(in srgb,var(--blue) 45%,var(--line));background:color-mix(in srgb,var(--blue) 5%,transparent)}
 .cx input{width:18px;height:18px;min-height:0;accent-color:var(--blue)}.cx em{font-style:normal;color:var(--mut);font-size:13.5px}
@@ -431,8 +426,6 @@ nav .btn{min-height:42px;padding:0 16px}
  .pr b{font-size:14.5px}.pr li{font-size:14px}.pr ul{gap:9px}
  .calc{border-radius:16px;margin-top:22px}
  .cin{padding:22px 18px}.cin h3{font-size:20px}.csub{font-size:14.5px}
- .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
- .role{min-height:48px;padding:6px 6px;font-size:13px;line-height:1.2;border-radius:12px;white-space:normal}
  .sl{font-size:14.5px;align-items:baseline}.sl b{font-size:17px;white-space:nowrap}
  .cx{grid-template-columns:auto 1fr!important;row-gap:0!important;padding:10px 12px;font-size:14.5px}
  .cx em{grid-column:2;font-size:12.5px;margin-top:1px}
@@ -509,15 +502,15 @@ nav .btn{min-height:42px;padding:0 16px}
 .founder .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .av{width:clamp(96px,11vw,128px);aspect-ratio:1;border-radius:32px;box-shadow:0 0 0 10px var(--pale),0 18px 40px rgba(29,43,216,.25);position:relative}.av svg{width:100%;height:100%;display:block}
 .logo3d{display:none;position:absolute;inset:-30%;cursor:grab}.logo3d canvas{width:100%!important;height:100%!important;display:block}
-.av.is3d{box-shadow:none;background:radial-gradient(circle,color-mix(in srgb,var(--blue) 18%,transparent),transparent 70%);width:clamp(150px,16vw,200px)}.av.is3d .logo3d{display:block;inset:0}.av.is3d>svg{display:none}
-.founder .role{color:var(--blue);font-weight:600;margin-bottom:6px}
+.av.loading3d>svg{visibility:hidden}.av.loading3d,.av.is3d{box-shadow:none;background:radial-gradient(circle,color-mix(in srgb,var(--blue) 18%,transparent),transparent 70%);width:clamp(150px,16vw,200px)}.av.is3d canvas{animation:fade3d .8s ease-out both}.av.is3d .logo3d{display:block;inset:0}.av.is3d>svg{display:none}
+.founder .frole{color:var(--blue);font-weight:600;margin-bottom:6px}
 .founder ul{margin:14px 0 0;padding-left:20px;color:var(--mut)}.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px!important;padding:0!important;list-style:none}.tools li{background:var(--pale);border-radius:99px;padding:6px 13px;font-size:14px;font-weight:500;color:var(--ink)}
 @media(max-width:640px){.founder .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band founder" id="founder"><div class="wrap">
-  <div class="av"><div class="logo3d" id="logo3d" aria-label="DataPilot logo in 3D"></div><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a48ff"/><stop offset="1" stop-color="#121a8f"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg2)"/><g fill="#fff"><rect x="13" y="34" width="7" height="15" rx="2"/><rect x="24" y="26" width="7" height="23" rx="2"/><rect x="35" y="18" width="7" height="31" rx="2" opacity=".55"/></g><path d="M13 22l11-6 9 5 12-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(46 44)"><path d="M-2.5-11h5l1 3.4 3 1.3 3.2-1.7 3.5 3.5-1.7 3.2 1.3 3 3.4 1v5l-3.4 1-1.3 3 1.7 3.2-3.5 3.5-3.2-1.7-3 1.3-1 3.4h-5l-1-3.4-3-1.3-3.2 1.7-3.5-3.5 1.7-3.2-1.3-3-3.4-1v-5l3.4-1 1.3-3-1.7-3.2 3.5-3.5 3.2 1.7 3-1.3z" fill="#ff5a3c" transform="scale(.75)"/><circle r="3.4" fill="#121a8f"/></g></svg></div>
+  <div class="av"><script>{const v=document.currentScript.parentNode;try{const c=document.createElement('canvas');if(c.getContext('webgl')||c.getContext('experimental-webgl')){v.classList.add('loading3d');setTimeout(()=>v.classList.remove('loading3d'),6000)}}catch(e){}}</script><div class="logo3d" id="logo3d" aria-label="DataPilot logo in 3D"></div><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a48ff"/><stop offset="1" stop-color="#121a8f"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg2)"/><g fill="#fff"><rect x="13" y="34" width="7" height="15" rx="2"/><rect x="24" y="26" width="7" height="23" rx="2"/><rect x="35" y="18" width="7" height="31" rx="2" opacity=".55"/></g><path d="M13 22l11-6 9 5 12-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(46 44)"><path d="M-2.5-11h5l1 3.4 3 1.3 3.2-1.7 3.5 3.5-1.7 3.2 1.3 3 3.4 1v5l-3.4 1-1.3 3 1.7 3.2-3.5 3.5-3.2-1.7-3 1.3-1 3.4h-5l-1-3.4-3-1.3-3.2 1.7-3.5-3.5 1.7-3.2-1.3-3-3.4-1v-5l3.4-1 1.3-3-1.7-3.2 3.5-3.5 3.2 1.7 3-1.3z" fill="#ff5a3c" transform="scale(.75)"/><circle r="3.4" fill="#121a8f"/></g></svg></div>
   <div>
-    <div class="role">Founder · Senior Data Analyst</div>
+    <div class="frole">Founder · Senior Data Analyst</div>
     <h2>Suraj Singh</h2>
     <p class="lead">Senior Data Analyst and software developer from Thane, with nearly 5 years of experience in data analytics, reporting and automation, turning manual work into systems that run by themselves.</p>
     <ul>
@@ -1068,11 +1061,11 @@ if(!RM&&'IntersectionObserver' in window){
 });</script>
 <script defer>document.addEventListener("DOMContentLoaded",()=>{// 3D DataPilot logo in the founder section. Falls back to the SVG.
 (function(){
-  const host=document.getElementById('logo3d');if(!host||!window.THREE)return;
+  const host=document.getElementById('logo3d');const fb=()=>host&&host.closest('.av').classList.remove('loading3d');if(!host||!window.THREE)return fb();
   const T=window.THREE,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let R;try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
-  if(!R.getContext())return;
-  R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;host.appendChild(R.domElement);host.closest('.av').classList.add('is3d');
+  let R;try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){return fb()}
+  if(!R.getContext())return fb();
+  R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;host.appendChild(R.domElement);host.closest('.av').classList.add('is3d');host.closest('.av').classList.remove('loading3d');
   const S=new T.Scene(),C=new T.PerspectiveCamera(30,1,.1,50);C.position.set(0,0,9);
   S.add(new T.HemisphereLight(0xffffff,0x0b1040,.45));
   const k=new T.DirectionalLight(0xffffff,1.2);k.position.set(3,4,6);S.add(k);
