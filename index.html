@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="future">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -209,7 +209,7 @@ nav .btn{min-height:42px;padding:0 16px}
 </style>
 <section class="band" id="services"><div class="wrap">
   <h2>What we do best</h2>
-  <p class="lead">Three things, done really well for calling and sales teams.</p>
+  <p class="lead">Automation and AI services that remove repetitive work from your business.</p>
   <div class="grid" id="svcs"></div>
   <h3 style="margin-top:30px">We also build</h3>
   <div class="rlist" id="also"></div>
@@ -636,7 +636,7 @@ textarea{min-height:100px;resize:vertical}
     </div>
     <div class="fld">
       <label for="nd">What do you need? <span class="rq" aria-hidden="true">*</span></label>
-      <select id="nd" name="need" required aria-describedby="nd-e"><option value="" selected disabled>Select a service</option><option>Report automation / MIS</option><option>Website with reports</option><option>Desktop application</option><option>Custom software / CRM</option><option>Outlook / email automation</option><option>AI WhatsApp bot</option><option>CRM &amp; calling automation</option><option>Team attendance CRM</option><option>Dashboard</option><option>Data entry automation</option><option>Monthly subscription (₹15,000)</option><option>6-month subscription (₹84,000)</option><option>1-year subscription (₹1,50,000)</option><option>2-year subscription (₹2,64,000)</option><option>Something else</option></select>
+      <select id="nd" name="need" required aria-describedby="nd-e"><option value="" selected disabled>Select a service</option><option>Report automation / MIS</option><option>Website with reports</option><option>Desktop application</option><option>Custom software / CRM</option><option>Outlook / email automation</option><option>AI automation</option><option>AI WhatsApp bot</option><option>CRM &amp; calling automation</option><option>Team attendance CRM</option><option>Dashboard</option><option>Data entry automation</option><option>Monthly subscription (₹15,000)</option><option>6-month subscription (₹84,000)</option><option>1-year subscription (₹1,50,000)</option><option>2-year subscription (₹2,64,000)</option><option>Something else</option></select>
       <p class="err" id="nd-e" aria-live="polite"></p>
     </div>
     <div class="fld">
@@ -677,7 +677,7 @@ footer b{color:#fff}
 <a class="fab" href="https://wa.me/917433866286?text=Hello%2C%20I%20want%20to%20know%20more%20about%20DataPilot." aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg><span>Chat on WhatsApp</span></a>
 <footer><div class="fw">
   <div><b class="fb">DataPilot</b><p>Data and reporting automation for businesses of every size. Founder: Suraj Singh, Senior Data Analyst, Thane, Maharashtra.</p></div>
-  <div><b>Services</b><a href="report-automation.html">Report automation</a><a href="inventory-management-automation.html">Inventory automation</a><a href="crm-for-calling-teams.html">CRM for calling teams</a><a href="whatsapp-lead-follow-up.html">WhatsApp lead follow-up</a></div>
+  <div><b>Services</b><a href="report-automation.html">Report automation</a><a href="inventory-management-automation.html">Inventory automation</a><a href="crm-for-calling-teams.html">CRM for calling teams</a><a href="whatsapp-lead-follow-up.html">WhatsApp lead follow-up</a><a href="ai-automation.html">AI automation</a></div>
   <div><b>Contact</b><a href="https://wa.me/917433866286">WhatsApp +91 74338 66286</a><a href="mailto:surajsingh511921@gmail.com">surajsingh511921@gmail.com</a><a href="privacy-policy.html">Privacy policy</a></div>
 </div><p class="copy">© 2026 DataPilot. All rights reserved.</p></footer>
 
@@ -723,16 +723,18 @@ dash:'<path d="M3 21h18"/><rect x="5" y="11" width="3" height="7"/><rect x="10.5
 kb:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
 mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
 wa:'<path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>',
-bot:'<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>'
+bot:'<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>',
+ai:'<rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 15.5h5M2 12v3M22 12v3"/>'
 };
 const svcs=[
 ['rep','MIS & EOD report automation','Your daily, weekly and monthly reports built from Excel, Google Sheets or your CRM and sent on WhatsApp or email at a fixed time. No more copy-paste every evening.'],
 ['wa','WhatsApp lead follow-up','Every new lead gets a reply in seconds, 24/7. Details are saved to your sheet or CRM, and callers get reminders so no lead goes cold.'],
-['crm','CRM for calling teams','All leads in one place with call status, follow-up dates and caller attendance, plus automatic caller performance reports for managers.']
+['crm','CRM for calling teams','All leads in one place with call status, follow-up dates and caller attendance, plus automatic caller performance reports for managers.'],
+['ai','AI automation','AI chatbots that answer customers 24/7, AI that reads invoices and PDFs into your sheets, instant lead follow-ups and daily reports summarised in plain language.']
 ];
 const also=['<a href="inventory-management-automation.html">Inventory management automation →</a>','Websites','Custom software & desktop apps','Outlook & email automation','Power BI & Excel dashboards','Data entry automation'];
 document.getElementById('also').innerHTML=also.map(a=>`<div class="ritem">${a}</div>`).join('');
-const lk={rep:'report-automation.html',wa:'whatsapp-lead-follow-up.html',crm:'crm-for-calling-teams.html'};
+const lk={rep:'report-automation.html',wa:'whatsapp-lead-follow-up.html',crm:'crm-for-calling-teams.html',ai:'ai-automation.html'};
 document.getElementById('svcs').innerHTML=svcs.map(s=>`<div class="svc"><div class="ic"><svg viewBox="0 0 24 24">${ic[s[0]]}</svg></div><h3>${s[1]}</h3><p>${s[2]}</p>${lk[s[0]]?`<a class="more" href="${lk[s[0]]}">Learn more →</a>`:''}</div>`).join('');
 
 const rl=[
@@ -1099,5 +1101,57 @@ if(!RM&&'IntersectionObserver' in window){
   if(RM){frame(0,0)}
 })();
 });</script>
+<style id="future-theme">/* ===== Futuristic theme ===== */
+:root.future{color-scheme:dark;--bg:#04050d;--ink:#e9ecff;--mut:#9ba3c9;--blue:#5b7cff;--deep:#070a1f;--pale:rgba(120,140,255,.06);--line:rgba(130,150,255,.18);--card:rgba(13,17,40,.62);--cy:#22d3ee;--vi:#a855f7;--glow:0 0 0 1px rgba(91,124,255,.35),0 10px 40px rgba(91,124,255,.18)}
+.future body{background:
+  radial-gradient(900px 600px at 85% -10%,rgba(168,85,247,.18),transparent 60%),
+  radial-gradient(800px 600px at -10% 20%,rgba(34,211,238,.12),transparent 60%),
+  linear-gradient(rgba(120,140,255,.05) 1px,transparent 1px) 0 0/44px 44px,
+  linear-gradient(90deg,rgba(120,140,255,.05) 1px,transparent 1px) 0 0/44px 44px,
+  #04050d;background-attachment:fixed}
+.future .band,.future .reports,.future .price,.future .hero,.future .contact,.future .trust,.future footer{background:transparent!important}
+.future .hero{color:var(--ink)}
+.future h1{background:linear-gradient(92deg,#fff 0%,#c7d0ff 35%,var(--cy) 70%,var(--vi) 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none}
+.future h2{background:linear-gradient(92deg,#fff 30%,#9fb0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.future .lead,.future p{color:var(--mut)}
+.future nav{background:rgba(6,8,22,.62)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:blur(14px) saturate(140%)}
+.future nav a{color:var(--ink)}
+.future .btn,.future .pbtn,.future .pgo{background:linear-gradient(92deg,#4f6bff,#8b5cf6 55%,#22d3ee)!important;border:0!important;color:#fff!important;box-shadow:0 0 24px rgba(91,124,255,.45),inset 0 0 0 1px rgba(255,255,255,.15)}
+.future .btn:hover,.future .pbtn:hover{box-shadow:0 0 36px rgba(34,211,238,.55),inset 0 0 0 1px rgba(255,255,255,.25)}
+.future .btn.ghost,.future .btn.alt,.future .btn2{background:rgba(255,255,255,.04)!important;box-shadow:inset 0 0 0 1px var(--line)!important}
+.future .svc,.future .proj,.future .plan,.future .pr,.future .ritem,.future details,.future .terms,.future .ptab,.future form#f,.future .flow div,.future .way,.future .size,.future .ptabs,.future .term,.future .pains div,.future .founder,.future .incl,.future .box,.future .steps>div{background:var(--card)!important;border:1px solid var(--line)!important;backdrop-filter:blur(10px);color:var(--ink)}
+.future .svc:hover,.future .proj:hover,.future .ritem:hover,.future .way:hover{border-color:rgba(34,211,238,.55)!important;box-shadow:0 0 0 1px rgba(34,211,238,.25),0 18px 50px rgba(34,211,238,.12)!important}
+.future .svc .ic{background:linear-gradient(135deg,rgba(91,124,255,.25),rgba(168,85,247,.25))!important;box-shadow:0 0 18px rgba(91,124,255,.35)}
+.future .svc .ic svg{stroke:#bfe9ff!important}
+.future .plan{border:1px solid rgba(91,124,255,.55)!important;box-shadow:0 0 40px rgba(91,124,255,.18)!important}
+.future .pr{background:rgba(91,124,255,.06)!important;border-width:0 0 0 1px!important}
+.future .pt{color:var(--ink)}.future .pt.on{background:rgba(91,124,255,.18)!important;color:#fff!important;box-shadow:inset 0 0 0 1px var(--cy),0 0 16px rgba(34,211,238,.3)!important}
+.future .vs{background:rgba(34,211,238,.1)!important}
+.future .pp,.future .vsv,.future .plan h4{color:#fff}
+.future .pr li,.future .terms li{color:var(--ink)}
+.future .crumb,.future .frole,.future .who,.future .prec,.future .more{color:var(--cy)!important}
+.future .trust{border-color:var(--line)}
+.future .trust a,.future .trust b{color:var(--ink)}
+.future .pst li{background:rgba(91,124,255,.14);color:#cfd6ff}
+.future .b4{background:rgba(255,90,60,.15);color:#ff9d8a}.future .af{background:rgba(31,157,85,.18);color:#7dffb0}
+.future input,.future select,.future textarea{background:rgba(4,6,18,.7)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.future input:focus,.future select:focus,.future textarea:focus{border-color:var(--cy)!important;box-shadow:0 0 0 3px rgba(34,211,238,.2)!important}
+.future footer{border-top:1px solid var(--line)}
+.future .promise{background:rgba(34,211,238,.08)!important;border:1px solid rgba(34,211,238,.3)!important;color:var(--ink)}
+.future .ptab th,.future .ptab td{border-color:var(--line)!important;color:var(--ink)}
+.future .ptab tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.future ::selection{background:rgba(34,211,238,.35)}
+.future .tag,.future .ribbon{box-shadow:0 0 14px rgba(255,90,60,.4)}
+.future #bg3d{opacity:.5;mix-blend-mode:screen}
+.future .pnext{border-style:dashed!important;border-color:rgba(34,211,238,.45)!important}
+.future .box.bad,.future .box.good{background:var(--card)!important}
+.future .box.bad h2{background:linear-gradient(92deg,#ffb4a3,#ff7a5c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.future .box.good h2{background:linear-gradient(92deg,#a7ffd0,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.future .box li{color:var(--ink)}
+.future .cta{border-top:1px solid var(--line)}
+.future .vis .card{background:#fff!important;color:#14110f!important}
+.future .vis .card p,.future .vis .card td,.future .vis .card th{color:#14110f}
+.future .wa .bd p,.future .wa .m{color:#14110f}
+</style>
 </body>
 </html>
