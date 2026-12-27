@@ -142,7 +142,7 @@ nav .btn{min-height:42px;padding:0 16px}
 <div id="prog"></div>
 <nav><div class="wrap">
   <a class="logo" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a48ff"/><stop offset="1" stop-color="#121a8f"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><g fill="#fff"><rect x="13" y="34" width="7" height="15" rx="2"/><rect x="24" y="26" width="7" height="23" rx="2"/><rect x="35" y="18" width="7" height="31" rx="2" opacity=".55"/></g><path d="M13 22l11-6 9 5 12-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(46 44)"><path d="M-2.5-11h5l1 3.4 3 1.3 3.2-1.7 3.5 3.5-1.7 3.2 1.3 3 3.4 1v5l-3.4 1-1.3 3 1.7 3.2-3.5 3.5-3.2-1.7-3 1.3-1 3.4h-5l-1-3.4-3-1.3-3.2 1.7-3.5-3.5 1.7-3.2-1.3-3-3.4-1v-5l3.4-1 1.3-3-1.7-3.2 3.5-3.5 3.2 1.7 3-1.3z" fill="#ff5a3c" transform="scale(.75)"/><circle r="3.4" fill="#121a8f"/></g></svg><span><b>Data</b>Pilot</span></a>
-  <div class="links"><a href="#services">Services</a><a href="#ai">AI</a><a href="#demo">Live demo</a><a href="#work">Our work</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#founder">Founder</a><a href="privacy-policy.html">Privacy policy</a><a href="https://wa.me/917433866286" class="mwa">WhatsApp us</a></div>
+  <div class="links"><a href="#services">Services</a><a href="#ai">AI integration</a><a href="#demo">Live demo</a><a href="#work">Our work</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#founder">Founder</a><a href="privacy-policy.html">Privacy policy</a><a href="https://wa.me/917433866286" class="mwa">WhatsApp us</a></div>
   <a class="btn" href="https://wa.me/917433866286">WhatsApp us</a>
   <button class="mb" id="mb" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></nav>
@@ -333,7 +333,10 @@ nav .btn{min-height:42px;padding:0 16px}
 .aicta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 @media(max-width:900px){.aigrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.aigrid{grid-template-columns:1fr}.aiflow{grid-template-columns:1fr;gap:0}.aiflow i{height:26px;width:2px;margin:0 auto;background:linear-gradient(180deg,transparent,var(--cy,#22d3ee),transparent)}.aiflow i::after{display:none}.aicta .btn{flex:1;text-align:center;justify-content:center}}
-@media(max-width:1180px){nav .links a[href="privacy-policy.html"]{display:none}}
+@media(min-width:821px) and (max-width:1180px){nav .links a[href="privacy-policy.html"]{display:none}}
+@media(min-width:821px) and (max-width:1120px){nav .links a[href="#founder"]{display:none}}
+@media(min-width:821px) and (max-width:980px){nav .links a[href="#work"]{display:none}}
+nav a.btn{white-space:nowrap}
 </style>
 
 <section class="band" id="work"><div class="wrap">
