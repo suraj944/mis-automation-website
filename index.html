@@ -301,13 +301,33 @@ nav .btn{min-height:42px;padding:0 16px}
 <section class="band aiint" id="ai"><div class="wrap">
   <p class="aitag">✨ New · AI integration</p>
   <h2>Put AI to work inside your business</h2>
-  <p class="lead">We integrate AI into the tools you already use, so it answers customers, reads documents, follows up leads and explains your reports, automatically.</p>
+  <p class="lead">We integrate AI and auto AI agents into the tools you already use, so it answers customers, reads documents, follows up leads and explains your reports, automatically.</p>
   <div class="aiflow" aria-hidden="true">
     <div><span>📥</span><b>Your data</b><small>WhatsApp, email, forms, sheets, PDFs</small></div>
     <i></i>
     <div class="core"><span>🧠</span><b>AI engine</b><small>Claude / OpenAI, set up for your business</small></div>
     <i></i>
     <div><span>⚡</span><b>Action</b><small>Replies, CRM entries, reports, alerts</small></div>
+  </div>
+  <div class="aiagent">
+    <div class="aa-l">
+      <span class="aitag">⚡ Auto AI agents</span>
+      <h3>AI agents that do the work for you, end to end</h3>
+      <p>An AI agent doesn't just answer. It acts: it reads new enquiries, updates your CRM, follows up on WhatsApp or email, prepares reports and alerts your team, all on its own and around the clock. You stay in control with approvals and a full activity log.</p>
+      <ul>
+        <li>Lead agent: qualifies every new enquiry, adds it to the CRM and sends the first follow-up instantly</li>
+        <li>Reporting agent: collects data, builds the daily report, writes the summary and sends it to management</li>
+        <li>Support agent: answers customers, books callbacks and escalates complex cases to your team</li>
+        <li>Operations agent: watches stock, payments and deadlines, and alerts the right person before problems happen</li>
+      </ul>
+    </div>
+    <div class="aa-r" aria-hidden="true">
+      <div class="aa-step"><b>1</b>New enquiry arrives on WhatsApp</div>
+      <div class="aa-step"><b>2</b>Agent qualifies it and adds it to the CRM</div>
+      <div class="aa-step"><b>3</b>Sends a personalised reply and books a callback</div>
+      <div class="aa-step"><b>4</b>Updates the daily report and alerts your team</div>
+      <div class="aa-done">✓ Done automatically, no manual work</div>
+    </div>
   </div>
   <div class="aigrid"><div class="aic"><span class="aii">🤖</span><h3>AI chatbots on WhatsApp &amp; website</h3><p>Answer customer questions 24/7 in Hindi or English, capture leads and hand over to your team when needed.</p></div><div class="aic"><span class="aii">📄</span><h3>AI document reading</h3><p>Invoices, bills, PDFs and forms read by AI and filled into Google Sheets, Excel or your CRM automatically.</p></div><div class="aic"><span class="aii">🎯</span><h3>AI lead qualification</h3><p>New enquiries scored and sorted by AI, with instant personalised follow-ups so no hot lead goes cold.</p></div><div class="aic"><span class="aii">📊</span><h3>AI report summaries</h3><p>Daily and monthly reports summarised in plain language: what changed, what needs attention, what to do next.</p></div><div class="aic"><span class="aii">✉️</span><h3>AI email &amp; reply drafting</h3><p>Incoming emails sorted by AI, with ready-to-send draft replies for your team to approve.</p></div><div class="aic"><span class="aii">🔗</span><h3>AI in your existing tools</h3><p>We connect AI to the CRM, Google Sheets, website or software you already use, with no need to switch systems.</p></div></div>
   <div class="aiworks"><b>Works with</b><span>Claude</span><span>OpenAI</span><span>WhatsApp</span><span>Google Sheets</span><span>Excel</span><span>Your CRM</span><span>Your website</span></div>
@@ -331,6 +351,14 @@ nav .btn{min-height:42px;padding:0 16px}
 .aiworks{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 0 0}
 .aiworks b{margin-right:6px}.aiworks span{font-size:13.5px;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:5px 12px;background:rgba(120,140,255,.06)}
 .aicta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.aiagent{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:center;border:1px solid rgba(168,85,247,.5);border-radius:18px;padding:22px 24px;margin:0 0 16px;background:linear-gradient(135deg,rgba(91,124,255,.10),rgba(168,85,247,.10) 60%,rgba(34,211,238,.06));box-shadow:0 0 40px rgba(168,85,247,.15)}
+.aiagent h3{font-size:22px;margin:4px 0 8px}.aiagent p{color:var(--mut);margin:0 0 10px}
+.aiagent ul{margin:0;padding-left:18px;color:var(--ink);font-size:15px}.aiagent li{margin:5px 0}
+.aa-r{display:grid;gap:8px}
+.aa-step{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);font-size:14.5px}
+.aa-step b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#4f6bff,#8b5cf6);color:#fff;font-size:13px;flex:none}
+.aa-done{text-align:center;font-weight:700;color:#7dffb0;background:rgba(31,157,85,.15);border-radius:12px;padding:9px}
+@media(max-width:820px){.aiagent{grid-template-columns:1fr;padding:18px}}
 @media(max-width:900px){.aigrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.aigrid{grid-template-columns:1fr}.aiflow{grid-template-columns:1fr;gap:0}.aiflow i{height:26px;width:2px;margin:0 auto;background:linear-gradient(180deg,transparent,var(--cy,#22d3ee),transparent)}.aiflow i::after{display:none}.aicta .btn{flex:1;text-align:center;justify-content:center}}
 @media(min-width:821px) and (max-width:1180px){nav .links a[href="privacy-policy.html"]{display:none}}
@@ -979,7 +1007,7 @@ if(screenshots.length){document.getElementById('shots').innerHTML=screenshots.ma
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const prog=document.getElementById('prog');
 addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
-const words=['MIS reports','AI integration','data entry','attendance','sales reports','finance reports','dashboards','CRM workflows','WhatsApp alerts','customer replies with AI','inventory reports'];
+const words=['MIS reports','AI integration','AI agents','data entry','attendance','sales reports','finance reports','dashboards','CRM workflows','WhatsApp alerts','customer replies with AI','inventory reports'];
 const rot=document.getElementById('rot');let wi=0;
 if(!RM){setInterval(()=>{wi=(wi+1)%words.length;const w=words[wi];let n=0;rot.textContent='';const t=setInterval(()=>{rot.textContent=w.slice(0,++n);if(n>=w.length)clearInterval(t)},55)},2600)}
 
