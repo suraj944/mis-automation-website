@@ -33,7 +33,7 @@
 const NOTIFY_EMAIL = 'surajsingh511921@gmail.com';
 const CLAUDE_MODEL = 'claude-haiku-5-5';
 const BUSINESS = 'DataPilot, Thane: report automation, MIS dashboards, custom CRMs, websites, WhatsApp follow-up and AI automation. ' +
-  'Automations start from Rs 3,000; CRMs and custom software are priced on quote; monthly care subscription from Rs 11,000. ' +
+  'Automations start from Rs 3,000; CRMs and custom software are priced on quote; monthly care subscription Rs 20,000 per month, or from Rs 14,600 per month on longer plans. ' +
   'We build a free working demo first and the client pays only after seeing it work. Founder: Suraj Singh, +91 74338 66286.';
 
 function prop_(k, d) { return PropertiesService.getScriptProperties().getProperty(k) || d || ''; }
