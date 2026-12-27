@@ -329,7 +329,7 @@ nav .btn{min-height:42px;padding:0 16px}
       <div class="aa-done">✓ Done automatically, no manual work</div>
     </div>
   </div>
-  <div class="aigrid"><div class="aic"><span class="aii">🤖</span><h3>AI chatbots on WhatsApp &amp; website</h3><p>Answer customer questions 24/7 in Hindi or English, capture leads and hand over to your team when needed.</p></div><div class="aic"><span class="aii">📄</span><h3>AI document reading</h3><p>Invoices, bills, PDFs and forms read by AI and filled into Google Sheets, Excel or your CRM automatically.</p></div><div class="aic"><span class="aii">🎯</span><h3>AI lead qualification</h3><p>New enquiries scored and sorted by AI, with instant personalised follow-ups so no hot lead goes cold.</p></div><div class="aic"><span class="aii">📊</span><h3>AI report summaries</h3><p>Daily and monthly reports summarised in plain language: what changed, what needs attention, what to do next.</p></div><div class="aic"><span class="aii">✉️</span><h3>AI email &amp; reply drafting</h3><p>Incoming emails sorted by AI, with ready-to-send draft replies for your team to approve.</p></div><div class="aic"><span class="aii">🔗</span><h3>AI in your existing tools</h3><p>We connect AI to the CRM, Google Sheets, website or software you already use, with no need to switch systems.</p></div></div>
+  <div class="aigrid"><a class="aic" href="ai-automation.html"><span class="aii">🤖</span><h3>AI chatbots on WhatsApp &amp; website</h3><p>Answer customer questions 24/7 in Hindi or English, capture leads and hand over to your team when needed.</p></a><a class="aic" href="ai-automation.html"><span class="aii">📄</span><h3>AI document reading</h3><p>Invoices, bills, PDFs and forms read by AI and filled into Google Sheets, Excel or your CRM automatically.</p></a><a class="aic" href="ai-automation.html"><span class="aii">🎯</span><h3>AI lead qualification</h3><p>New enquiries scored and sorted by AI, with instant personalised follow-ups so no hot lead goes cold.</p></a><a class="aic" href="ai-automation.html"><span class="aii">📊</span><h3>AI report summaries</h3><p>Daily and monthly reports summarised in plain language: what changed, what needs attention, what to do next.</p></a><a class="aic" href="ai-automation.html"><span class="aii">✉️</span><h3>AI email &amp; reply drafting</h3><p>Incoming emails sorted by AI, with ready-to-send draft replies for your team to approve.</p></a><a class="aic" href="ai-automation.html"><span class="aii">🔗</span><h3>AI in your existing tools</h3><p>We connect AI to the CRM, Google Sheets, website or software you already use, with no need to switch systems.</p></a></div>
   <div class="aiworks"><b>Works with</b><span>Claude</span><span>OpenAI</span><span>WhatsApp</span><span>Google Sheets</span><span>Excel</span><span>Your CRM</span><span>Your website</span></div>
   <div class="aicta"><a class="btn" href="https://wa.me/917433866286?text=Hello%2C%20I%27m%20interested%20in%20AI%20integration%20for%20my%20business.%20Can%20I%20see%20a%20free%20demo%3F">Get a free AI demo</a><a class="btn ghost" href="ai-automation.html">Explore AI automation</a></div>
 </div></section>
@@ -344,7 +344,7 @@ nav .btn{min-height:42px;padding:0 16px}
 @keyframes aidot{to{left:110%}}
 @media(prefers-reduced-motion:reduce){.aiflow i::after{animation:none;left:45%}}
 .aigrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.aic{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card);transition:border-color .25s,box-shadow .25s,transform .25s}
+.aic{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card);transition:border-color .25s,box-shadow .25s,transform .25s}
 .aic:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.55);box-shadow:0 18px 50px rgba(34,211,238,.12)}
 .aii{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;font-size:22px;background:linear-gradient(135deg,rgba(91,124,255,.22),rgba(168,85,247,.22));box-shadow:0 0 16px rgba(91,124,255,.3);margin-bottom:10px}
 .aic h3{font-size:18px;margin:0 0 6px}.aic p{margin:0;color:var(--mut);font-size:15px;line-height:1.55}
@@ -365,6 +365,7 @@ nav .btn{min-height:42px;padding:0 16px}
 @media(min-width:821px) and (max-width:1120px){nav .links a[href="#founder"]{display:none}}
 @media(min-width:821px) and (max-width:980px){nav .links a[href="#work"]{display:none}}
 nav a.btn{white-space:nowrap}
+.svc-link{position:relative;cursor:pointer}.svc-link .more::after{content:"";position:absolute;inset:0;border-radius:inherit}.svc-link:hover h3{color:var(--cy,#22d3ee)}
 </style>
 
 <section class="band" id="work"><div class="wrap">
@@ -856,7 +857,7 @@ const svcs=[
 const also=['<a href="inventory-management-automation.html">Inventory management automation →</a>','Websites','Custom software & desktop apps','Outlook & email automation','Power BI & Excel dashboards','Data entry automation'];
 document.getElementById('also').innerHTML=also.map(a=>`<div class="ritem">${a}</div>`).join('');
 const lk={rep:'report-automation.html',wa:'whatsapp-lead-follow-up.html',crm:'crm-for-calling-teams.html',ai:'ai-automation.html'};
-document.getElementById('svcs').innerHTML=svcs.map(s=>`<div class="svc"><div class="ic"><svg viewBox="0 0 24 24">${ic[s[0]]}</svg></div><h3>${s[1]}</h3><p>${s[2]}</p>${lk[s[0]]?`<a class="more" href="${lk[s[0]]}">Learn more →</a>`:''}</div>`).join('');
+document.getElementById('svcs').innerHTML=svcs.map(s=>`<div class="svc${lk[s[0]]?' svc-link':''}"><div class="ic"><svg viewBox="0 0 24 24">${ic[s[0]]}</svg></div><h3>${s[1]}</h3><p>${s[2]}</p>${lk[s[0]]?`<a class="more" href="${lk[s[0]]}">Learn more →</a>`:''}</div>`).join('');
 
 const rl=[
 ['Sales & revenue','Daily sales, product-wise, region-wise and salesperson-wise revenue'],
