@@ -369,10 +369,57 @@ nav a.btn{white-space:nowrap}
 @media(max-width:820px){.hero .rot{min-height:64px;min-height:2lh}}
 </style>
 
+<style id="sncrm-css">
+.sncrm{margin-top:clamp(40px,6vw,72px);border:1px solid var(--line);border-radius:22px;background:var(--card);padding:clamp(20px,3vw,34px)}
+.sncrm-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:flex-end;margin-bottom:20px}
+.sncrm-head h3{margin:6px 0 6px;font-size:clamp(22px,2.6vw,30px)}
+.sncrm-head p{margin:0;color:var(--mut);max-width:640px}
+.sncrm .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#22d3ee}
+.sncrm-live{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;white-space:nowrap}
+.sncrm-live i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+.sncrm-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.sncrm-tabs button{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.sncrm-tabs button[aria-selected="true"]{background:#22d3ee;border-color:#22d3ee;color:#04121a}
+.sncrm-view{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.sncrm-view img{display:block;width:100%;height:auto}
+.sncrm-view figcaption{padding:12px 16px;font-size:14px;color:var(--mut);background:var(--card)}
+.sncrm-feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:18px;padding:0;list-style:none}
+.sncrm-feat li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--mut)}
+.sncrm-feat b{display:block;color:inherit;font-size:15px;margin-bottom:2px}
+.sncrm-mq{overflow:hidden;margin:0 calc(-1*clamp(20px,3vw,34px));padding:4px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.sncrm-track{display:flex;gap:16px;width:max-content;animation:sncrm-scroll 45s linear infinite}
+.sncrm-mq:hover .sncrm-track{animation-play-state:paused}
+.sncrm-card{margin:0;width:340px;flex:none;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.sncrm-card img{display:block;width:100%;height:170px;object-fit:cover;object-position:left top;background:#fff}
+.sncrm-card figcaption{padding:9px 12px;font-size:13.5px;font-weight:600}
+@keyframes sncrm-scroll{to{transform:translateX(calc(-50% - 8px))}}
+@media (prefers-reduced-motion:reduce){.sncrm-track{animation:none}.sncrm-mq{overflow-x:auto}}
+@media(max-width:600px){.sncrm-card{width:260px}.sncrm-card img{height:130px}}
+.sncrm-note{font-size:12.5px;color:var(--mut);margin:12px 0 0}
+</style>
 <section class="band" id="work"><div class="wrap">
   <h2>Before and after: work for our clients</h2>
   <p class="lead">Real projects from our client work and enterprise experience, from small businesses to Pan-India operations.</p>
   <div class="work" id="projs"></div>
+  <div class="sncrm" id="sn-crm">
+    <div class="sncrm-head">
+      <div>
+        <span class="tag">Live client project</span>
+        <h3>SN Financial Services: calling CRM in daily use</h3>
+        <p>A complete CRM we built for a loan and finance firm. Leads, follow-ups, disbursals, revenue, expenses and project finance, all in one place, updated live for the whole team.</p>
+      </div>
+      <span class="sncrm-live"><i></i>In use every day</span>
+    </div>
+    <div class="sncrm-mq"><div class="sncrm-track"><figure class="sncrm-card"><img src="img/sn-crm/today.webp" width="1600" height="718" loading="lazy" alt="SN CRM Today: follow-ups by day screen"><figcaption>Today: follow-ups by day</figcaption></figure><figure class="sncrm-card"><img src="img/sn-crm/lead-cases.webp" width="1600" height="661" loading="lazy" alt="SN CRM Lead cases: full pipeline screen"><figcaption>Lead cases: full pipeline</figcaption></figure><figure class="sncrm-card"><img src="img/sn-crm/disbursal.webp" width="1600" height="709" loading="lazy" alt="SN CRM Disbursal and payments screen"><figcaption>Disbursal &amp; payments</figcaption></figure><figure class="sncrm-card"><img src="img/sn-crm/revenue.webp" width="1600" height="629" loading="lazy" alt="SN CRM Revenue and net income screen"><figcaption>Revenue &amp; net income</figcaption></figure><figure class="sncrm-card"><img src="img/sn-crm/expenses.webp" width="1600" height="583" loading="lazy" alt="SN CRM Expenses by month screen"><figcaption>Expenses by month</figcaption></figure><figure class="sncrm-card"><img src="img/sn-crm/project-finance.webp" width="1600" height="558" loading="lazy" alt="SN CRM Project finance screen"><figcaption>Project finance</figcaption></figure><figure class="sncrm-card" aria-hidden="true"><img src="img/sn-crm/today.webp" width="1600" height="718" loading="lazy" alt=""><figcaption>Today: follow-ups by day</figcaption></figure><figure class="sncrm-card" aria-hidden="true"><img src="img/sn-crm/lead-cases.webp" width="1600" height="661" loading="lazy" alt=""><figcaption>Lead cases: full pipeline</figcaption></figure><figure class="sncrm-card" aria-hidden="true"><img src="img/sn-crm/disbursal.webp" width="1600" height="709" loading="lazy" alt=""><figcaption>Disbursal &amp; payments</figcaption></figure><figure class="sncrm-card" aria-hidden="true"><img src="img/sn-crm/revenue.webp" width="1600" height="629" loading="lazy" alt=""><figcaption>Revenue &amp; net income</figcaption></figure><figure class="sncrm-card" aria-hidden="true"><img src="img/sn-crm/expenses.webp" width="1600" height="583" loading="lazy" alt=""><figcaption>Expenses by month</figcaption></figure><figure class="sncrm-card" aria-hidden="true"><img src="img/sn-crm/project-finance.webp" width="1600" height="558" loading="lazy" alt=""><figcaption>Project finance</figcaption></figure></div></div>
+    <ul class="sncrm-feat">
+      <li><b>Follow-up planner</b>Overdue, today and next 7 days at a glance</li>
+      <li><b>Lead pipeline</b>640+ cases tracked by status and sales manager</li>
+      <li><b>Disbursal &amp; payments</b>Bank payouts, GST and expected payments</li>
+      <li><b>Revenue &amp; expenses</b>Net income month by month, automatically</li>
+    </ul>
+    <p class="sncrm-note">Names, customer details and amounts are blurred to protect our client's privacy.</p>
+  </div>
+
 </div></section>
 
 <style>
