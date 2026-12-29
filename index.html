@@ -182,7 +182,7 @@ nav .btn{min-height:42px;padding:0 16px}
 <header class="hero band" id="top"><div class="wrap">
   <div>
     <h1>Save hours of reporting work every day</h1>
-    <p class="rot">We automate <b id="rot">MIS reports</b><i class="car"></i></p>
+    <p class="rot">We automate <b id="rot">MIS &amp; management reporting</b><i class="car"></i></p>
     <p class="lead">Reports, data entry, CRM and follow-ups built and sent automatically, with zero human interaction. Websites and custom software too.</p>
     <p class="promise"><b>Our promise:</b> you pay ₹0 until you see it working. We build a free demo for your business first.</p>
     <div class="ctas">
@@ -366,6 +366,7 @@ nav .btn{min-height:42px;padding:0 16px}
 @media(min-width:821px) and (max-width:980px){nav .links a[href="#work"]{display:none}}
 nav a.btn{white-space:nowrap}
 .svc-link{position:relative;cursor:pointer}.svc-link .more::after{content:"";position:absolute;inset:0;border-radius:inherit}.svc-link:hover h3{color:var(--cy,#22d3ee)}
+@media(max-width:820px){.hero .rot{min-height:64px;min-height:2lh}}
 </style>
 
 <section class="band" id="work"><div class="wrap">
@@ -1008,7 +1009,7 @@ if(screenshots.length){document.getElementById('shots').innerHTML=screenshots.ma
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const prog=document.getElementById('prog');
 addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
-const words=['MIS reports','AI integration','AI agents','data entry','attendance','sales reports','finance reports','dashboards','CRM workflows','WhatsApp alerts','customer replies with AI','inventory reports'];
+const words=['MIS & management reporting','financial reporting','sales performance reports','data entry & processing','attendance & payroll tracking','CRM workflows','lead follow-ups','customer support with AI','workflows with AI agents','inventory tracking','executive dashboards','WhatsApp notifications'];
 const rot=document.getElementById('rot');let wi=0;
 if(!RM){setInterval(()=>{wi=(wi+1)%words.length;const w=words[wi];let n=0;rot.textContent='';const t=setInterval(()=>{rot.textContent=w.slice(0,++n);if(n>=w.length)clearInterval(t)},55)},2600)}
 
