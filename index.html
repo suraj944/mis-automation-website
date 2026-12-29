@@ -1011,7 +1011,12 @@ const prog=document.getElementById('prog');
 addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 const words=['MIS & management reporting','financial reporting','sales performance reports','data entry & processing','attendance & payroll tracking','CRM workflows','lead follow-ups','customer support with AI','workflows with AI agents','inventory tracking','executive dashboards','WhatsApp notifications'];
 const rot=document.getElementById('rot');let wi=0;
-if(!RM){setInterval(()=>{wi=(wi+1)%words.length;const w=words[wi];let n=0;rot.textContent='';const t=setInterval(()=>{rot.textContent=w.slice(0,++n);if(n>=w.length)clearInterval(t)},55)},2600)}
+if(!RM){
+  const HOLD=3000,TYPE=60,ERASE=30;
+  const erase=()=>{const s=rot.textContent;if(s.length){rot.textContent=s.slice(0,-1);setTimeout(erase,ERASE)}else{wi=(wi+1)%words.length;setTimeout(()=>type(0),250)}};
+  const type=n=>{const w=words[wi];rot.textContent=w.slice(0,n);if(n<w.length)setTimeout(()=>type(n+1),TYPE);else setTimeout(erase,HOLD)};
+  setTimeout(erase,HOLD);
+}
 
 document.querySelectorAll('.svc,.proj').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')}));
 if(!RM&&'IntersectionObserver' in window){
