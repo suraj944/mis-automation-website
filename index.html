@@ -1342,5 +1342,41 @@ if(!RM&&'IntersectionObserver' in window){
 .future .vis .card p,.future .vis .card td,.future .vis .card th{color:#14110f}
 .future .wa .bd p,.future .wa .m{color:#14110f}
 </style>
+<style id="fx3d-css">
+/* 3D scroll reveal, tilt cards, smooth scroll */
+html.fx .s3d{opacity:0;transform:perspective(1200px) rotateX(16deg) translateY(56px) scale(.96);transform-origin:50% 100%;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.fx .s3d.in{opacity:1;transform:none}
+.tilt{transform-style:preserve-3d;transition:transform .25s ease-out,box-shadow .25s ease-out;will-change:transform;position:relative}
+.tilt.tilting{transition:transform .08s linear,box-shadow .25s ease-out;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.tilt .glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.16),transparent 45%);opacity:0;transition:opacity .25s;z-index:3}
+.tilt.tilting .glare{opacity:1}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){html.fx .s3d{opacity:1;transform:none;transition:none}.tilt{transform:none!important}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script defer>
+document.addEventListener('DOMContentLoaded',()=>{
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches, FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(RM)return;
+  /* smooth scroll */
+  if(window.Lenis){const l=new Lenis({lerp:.09,anchors:{offset:-70},smoothWheel:true});const raf=t=>{l.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);window.__lenis=l}
+  /* 3D scroll reveal: section heads and cards */
+  document.documentElement.classList.add('fx');
+  const pick=[...document.querySelectorAll('.band:not(.hero) .wrap > h2, .band:not(.hero) .wrap > .lead, .band:not(.hero) .wrap > p, .svc, .proj, .aic, .plan, .aa-step, .sncrm, .vs, .pains > *')].filter(e=>!e.closest('.rv')&&!e.classList.contains('rv'));
+  const sibIndex=e=>{const p=e.parentElement;return p?[...p.children].indexOf(e):0};
+  pick.forEach(e=>{e.classList.add('s3d');e.style.setProperty('--d',Math.min(sibIndex(e),5)*0.08+'s')});
+  const io=new IntersectionObserver(en=>en.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -10% 0px'});
+  pick.forEach(e=>io.observe(e));
+  /* tilt cards */
+  if(FINE){document.querySelectorAll('.svc,.proj,.aic,.plan,.sncrm-card').forEach(c=>{
+    c.classList.add('tilt');const g=document.createElement('span');g.className='glare';g.setAttribute('aria-hidden','true');c.appendChild(g);
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.classList.add('tilting');c.style.transform=`perspective(900px) rotateX(${(.5-y)*10}deg) rotateY(${(x-.5)*12}deg) translateZ(6px)`;c.style.setProperty('--gx',x*100+'%');c.style.setProperty('--gy',y*100+'%')});
+    c.addEventListener('pointerleave',()=>{c.classList.remove('tilting');c.style.transform=''});
+  })}
+  /* hero parallax on scroll */
+  const ht=document.querySelector('.hero .wrap > div:first-child'),ha=document.querySelector('.hero .art');
+  if(ht&&ha){let tk=false;addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const y=Math.min(scrollY,900);ht.style.transform=`translateY(${y*.18}px)`;ht.style.opacity=String(Math.max(0,1-y/700));ha.style.transform=`translateY(${y*.08}px) perspective(1000px) rotateX(${y*.012}deg)`;tk=false})},{passive:true})}
+});
+</script>
 </body>
 </html>
