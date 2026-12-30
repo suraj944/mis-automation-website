@@ -4,18 +4,20 @@
   const $ = (s) => document.querySelector(s);
   const T = window.THREE;
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const SMALL = innerWidth < 760;
+  const EMBED = new URLSearchParams(location.search).has('embed');
+  const SMALL = innerWidth < 760 && !EMBED;
+  if (EMBED) document.documentElement.classList.add('embed');
   const html = document.documentElement;
   let gl = false; try { const c = document.createElement('canvas'); gl = !!(c.getContext('webgl') || c.getContext('experimental-webgl')); } catch (e) {}
   if (!T || !gl) { $('#nogl').classList.add('on'); $('#loader').classList.add('done'); return; }
 
   /* ---------- theme ---------- */
-  let theme = 'light'; try { theme = localStorage.getItem('dp-exp-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+  let theme = 'light'; if (EMBED) theme = 'dark'; else try { theme = localStorage.getItem('dp-exp-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
   html.dataset.theme = theme;
 
   /* ---------- renderer / scene ---------- */
   const canvas = $('#gl');
-  const R = new T.WebGLRenderer({ canvas, antialias: !SMALL, powerPreference: 'high-performance' });
+  const R = new T.WebGLRenderer({ canvas, antialias: true, alpha: EMBED, powerPreference: 'high-performance' });
   R.setPixelRatio(Math.min(devicePixelRatio || 1, SMALL ? 1.3 : 1.75));
   R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.0;
   R.shadowMap.enabled = !SMALL; R.shadowMap.type = T.PCFSoftShadowMap;
@@ -97,6 +99,7 @@
   };
   const ground = new T.Mesh(new T.PlaneGeometry(80, 80), new T.MeshStandardMaterial({ map: bp, roughness: .95 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; S.add(ground);
+  if (EMBED) { const am = tex(256, 256, (x) => { const gr = x.createRadialGradient(128, 128, 20, 128, 128, 128); gr.addColorStop(0, '#fff'); gr.addColorStop(.55, '#888'); gr.addColorStop(1, '#000'); x.fillStyle = gr; x.fillRect(0, 0, 256, 256); }); am.encoding = T.LinearEncoding; ground.material.alphaMap = am; ground.material.transparent = true; ground.material.depthWrite = false; }
 
   /* ---------- lights ---------- */
   const hemi = new T.HemisphereLight(0xffffff, 0xb9b2a5, .75); S.add(hemi);
@@ -248,7 +251,7 @@
   const applyTheme = (t) => {
     theme = t; html.dataset.theme = t; try { localStorage.setItem('dp-exp-theme', t); } catch (e) {}
     const dark = t === 'dark';
-    R.setClearColor(dark ? 0x060914 : 0xeef0f4); S.fog.color.set(dark ? 0x060914 : 0xeef0f4);
+    R.setClearColor(dark ? 0x060914 : 0xeef0f4, EMBED ? 0 : 1); S.fog.color.set(dark ? 0x060914 : 0xeef0f4); if (EMBED) S.fog = null;
     hemi.intensity = dark ? .22 : .75; hemi.color.set(dark ? 0x7d8cff : 0xffffff);
     sun.intensity = dark ? .25 : 1.6; sun.color.set(dark ? 0x9fb0ff : 0xfff3e0);
     warm.forEach((l) => { l.intensity = dark ? l.userData.i * 1.6 : l.userData.i * .25; });
@@ -331,7 +334,8 @@
     // camera: cinematic orbit during intro, then scroll keyframes
     const i0 = Math.min(Math.floor(progress), K.length - 2), f = progress - i0, sm = f * f * (3 - 2 * f);
     wantP.lerpVectors(K[i0].p, K[i0 + 1].p, sm); wantT.lerpVectors(K[i0].t, K[i0 + 1].t, sm);
-    if (!introDone) { const a = (1 - ease(k)) * 1.2; wantP.set(Math.cos(.9 + a) * 34, 15 + (1 - ease(k)) * 10, Math.sin(.9 + a) * 34); }
+    if (EMBED) { const a = .9 + Math.sin(now * .12) * .35; wantP.set(Math.cos(a) * 38, 17, Math.sin(a) * 38); wantT.set(0, 3.2, 0); }
+    else if (!introDone) { const a = (1 - ease(k)) * 1.2; wantP.set(Math.cos(.9 + a) * 34, 15 + (1 - ease(k)) * 10, Math.sin(.9 + a) * 34); }
     if (progress < .02 && introDone && !RM) { const a = Math.sin(now * .08) * .12; wantP.applyAxisAngle(new T.Vector3(0, 1, 0), a); }
     if (now - scopeT < 4) { const s = Math.sin(Math.min((now - scopeT) / 4, 1) * Math.PI); wantT.lerp(new T.Vector3(40, 60, -60), s * .85); stars.material.opacity = Math.max(stars.material.opacity, s); }
     else if (theme !== 'dark') stars.material.opacity = Math.max(0, stars.material.opacity - dt);
