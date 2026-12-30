@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataPilot HQ · 3D Experience</title>
+<meta name="description" content="Walk through DataPilot HQ in 3D: the reports room, WhatsApp room, CRM room, AI room and rooftop lounge. See how your business can run itself.">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f4;--ink:#10142a;--mut:#4d5572;--card:rgba(255,255,255,.78);--line:rgba(16,20,42,.12);--acc:#2b45d8;--acc2:#0ea5b7;--hand:#2b45d8}
+html[data-theme="dark"]{--bg:#060914;--ink:#eef1ff;--mut:#a9b2d6;--card:rgba(12,17,38,.72);--line:rgba(160,180,255,.18);--acc:#8f9bff;--acc2:#3fe0ef;--hand:#7fe8f3}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;transition:background .6s,color .4s}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+.scroll{position:relative;z-index:1;pointer-events:none}
+.scroll section{height:100vh;height:100svh;display:flex;align-items:center;padding:0 clamp(18px,5vw,72px)}
+.scroll section.end{justify-content:center}
+.card{pointer-events:auto;max-width:440px;background:var(--card);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid var(--line);border-radius:22px;padding:26px 26px 22px;box-shadow:0 30px 70px rgba(10,16,40,.18);opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.card.on{opacity:1;transform:none}
+.card .no{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;letter-spacing:.16em;color:var(--acc);text-transform:uppercase}
+.card h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,3vw,36px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.02em}
+.card p{margin:0 0 14px;color:var(--mut);line-height:1.55;font-size:15.5px}
+.card .hand{font-family:Caveat,cursive;font-size:22px;color:var(--hand);margin:4px 0 14px;display:block}
+.act{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;transition:background .2s,transform .15s}
+.btn:hover{background:rgba(127,140,255,.14);transform:translateY(-1px)}
+.btn.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-color:transparent}
+.btn[aria-pressed="true"]{background:rgba(127,140,255,.22);border-color:var(--acc)}
+/* hero */
+.hero{justify-content:flex-start}
+.hero::before{content:"";position:fixed;inset:0 auto 0 0;width:min(720px,70vw);background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 70%,transparent) 55%,transparent);pointer-events:none;opacity:0;transition:opacity .8s}
+.ready:not(.scrolled) .hero::before{opacity:.9}
+.hero .wrap{position:relative;pointer-events:auto;max-width:640px;opacity:0;transform:translateY(20px);transition:opacity 1s,transform 1s}
+.ready .hero .wrap{opacity:1;transform:none}
+.hero .kick{font-family:Caveat,cursive;font-size:clamp(22px,2.4vw,30px);color:var(--hand)}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(44px,7.4vw,104px);line-height:.92;letter-spacing:-.045em;margin:6px 0 18px}
+.hero h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.hero p{font-size:clamp(16px,1.5vw,19px);color:var(--mut);max-width:520px;line-height:1.55;margin:0 0 22px}
+.scrollhint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:5;font-size:13px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transition:opacity .6s;pointer-events:none}
+.ready .scrollhint{opacity:1}.scrolled .scrollhint{opacity:0}
+.scrollhint i{width:22px;height:34px;border:2px solid var(--mut);border-radius:12px;position:relative}
+.scrollhint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;border-radius:2px;background:var(--mut);transform:translateX(-50%);animation:wh 1.6s infinite}
+@keyframes wh{50%{transform:translate(-50%,8px);opacity:.3}}
+/* top bar */
+.top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;gap:10px;padding:14px clamp(14px,3vw,32px)}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-size:15px}
+.top .btn:not(.pri){background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top .btn svg{width:17px;height:17px}
+/* progress rail */
+.rail{position:fixed;right:clamp(10px,2vw,26px);top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:10px;opacity:0;transition:opacity .6s}
+.ready .rail{opacity:1}
+.rail button{width:12px;height:12px;border-radius:50%;border:2px solid var(--mut);background:transparent;padding:0;cursor:pointer;position:relative}
+.rail button.on{background:var(--acc);border-color:var(--acc);transform:scale(1.25)}
+.rail button span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px;font-weight:600;color:var(--ink);background:var(--card);padding:3px 8px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+.rail button:hover span,.rail button:focus-visible span{opacity:1}
+/* loader */
+.loader{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:9vh;pointer-events:none;transition:opacity .8s}
+.loader.done{opacity:0}
+.loader .pct{font-family:'Space Grotesk',sans-serif;font-size:clamp(40px,6vw,72px);font-weight:700;letter-spacing:-.03em}
+.loader .lbl{font-family:Caveat,cursive;font-size:24px;color:var(--hand);margin-top:-4px}
+.loader .bar{width:min(320px,70vw);height:3px;background:var(--line);border-radius:3px;margin-top:14px;overflow:hidden}
+.loader .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.skip{position:fixed;right:22px;bottom:22px;z-index:21;pointer-events:auto}
+.loader.done~.skip{display:none}
+/* tooltip */
+.tip{position:fixed;z-index:9;pointer-events:none;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:600;transform:translate(14px,14px);opacity:0;transition:opacity .15s}
+.tip.on{opacity:1}
+.toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-10px);z-index:11;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(12px);border-radius:99px;padding:10px 18px;font-family:Caveat,cursive;font-size:24px;color:var(--hand);opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.nogl{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:30px;z-index:30;background:var(--bg)}
+.nogl.on{display:grid}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (max-width:760px){.hero::before{width:100%;inset:0 0 auto 0;height:62vh;background:linear-gradient(180deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 75%,transparent) 60%,transparent)}.top .btn{white-space:nowrap}.scroll section{align-items:flex-end;padding-bottom:84px}.card{max-width:none;width:100%;padding:20px 18px}.card p{font-size:14.5px}.hero{align-items:flex-start!important;padding-top:92px!important}.rail{display:none}.top .txt{display:none}}
+@media (prefers-reduced-motion:reduce){.card,.hero .wrap{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-label="3D model of DataPilot HQ, a two-floor glass building with five rooms" role="img"></canvas>
+
+<header class="top">
+  <a class="brand" href="./"><b>D</b>DataPilot</a>
+  <button class="btn" id="snd" aria-pressed="false" aria-label="Sound off. Turn sound on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path id="sndW" d="M23 9l-6 6M17 9l6 6"/></svg><span class="txt">Sound</span></button>
+  <button class="btn" id="thm" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="txt" id="thmT">Night</span></button>
+  <a class="btn pri" href="https://wa.me/917433866286?text=Hello%2C%20I%20saw%20DataPilot%20HQ%20and%20want%20a%20free%20demo.">Free demo</a>
+</header>
+
+<div class="loader" id="loader" aria-live="polite"><div class="pct" id="pct">0%</div><div class="lbl">assembling DataPilot HQ…</div><div class="bar"><i id="barI"></i></div></div>
+<button class="btn skip" id="skip">Skip intro</button>
+
+<nav class="rail" id="rail" aria-label="Rooms"></nav>
+<div class="tip" id="tip" role="status"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="scrollhint" aria-hidden="true"><i></i>Scroll to walk inside</div>
+
+<main class="scroll" id="scroll">
+  <section class="hero" data-room="Outside">
+    <div class="wrap">
+      <div class="kick">welcome to</div>
+      <h1>DataPilot<span>HQ</span></h1>
+      <p>A building where your business runs itself. Scroll to walk through every room and see what we automate. Click the objects you find inside.</p>
+      <div class="act"><a class="btn pri" href="#r1" data-go="1">Walk inside →</a><a class="btn" href="./">Back to main site</a></div>
+    </div>
+  </section>
+  <section id="r1" data-room="Reports room"><div class="card"><div class="no">Room 01 · Ground floor</div><h2>The Reports Room</h2><span class="hand">← your MIS, built while you sleep</span><p>Daily, weekly and monthly MIS reports built from Excel, Sheets or your CRM, and sent on WhatsApp or email at 9:00 AM sharp. The screen updates by itself.</p><div class="act"><button class="btn" data-act="lamp" aria-pressed="false">💡 Switch the desk lamp</button><a class="btn" href="report-automation.html">Report automation →</a></div></div></section>
+  <section id="r2" data-room="WhatsApp room"><div class="card"><div class="no">Room 02 · Ground floor</div><h2>The WhatsApp Room</h2><span class="hand">every lead answered in seconds</span><p>New enquiries get an instant reply, 24/7, and land in your sheet or CRM. Tap the phone on the stand to see a lead come in.</p><div class="act"><button class="btn" data-act="phone">📱 Ring the phone</button><a class="btn" href="whatsapp-lead-follow-up.html">WhatsApp follow-up →</a></div></div></section>
+  <section id="r3" data-room="CRM room"><div class="card"><div class="no">Room 03 · First floor</div><h2>The CRM Room</h2><span class="hand">drag the deals home →</span><p>Your whole pipeline on one wall: new, contacted, demo, won. Follow-up reminders, caller performance and reports. Click a deal card to move it forward.</p><div class="act"><button class="btn" data-act="deal">➡ Move a deal</button><a class="btn" href="crm-for-calling-teams.html">CRM for teams →</a></div></div></section>
+  <section id="r4" data-room="AI room"><div class="card"><div class="no">Room 04 · First floor</div><h2>The AI Room</h2><span class="hand">meet Pilot, your AI agent</span><p>AI that answers customers, reads invoices and PDFs into your sheets, qualifies leads and writes report summaries. Say hello to Pilot.</p><div class="act"><button class="btn" data-act="robot">👋 Say hello</button><a class="btn" href="ai-automation.html">AI automation →</a></div></div></section>
+  <section id="r5" data-room="Rooftop lounge"><div class="card"><div class="no">Room 05 · Rooftop</div><h2>The Rooftop Lounge</h2><span class="hand">time back for what matters</span><p>This is where you end up once the boring work runs itself. Play a record, or look through the telescope at what's next for your business.</p><div class="act"><button class="btn" data-act="vinyl" aria-pressed="false">🎵 Play the record</button><button class="btn" data-act="scope">🔭 Look through the telescope</button></div></div></section>
+  <section class="end" id="r6" data-room="Book a demo"><div class="card" style="max-width:520px;text-align:center"><div class="no">Your building next</div><h2>Let's build your HQ</h2><p>We build a free demo for your business first. You pay ₹0 until you see it working.</p><div class="act" style="justify-content:center"><a class="btn pri" href="https://wa.me/917433866286?text=Hello%2C%20I%20saw%20DataPilot%20HQ%20and%20want%20a%20free%20demo.">Book a free demo on WhatsApp</a><a class="btn" href="./">Back to main site</a></div></div></section>
+</main>
+
+<div class="nogl" id="nogl"><div><h1 style="font-family:'Space Grotesk'">DataPilot HQ</h1><p>Your browser can't show 3D right now.</p><p><a class="btn pri" href="./">Go to the DataPilot website</a></p></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+<script src="experience.js"></script>
+</body>
+</html>
