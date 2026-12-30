@@ -262,9 +262,9 @@ nav .btn{min-height:42px;padding:0 16px}
 </style>
 <section class="promo plain" id="how" aria-labelledby="promoH">
   <div class="promo-sticky">
-    <div class="wrap promo-head"><h2 id="promoH">See DataPilot in 50 seconds</h2><p class="promo-sub">Scroll to play it, frame by frame.</p></div>
+    <div class="wrap promo-head"><h2 id="promoH">See DataPilot in 51 seconds</h2></div>
     <div class="wrap"><div class="promo-frame">
-      <video id="promoV" poster="video/datapilot-promo.jpg" muted playsinline preload="auto" width="1280" height="720" aria-label="DataPilot 3D promo: reports that build themselves, automation that connects your tools, charts that update on their own, AI that replies to leads, a CRM with reminders, built for every industry, see it working first"><source src="video/datapilot-promo.webm" type="video/webm"><source src="video/datapilot-promo.mp4" type="video/mp4"></video>
+      <video id="promoV" autoplay loop disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" oncontextmenu="return false" tabindex="-1" poster="video/datapilot-promo.jpg" muted playsinline preload="auto" width="1280" height="720" aria-label="DataPilot 3D promo: reports that build themselves, automation that connects your tools, charts that update on their own, AI that replies to leads, a CRM with reminders, built for every industry, see it working first"><source src="video/datapilot-promo.webm" type="video/webm"><source src="video/datapilot-promo.mp4" type="video/mp4"></video>
       <div class="promo-bar" aria-hidden="true"><i id="promoBar"></i></div>
     </div></div>
   </div>
@@ -276,7 +276,8 @@ nav .btn{min-height:42px;padding:0 16px}
 .promo-head h2{margin:0;font-size:clamp(24px,3vw,36px)}
 .promo-sub{margin:0;color:var(--mut,#a9b2d6);font-size:15px}
 .promo-frame{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(160,180,255,.22);box-shadow:0 40px 90px rgba(0,0,0,.45);max-height:calc(100vh - 190px);aspect-ratio:16/9;margin:0 auto;background:#d6dafa}
-.promo-frame video{display:block;width:100%;height:100%;object-fit:cover}
+.promo-frame video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-select:none}
+.promo-frame::after{content:"";position:absolute;inset:0;z-index:1}
 .promo-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(43,69,216,.15)}
 .promo-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4f6bff,#22d3ee)}
 .promo.plain{height:auto;padding:clamp(48px,7vw,90px) 0}
@@ -290,8 +291,9 @@ nav .btn{min-height:42px;padding:0 16px}
   if(!sec||!v)return;
   const scrub=false; // plays at normal speed for everyone
   if(!scrub){ // phones, tablets, reduced motion: a normal video with controls
-    sec.classList.add('plain');v.controls=true;v.loop=true;v.preload='metadata';
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.5}).observe(v);
+    sec.classList.add('plain');v.controls=false;v.loop=true;v.muted=true;v.preload='auto';
+    let lastT=0;v.addEventListener('timeupdate',()=>{if(!v.seeking)lastT=v.currentTime});v.addEventListener('seeking',()=>{if(Math.abs(v.currentTime-lastT)>1&&v.currentTime>.5)v.currentTime=lastT});v.addEventListener('ratechange',()=>{if(v.playbackRate!==1)v.playbackRate=1});
+    new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.5}).observe(v);
     return;
   }
   let target=0,shown=0,ready=false;
