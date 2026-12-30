@@ -260,7 +260,7 @@ nav .btn{min-height:42px;padding:0 16px}
 .svc p{color:var(--mut);margin:0}
 .svc .more{display:inline-block;margin-top:12px;font-weight:700;text-decoration:none}.svc .more:hover{text-decoration:underline}
 </style>
-<section class="promo" id="how" aria-labelledby="promoH">
+<section class="promo plain" id="how" aria-labelledby="promoH">
   <div class="promo-sticky">
     <div class="wrap promo-head"><h2 id="promoH">See DataPilot in 50 seconds</h2><p class="promo-sub">Scroll to play it, frame by frame.</p></div>
     <div class="wrap"><div class="promo-frame">
@@ -288,7 +288,7 @@ nav .btn{min-height:42px;padding:0 16px}
 (function(){
   const sec=document.getElementById('how'),v=document.getElementById('promoV'),bar=document.getElementById('promoBar');
   if(!sec||!v)return;
-  const scrub=matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&innerWidth>900;
+  const scrub=false; // plays at normal speed for everyone
   if(!scrub){ // phones, tablets, reduced motion: a normal video with controls
     sec.classList.add('plain');v.controls=true;v.loop=true;v.preload='metadata';
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.5}).observe(v);
