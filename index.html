@@ -260,6 +260,50 @@ nav .btn{min-height:42px;padding:0 16px}
 .svc p{color:var(--mut);margin:0}
 .svc .more{display:inline-block;margin-top:12px;font-weight:700;text-decoration:none}.svc .more:hover{text-decoration:underline}
 </style>
+<section class="promo" id="how" aria-labelledby="promoH">
+  <div class="promo-sticky">
+    <div class="wrap promo-head"><h2 id="promoH">See DataPilot in 50 seconds</h2><p class="promo-sub">Scroll to play it, frame by frame.</p></div>
+    <div class="wrap"><div class="promo-frame">
+      <video id="promoV" poster="video/datapilot-promo.jpg" muted playsinline preload="auto" width="1280" height="720" aria-label="DataPilot 3D promo: reports that build themselves, automation that connects your tools, charts that update on their own, AI that replies to leads, a CRM with reminders, built for every industry, see it working first"><source src="video/datapilot-promo.webm" type="video/webm"><source src="video/datapilot-promo.mp4" type="video/mp4"></video>
+      <div class="promo-bar" aria-hidden="true"><i id="promoBar"></i></div>
+    </div></div>
+  </div>
+</section>
+<style id="promo-css">
+.promo{position:relative;height:420vh}
+.promo-sticky{position:sticky;top:64px;height:calc(100vh - 64px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.promo-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px}
+.promo-head h2{margin:0;font-size:clamp(24px,3vw,36px)}
+.promo-sub{margin:0;color:var(--mut,#a9b2d6);font-size:15px}
+.promo-frame{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(160,180,255,.22);box-shadow:0 40px 90px rgba(0,0,0,.45);max-height:calc(100vh - 190px);aspect-ratio:16/9;margin:0 auto;background:#d6dafa}
+.promo-frame video{display:block;width:100%;height:100%;object-fit:cover}
+.promo-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(43,69,216,.15)}
+.promo-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4f6bff,#22d3ee)}
+.promo.plain{height:auto;padding:clamp(48px,7vw,90px) 0}
+.promo.plain .promo-sticky{position:static;height:auto}
+.promo.plain .promo-sub{display:none}
+.promo.plain .promo-frame{max-height:none}
+</style>
+<script>
+(function(){
+  const sec=document.getElementById('how'),v=document.getElementById('promoV'),bar=document.getElementById('promoBar');
+  if(!sec||!v)return;
+  const scrub=matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&innerWidth>900;
+  if(!scrub){ // phones, tablets, reduced motion: a normal video with controls
+    sec.classList.add('plain');v.controls=true;v.loop=true;v.preload='metadata';
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.5}).observe(v);
+    return;
+  }
+  let target=0,shown=0,ready=false;
+  v.addEventListener('loadedmetadata',()=>{ready=true});
+  const read=()=>{const r=sec.getBoundingClientRect(),len=r.height-innerHeight;target=Math.min(Math.max(-r.top/len,0),1)};
+  addEventListener('scroll',read,{passive:true});addEventListener('resize',read);read();
+  const tick=()=>{shown+=(target-shown)*.18;if(Math.abs(target-shown)<.0005)shown=target;
+    if((ready||v.readyState>=1)&&v.duration){const t=shown*(v.duration-.05);if(Math.abs(v.currentTime-t)>.016&&!v.seeking)v.currentTime=t}
+    bar.style.width=(shown*100).toFixed(2)+'%';requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+})();
+</script>
 <section class="band" id="services"><div class="wrap">
   <h2>What we do best</h2>
   <p class="lead">Automation and AI services that remove repetitive work from your business.</p>
